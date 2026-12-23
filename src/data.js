@@ -3,7 +3,7 @@
    Read-only global constants consumed by core.js, player.js, and screens.js.
    ============================================================================= */
 
-const DEFAULT_CATALOG_URL = 'https://github.com/rajneesh-live/words-by-rajneesh/raw/refs/heads/main/osho-corpus.ndjson.br';
+const DEFAULT_CATALOG_URL = './osho-corpus.ndjson.br';
 const IS_FILE_BUILD = window.location.protocol === 'file:';
 const SPEED_STEPS = [0.85, 1, 1.15, 1.25, 1.5, 1.75];
 const SLEEP_OPTIONS = [

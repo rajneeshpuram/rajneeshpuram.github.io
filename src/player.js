@@ -67,9 +67,9 @@
     keepAliveNode = null;
   }
 
-  // Check if a hydrated clip item has valid audio URL and byte range
+  // Check if a hydrated clip item has valid audio URL and byte range (>= 1 MP3 frame)
   FN.isItemPlayable = function (item) {
-    return Boolean(item && item.audioUrl && Number.isFinite(item.b0) && Number.isFinite(item.tailEnd) && item.tailEnd >= item.b0);
+    return Boolean(item && item.audioUrl && Number.isFinite(item.b0) && Number.isFinite(item.tailEnd) && (item.tailEnd - item.b0 + 1) >= 28);
   };
 
   // Find next playable position in S.feedItems (loading next page if needed)
@@ -299,8 +299,10 @@
     for (let k = 1; k < missingIndices.length; k++) {
       const prev = items[missingIndices[k - 1]];
       const cur = items[missingIndices[k]];
-      const contiguous = cur.audioUrl === prev.audioUrl && Number.isFinite(cur.b0) && Number.isFinite(prev.tailEnd)
-        && cur.b0 >= prev.b0 && (cur.b0 - prev.tailEnd) <= 32768 && (cur.tailEnd - items[curRun[0]].b0) <= 2400000;
+      const prevEnd = Number.isFinite(prev.tailEnd) ? prev.tailEnd : prev.b1;
+      const curEnd = Number.isFinite(cur.tailEnd) ? cur.tailEnd : cur.b1;
+      const contiguous = cur.audioUrl === prev.audioUrl && Number.isFinite(cur.b0) && Number.isFinite(prevEnd)
+        && cur.b0 >= prev.b0 && (cur.b0 - prevEnd) <= 32768 && (curEnd - items[curRun[0]].b0) <= 2400000;
       if (contiguous) curRun.push(missingIndices[k]);
       else { subRuns.push(curRun); curRun = [missingIndices[k]]; }
     }
@@ -574,7 +576,7 @@
     if (audio.paused || audio.ended) {
       FN.stopPreviewAudio();
       FN.clearRefocusTimer();
-      S.autoScrollLocked = true;
+      if (isActiveClipVisibleInFeed()) S.autoScrollLocked = true;
       if (!FN.findSegmentInActiveBlock(pos)) { FN.playClipAt(pos, { lockScroll: true }); }
       else {
         audio.playbackRate = S.prefs.speed || 1;
@@ -1090,21 +1092,26 @@
     if (S.sheetState.rafId !== null) { cancelAnimationFrame(S.sheetState.rafId); S.sheetState.rafId = null; }
   }
 
+  let skipRefreshOnCollapse = false;
+
   function onSheetSettled(goal) {
     if (goal === 1) {
       FN.syncPlaybackUI();
       if (S.pendingTargetClipId) {
         const targetPos = S.feedItems.findIndex(it => it.clipId === S.pendingTargetClipId);
-        if (targetPos >= 0) scrollFeedToPos(targetPos, false);
+        if (targetPos >= 0) scrollFeedToPos(targetPos, true);
         S.pendingTargetClipId = null;
       } else if (S.currentPos >= 0 && S.autoScrollLocked) {
-        FN.scrollActiveClipIntoCenter(false);
+        FN.scrollActiveClipIntoCenter(true);
       } else if (S.currentPos >= 0 && !S.autoScrollLocked && isActiveClipVisibleInFeed()) {
         scheduleRefocusCheck();
       }
     } else {
+      const skip = skipRefreshOnCollapse;
+      skipRefreshOnCollapse = false;
       FN.clearRefocusTimer();
       FN.syncPlaybackUI();
+      if (skip) return;
       if (S.nav.stacks[S.nav.activeTab].length > 0) {
         FN.refreshTopPushedScreen?.(S.nav.activeTab);
       } else {
@@ -1120,6 +1127,9 @@
     S.sheetState.target = goal; S.sheetState.velocity = initialVelocity;
     cancelSheetAnimation();
 
+    if (goal === 0 && wasExpanded && S.currentPos >= 0 && !S.autoScrollLocked && isActiveClipVisibleInFeed()) {
+      S.autoScrollLocked = true;
+    }
     if (goal === 1 && !wasExpanded && syncHistory) FN.pushNavHistory?.();
     if (goal === 0 && wasExpanded && syncHistory) FN.popNavHistory?.();
     if (goal === 1 && document.activeElement?.tagName === 'INPUT') document.activeElement.blur();
@@ -1139,6 +1149,9 @@
       S.sheetState.rafId = requestAnimationFrame(step);
     }
     applySheetProgress(S.sheetState.progress);
+    if (goal === 1 && !wasExpanded && S.currentPos >= 0 && S.autoScrollLocked && !S.pendingTargetClipId) {
+      scrollFeedToPos(S.currentPos, false);
+    }
     S.sheetState.rafId = requestAnimationFrame(step);
   };
 
@@ -1148,8 +1161,9 @@
   };
 
   // Collapse the player sheet back into the mini bar
-  FN.collapsePlayer = function ({ syncHistory = true } = {}) {
+  FN.collapsePlayer = function ({ syncHistory = true, skipRefresh = false } = {}) {
     if (S.sheetState.progress <= 0.05 && S.sheetState.target === 0) return false;
+    if (skipRefresh) skipRefreshOnCollapse = true;
     FN.animateSheetTo(0, { syncHistory });
     return true;
   };
@@ -1262,34 +1276,56 @@
     if (!el) return false;
     const feedRect = playerFeedEl.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
-    return elRect.bottom > feedRect.top + 6 && elRect.top < feedRect.bottom - 6;
+    const visTop = Math.max(feedRect.top, elRect.top);
+    const visBottom = Math.min(feedRect.bottom, elRect.bottom);
+    const visH = Math.max(0, visBottom - visTop);
+    return visH >= Math.min(40, elRect.height * 0.35);
   }
 
   function scheduleRefocusCheck() {
     FN.clearRefocusTimer();
-    const isActive = S.currentPos >= 0 && (!audio.paused || S.currentLoading);
-    if (!isActive || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
+    if (S.currentPos < 0 || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
 
     refocusTimer = setTimeout(() => {
       refocusTimer = null;
-      const stillActive = S.currentPos >= 0 && (!audio.paused || S.currentLoading);
-      if (!stillActive || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
+      if (S.currentPos < 0 || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
       if (isActiveClipVisibleInFeed()) {
         S.autoScrollLocked = true;
         FN.scrollActiveClipIntoCenter(true);
         FN.syncPlaybackUI();
       }
-    }, REFOCUS_IDLE_MS);
+    }, 550);
   }
+
+  function finishProgrammaticScroll() {
+    clearTimeout(programmaticScrollTimer);
+    programmaticScrollTimer = null;
+    isProgrammaticScroll = false;
+    updateFollowPill();
+  }
+
+  playerFeedEl.addEventListener('scrollend', () => {
+    if (isProgrammaticScroll) {
+      finishProgrammaticScroll();
+      return;
+    }
+    if (!isFeedInteracting && !S.autoScrollLocked && S.sheetState.progress > 0.7 && isActiveClipVisibleInFeed()) {
+      scheduleRefocusCheck();
+    }
+  }, { passive: true });
 
   function scrollFeedToPos(pos, smooth = false) {
     const el = S.rowMap.get(pos);
     if (!el) return;
     const targetTop = Math.max(0, el.offsetTop - Math.max(0, (playerFeedEl.clientHeight - el.offsetHeight) * 0.38));
+    if (Math.abs(playerFeedEl.scrollTop - targetTop) < 2) {
+      finishProgrammaticScroll();
+      return;
+    }
     isProgrammaticScroll = true;
     clearTimeout(programmaticScrollTimer);
     playerFeedEl.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'instant' });
-    programmaticScrollTimer = setTimeout(() => { isProgrammaticScroll = false; }, smooth ? 680 : 120);
+    programmaticScrollTimer = setTimeout(finishProgrammaticScroll, smooth ? 1200 : 140);
   }
 
   // Scroll the active paragraph row to center of the player feed
@@ -1350,18 +1386,20 @@
     S.feedItems = await FN.hydrateClipIds(col.clipIds.slice(S.loadedPageStart, S.loadedPageEnd), 0);
     const localIdx = FN.clamp(targetGlobalIdx - S.loadedPageStart, 0, Math.max(0, S.feedItems.length - 1));
     const targetClipId = S.feedItems[localIdx]?.clipId || null;
+    S.currentPos = S.feedItems.length > 0 ? localIdx : -1;
+    S.autoScrollLocked = true;
 
     renderFeedDOM();
     FN.updatePlayerProgressUI();
     FN.syncPlaybackUI();
 
+    if (targetClipId) {
+      S.pendingTargetClipId = targetClipId;
+      requestAnimationFrame(() => scrollFeedToPos(localIdx, S.sheetState.progress >= 0.98));
+      if (S.sheetState.progress >= 0.98) S.pendingTargetClipId = null;
+    }
     if (autoPlay && S.feedItems.length > 0) {
-      S.pendingTargetClipId = targetClipId;
       FN.playClipAt(localIdx, { lockScroll: true, seamless });
-      if (S.sheetState.progress >= 0.98) { requestAnimationFrame(() => scrollFeedToPos(localIdx, false)); S.pendingTargetClipId = null; }
-    } else if (targetClipId) {
-      S.pendingTargetClipId = targetClipId;
-      if (S.sheetState.progress >= 0.98) { requestAnimationFrame(() => scrollFeedToPos(localIdx, false)); S.pendingTargetClipId = null; }
     }
   };
 
@@ -1584,7 +1622,7 @@
   }
 
   function yieldAutoScroll({ fromTouchMove = false } = {}) {
-    if (isProgrammaticScroll) return;
+    if (isProgrammaticScroll || S.sheetState.progress < 0.95 || S.sheetState.isDragging || S.drag.active) return;
     FN.clearRefocusTimer();
     if (S.autoScrollLocked) {
       S.autoScrollLocked = false;
@@ -1603,7 +1641,7 @@
   }, { passive: true });
 
   playerFeedEl.addEventListener('touchmove', () => {
-    if (!S.drag.engaged) yieldAutoScroll({ fromTouchMove: true });
+    if (!S.drag.active && !S.drag.engaged) yieldAutoScroll({ fromTouchMove: true });
   }, { passive: true });
 
   const onFeedTouchEnd = () => {
@@ -1617,7 +1655,12 @@
   playerFeedEl.addEventListener('wheel', () => yieldAutoScroll(), { passive: true });
 
   playerFeedEl.addEventListener('scroll', () => {
-    if (!isProgrammaticScroll) yieldAutoScroll();
+    if (isProgrammaticScroll) {
+      clearTimeout(programmaticScrollTimer);
+      programmaticScrollTimer = setTimeout(finishProgrammaticScroll, 180);
+    } else {
+      yieldAutoScroll();
+    }
     if (!dynamicPagingBusy && S.activeCollection) {
       if (S.loadedPageEnd < S.activeCollection.clipIds.length && playerFeedEl.scrollHeight - (playerFeedEl.scrollTop + playerFeedEl.clientHeight) < 420) {
         appendNextFeedPage();
@@ -1628,12 +1671,16 @@
   }, { passive: true });
 
   function updateFollowPill() {
-    const show = S.sheetState.progress > 0.7 && S.currentPos >= 0 && !S.autoScrollLocked && !isActiveClipVisibleInFeed();
+    const show = S.sheetState.progress > 0.7 && S.currentPos >= 0 && !isProgrammaticScroll && !isActiveClipVisibleInFeed();
     followPillEl.classList.toggle('visible', show);
     if (!show) return;
     const el = S.rowMap.get(S.currentPos);
     const arrow = (el && (el.offsetTop + el.offsetHeight * 0.5) < (playerFeedEl.scrollTop + playerFeedEl.clientHeight * 0.5)) ? ICONS.arrowUp : ICONS.arrowDown;
     followPillEl.innerHTML = `${arrow}<span>Back to playing</span>`;
+  }
+
+  for (const evName of ['pointerdown', 'touchstart']) {
+    followPillEl.addEventListener(evName, e => e.stopPropagation(), { passive: true });
   }
 
   // Synchronize mini-bar, FAB, feed focus dimming, follow pill & tracklist badges
@@ -1665,7 +1712,7 @@
 
   // Collapse player and open a clip's parent discourse inside Explore
   FN.jumpOutToParentDiscourse = function (slug, focusClipId = null) {
-    FN.collapsePlayer();
+    FN.collapsePlayer({ skipRefresh: true });
     FN.selectTab?.('explore');
     FN.pushCollectionScreen?.(`discourse:${slug}`, 'explore', { focusClipId });
   };

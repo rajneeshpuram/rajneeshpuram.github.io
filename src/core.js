@@ -7,9 +7,11 @@ window.S = {
   // Dexie IndexedDB instance
   db: null,
 
-  // Catalog metadata & LRU caches
+  // Catalog metadata, series table & LRU caches
   metaList: [],
   metaBySlug: new Map(),
+  seriesList: [],
+  seriesById: new Map(),
   textLru: new Map(),
   audioMapLru: new Map(),
 
@@ -170,16 +172,17 @@ window.FN = window.FN || {};
     return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
   };
 
-  // Extract trailing discourse number from title or fallback
+  // Extract episode number or trailing discourse number from title
   FN.extractDiscourseNum = function (doc, fallbackNum) {
+    if (Number.isInteger(doc?.e) && doc.e > 0) return String(doc.e);
     if (!doc?.t) return String(fallbackNum);
     const m = doc.t.match(/(?:#|\b)(\d+)\s*$/);
     return m ? m[1] : String(fallbackNum);
   };
 
-  // Build canonical clip ID ("slug#start-end")
-  FN.makeClipId = function (slug, start, end = start) {
-    return `${slug}#${start}-${end}`;
+  // Build canonical clip ID ("{talkId}#{lineIndex}")
+  FN.makeClipId = function (slug, start, _end = start) {
+    return `${slug}#${start}`;
   };
 
   // Parse clip ID into { slug, start, end }
@@ -511,17 +514,29 @@ window.FN = window.FN || {};
     }
   };
 
-  function decodeAudioMap(pFlat) {
-    const n = (pFlat.length / 4) | 0;
-    const out = new Array(n);
-    let tDs = 0, b0 = 0;
+  // Decode 2-int delta-encoded [dt_ds, db] array into contiguous [t0, t1, b0, b1]
+  function decodeAudioMap(pFlat, durDs = 0, totalBytes = 0) {
+    if (!Array.isArray(pFlat) || !pFlat.length) return null;
+    const n = (pFlat.length / 2) | 0;
+    const startsT = new Float64Array(n);
+    const startsB = new Array(n);
+    let tDs = 0;
+    let b = 0;
     for (let i = 0; i < n; i++) {
-      const base = i * 4;
-      tDs += pFlat[base];
-      const durDs = pFlat[base + 1];
-      b0 += pFlat[base + 2];
-      const blen = pFlat[base + 3];
-      out[i] = [tDs / 10, (tDs + durDs) / 10, b0, b0 + blen - 1];
+      tDs += Number(pFlat[i * 2] || 0);
+      b += Number(pFlat[i * 2 + 1] || 0);
+      startsT[i] = tDs / 10;
+      startsB[i] = b;
+    }
+    const endT = durDs > 0 ? durDs / 10 : startsT[n - 1];
+    const endB = totalBytes > 0 ? totalBytes - 1 : startsB[n - 1];
+    const out = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const t0 = startsT[i];
+      const t1 = i + 1 < n ? Math.max(t0, startsT[i + 1]) : Math.max(t0, endT);
+      const b0 = startsB[i];
+      const b1 = i + 1 < n ? Math.max(b0, startsB[i + 1] - 1) : Math.max(b0, endB);
+      out[i] = [t0, t1, b0, b1];
     }
     return out;
   }
@@ -532,8 +547,10 @@ window.FN = window.FN || {};
     if (!missing.length) return;
     const recs = await db.catalog_audio.bulkGet(missing);
     for (let i = 0; i < missing.length; i++) {
-      const decoded = recs[i]?.p ? decodeAudioMap(recs[i].p) : null;
-      lruSet(S.audioMapLru, missing[i], decoded, MAX_AUDIO_MAP_CACHE);
+      const key = missing[i];
+      const meta = S.metaBySlug.get(key);
+      const decoded = recs[i]?.p ? decodeAudioMap(recs[i].p, meta?.d || 0, meta?.b || 0) : null;
+      lruSet(S.audioMapLru, key, decoded, MAX_AUDIO_MAP_CACHE);
     }
   };
 
@@ -737,12 +754,33 @@ window.FN = window.FN || {};
       }))),
     ]);
 
+    // Auto-migrate numeric talk IDs in IndexedDB to string keys
+    if (metas.length && typeof metas[0].k !== 'string') {
+      const [texts, audios] = await Promise.all([db.catalog_text.toArray(), db.catalog_audio.toArray()]);
+      const fixedMetas = metas.map(m => ({ ...m, k: String(m.k) }));
+      const fixedTexts = texts.map(t => ({ ...t, k: String(t.k) }));
+      const fixedAudios = audios.map(a => ({ ...a, k: String(a.k) }));
+      await db.transaction('rw', db.catalog_meta, db.catalog_text, db.catalog_audio, db.query_cache, async () => {
+        await db.catalog_meta.clear();
+        await db.catalog_text.clear();
+        await db.catalog_audio.clear();
+        await db.query_cache.clear();
+        await db.catalog_meta.bulkPut(fixedMetas);
+        await db.catalog_text.bulkPut(fixedTexts);
+        if (fixedAudios.length) await db.catalog_audio.bulkPut(fixedAudios);
+      });
+      metas.splice(0, metas.length, ...fixedMetas);
+    }
+
     S.metaList = metas;
     S.metaBySlug = new Map(metas.map(m => [m.k, m]));
 
     for (const p of prefRows) {
       if (p.key in S.prefs) S.prefs[p.key] = p.value;
     }
+    const seriesPref = prefRows.find(p => p.key === 'seriesCatalog');
+    S.seriesList = Array.isArray(seriesPref?.value) ? seriesPref.value : [];
+    S.seriesById = new Map(S.seriesList.map(sr => [sr.id, sr]));
 
     S.userCollections = new Map(cols.map(c => [c.id, c]));
     await ensureLikedCollection();
@@ -771,7 +809,7 @@ window.FN = window.FN || {};
       ? { id: c.id, kind: c.kind, title: c.title, query: c.query, createdAt: c.createdAt, updatedAt: c.updatedAt }
       : c
     );
-    const cleanPrefs = prefRows.filter(p => p.key !== 'downloadMeta');
+    const cleanPrefs = prefRows.filter(p => p.key !== 'downloadMeta' && p.key !== 'seriesCatalog');
     const payload = { format: 'osho-audio-backup', version: 1, exportedAt: new Date().toISOString(), collections: cleanCollections, history, prefs: cleanPrefs };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
@@ -787,6 +825,7 @@ window.FN = window.FN || {};
       if (data?.format !== 'osho-audio-backup' || !Array.isArray(data.collections) || !Array.isArray(data.history)) {
         throw new Error('Invalid backup file format');
       }
+      const preservedSeries = await db.prefs.get('seriesCatalog');
       await db.transaction('rw', db.collections, db.history, db.prefs, db.query_cache, async () => {
         await db.collections.clear();
         await db.history.clear();
@@ -794,7 +833,10 @@ window.FN = window.FN || {};
         await db.query_cache.clear();
         if (data.collections.length) await db.collections.bulkPut(data.collections);
         if (data.history.length) await db.history.bulkAdd(data.history.map(({ id, ...rest }) => rest));
-        if (Array.isArray(data.prefs) && data.prefs.length) await db.prefs.bulkPut(data.prefs);
+        if (Array.isArray(data.prefs) && data.prefs.length) {
+          await db.prefs.bulkPut(data.prefs.filter(p => p.key !== 'seriesCatalog'));
+        }
+        if (preservedSeries) await db.prefs.put(preservedSeries);
       });
       await FN.loadAllStateFromDb();
       if (S.audio) S.audio.playbackRate = S.prefs.speed || 1;
@@ -900,6 +942,8 @@ window.FN = window.FN || {};
       });
       S.textLru.clear(); S.audioMapLru.clear();
       S.metaList = []; S.metaBySlug.clear();
+      S.seriesList = []; S.seriesById.clear();
+      let seriesHeader = null;
 
       const flush = async () => {
         if (!metaBatch.length) return;
@@ -917,16 +961,34 @@ window.FN = window.FN || {};
         if (!trimmed) return;
         let rec;
         try { rec = JSON.parse(trimmed); } catch { return; }
+        if (rec._meta && Array.isArray(rec.series)) {
+          seriesHeader = rec.series;
+          S.seriesList = seriesHeader;
+          S.seriesById = new Map(seriesHeader.map(sr => [sr.id, sr]));
+          return;
+        }
+        const seriesRec = S.seriesById.get(rec.s);
+        const seriesTitle = seriesRec?.title || (typeof rec.s === 'string' ? rec.s : '');
         const rawText = String(rec.c || '');
-        const clipCount = rawText ? rawText.split('\n').length : 0;
+        const clipCount = Number.isInteger(rec.n) && rec.n > 0 ? rec.n : (rawText ? rawText.split('\n').length : 0);
+        const hasAudio = Boolean(rec.u) && Array.isArray(rec.p) && rec.p.length > 0;
+        const k = String(rec.k);
         const meta = {
-          k: rec.k, v: rec.v || rec.k, t: rec.t || rec.k,
-          s: rec.s || '', l: rec.l || '', u: rec.u || '',
-          a: rec.a !== false, clipCount,
+          k,
+          t: rec.t || k,
+          sId: rec.s,
+          s: seriesTitle,
+          e: rec.e ?? null,
+          l: rec.l || seriesRec?.lang || '',
+          u: rec.u || '',
+          d: rec.d || 0,
+          b: rec.b || 0,
+          a: hasAudio,
+          clipCount,
         };
         metaBatch.push(meta);
-        textBatch.push({ k: rec.k, c: rawText });
-        if (rec.a !== false && rec.p) audioBatch.push({ k: rec.k, p: rec.p });
+        textBatch.push({ k, c: rawText });
+        if (hasAudio) audioBatch.push({ k, p: rec.p });
         S.metaList.push(meta);
         S.metaBySlug.set(meta.k, meta);
       };
@@ -947,6 +1009,7 @@ window.FN = window.FN || {};
       }
       await flush();
 
+      if (seriesHeader) await FN.setPref('seriesCatalog', seriesHeader);
       await db.download_chunks.clear();
       await FN.setPref('downloadMeta', null);
       await FN.setPref('catalogUrl', sourceUrl);
@@ -1161,9 +1224,14 @@ window.FN = window.FN || {};
     };
   }
 
-  // Group discourses by series sorted by size descending
+  // Group discourses by series (including empty coming-soon series from S.seriesList)
   FN.getSeriesGroups = function (langFilter = 'all', applyContentLang = true) {
     const map = new Map();
+    for (const sr of S.seriesList) {
+      if (langFilter !== 'all' && sr.lang !== langFilter) continue;
+      if (applyContentLang && langFilter === 'all' && FN.getContentLang() !== 'both' && sr.lang && sr.lang !== FN.getContentLang()) continue;
+      if (!map.has(sr.title)) map.set(sr.title, []);
+    }
     const preferredDocs = applyContentLang && langFilter === 'all' && FN.getContentLang() !== 'both'
       ? S.metaList.filter(doc => FN.matchesContentLang(doc)) : S.metaList;
     const docs = preferredDocs.length ? preferredDocs : S.metaList;
@@ -1176,11 +1244,11 @@ window.FN = window.FN || {};
     return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
   };
 
-  // Return naturally-sorted discourses belonging to a series
+  // Return episode-sorted discourses belonging to a series
   FN.getSortedDocsInSeries = function (seriesName) {
     return S.metaList
       .filter(d => (d.s || 'Individual Discourses') === seriesName)
-      .sort((a, b) => a.t.localeCompare(b.t, undefined, { numeric: true }));
+      .sort((a, b) => (a.e ?? 999999) - (b.e ?? 999999) || a.t.localeCompare(b.t, undefined, { numeric: true }));
   };
 
   // Execute bilingual full-corpus query with IndexedDB query_cache
@@ -1252,11 +1320,11 @@ window.FN = window.FN || {};
     const matchedSeries = [];
     for (const [seriesName, docs] of FN.getSeriesGroups('all')) {
       const matchingDocs = docs.filter(doc => FN.matchesContentLang(doc));
-      if (!matchingDocs.length) continue;
+      if (docs.length > 0 && !matchingDocs.length) continue;
       const sc = scoreText(seriesName);
       if (sc > 0) matchedSeries.push({ name: seriesName, count: matchingDocs.length, score: sc });
     }
-    matchedSeries.sort((a, b) => b.score - a.score || b.count - a.count || a.name.localeCompare(b.name));
+    matchedSeries.sort((a, b) => b.score - a.score || Number(b.count > 0) - Number(a.count > 0) || b.count - a.count || a.name.localeCompare(b.name));
 
     const matchedDiscourses = [];
     for (const doc of S.metaList) {
@@ -1403,7 +1471,7 @@ window.FN = window.FN || {};
     return null;
   };
 
-  // Compute global clip index to resume from inside a resolved collection
+  // Compute global clip index to resume from inside a resolved collection (context-strict)
   FN.computeResumeIndex = function (col) {
     if (!col || !col.clipIds.length || col.kind === 'recents') return 0;
     const indexMap = new Map();
@@ -1417,16 +1485,7 @@ window.FN = window.FN || {};
         return ev.event === 'completed' ? Math.min(col.clipIds.length - 1, idx + 1) : idx;
       }
     }
-    for (let i = S.historyEvents.length - 1; i >= 0; i--) {
-      const ev = S.historyEvents[i];
-      if (ev.event === 'unmarked') continue;
-      if (indexMap.has(ev.clipId)) {
-        const idx = indexMap.get(ev.clipId);
-        return ev.event === 'completed' ? Math.min(col.clipIds.length - 1, idx + 1) : idx;
-      }
-    }
-    const firstUn = col.clipIds.findIndex(id => !S.completedClipIds.has(id));
-    return firstUn >= 0 ? firstUn : 0;
+    return 0;
   };
 
   // Compute pinned + recent Continue Listening shelf entries
@@ -1572,20 +1631,10 @@ window.FN = window.FN || {};
 
       const rowStart = audioMap ? audioMap[parsed.start] : null;
       const rowEnd = audioMap ? audioMap[parsed.end] : null;
-      const nextRow = audioMap ? audioMap[parsed.end + 1] : null;
 
-      let b0 = rowStart ? rowStart[2] : NaN;
-      let b1 = rowEnd ? rowEnd[3] : NaN;
-      let tailEnd = b1;
-
-      if (Number.isFinite(b0) && Number.isFinite(b1) && nextRow && nextRow[2] > b1 + 1) {
-        const gapSec = nextRow[0] - rowEnd[1];
-        if (gapSec >= 0 && gapSec <= 6.0) tailEnd = nextRow[2] - 1;
-        else if (gapSec > 6.0) {
-          const speechDur = Math.max(0.5, rowEnd[1] - rowStart[0]);
-          tailEnd = Math.min(nextRow[2] - 1, b1 + Math.round(((b1 - b0) / speechDur) * 1.2));
-        }
-      }
+      const b0 = rowStart ? rowStart[2] : NaN;
+      const b1 = rowEnd ? rowEnd[3] : NaN;
+      const tailEnd = b1;
 
       items.push({
         pos: posOffset + i,

@@ -318,7 +318,6 @@
         (canAudio ? `<button class="sheet-menu-btn" data-act="export-mp3"><span class="sheet-menu-btn-left">${ICONS.exportFile}<span class="sheet-menu-btn-label">Export MP3</span></span></button>` : '') +
         (S.activeCollection?.kind !== 'discourse' ? `<button class="sheet-menu-btn" data-act="parent"><span class="sheet-menu-btn-left">${ICONS.arrowRight}<span class="sheet-menu-btn-label">Open ${FN.esc(item.title)}</span></span></button>` : '') +
         `<button class="sheet-menu-btn" data-act="copy"><span class="sheet-menu-btn-left">${ICONS.copy}<span class="sheet-menu-btn-label">Copy text</span></span></button>` +
-        (meta ? `<button class="sheet-menu-btn" data-act="oshoworld"><span class="sheet-menu-btn-left">${ICONS.external}<span class="sheet-menu-btn-label">Open on OshoWorld</span></span></button>` : '') +
       `</div>`;
 
     modalSheet.querySelector('[data-act="like"]').onclick = async () => { FN.closeModal(); await FN.toggleLikeClip(item.clipId); };
@@ -350,10 +349,6 @@
       try { await navigator.clipboard.writeText(`${item.text}\n— Osho, ${item.title}`); FN.showToast('Text copied'); }
       catch { FN.showToast('Unable to copy'); }
     };
-    modalSheet.querySelector('[data-act="oshoworld"]')?.addEventListener('click', () => {
-      FN.closeModal();
-      window.open(`https://oshoworld.com/${encodeURIComponent(meta.v || item.slug)}`, '_blank', 'noopener');
-    });
     FN.openModal();
   };
 
@@ -560,6 +555,7 @@
             screenEl.querySelector('#colBackErr').onclick = () => FN.popTabScreen(tab);
             return;
           }
+          const prevRenderedCount = renderedCount;
           currentCol = col;
           renderedCount = 0;
 
@@ -808,7 +804,7 @@
             } finally { appending = false; }
           };
 
-          let initialBatch = PREVIEW_PAGE_SIZE;
+          let initialBatch = Math.max(PREVIEW_PAGE_SIZE, prevRenderedCount);
           if (focusClipId) {
             const fIdx = col.clipIds.indexOf(focusClipId);
             if (fIdx >= initialBatch) initialBatch = Math.min(col.clipIds.length, fIdx + 16);
@@ -888,7 +884,6 @@
         (offlineCount > 0 ? `<button class="sheet-menu-btn" data-act="clear-offline"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Remove offline audio</span></span></button>` : '') +
         (col.kind === 'query' ? `<button class="sheet-menu-btn" data-act="delete-col"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Delete Collection</span></span></button>` : '') +
         (meta?.s ? `<button class="sheet-menu-btn" data-act="series"><span class="sheet-menu-btn-left">${ICONS.arrowRight}<span class="sheet-menu-btn-label">Open ${FN.esc(meta.s)}</span></span></button>` : '') +
-        (meta ? `<button class="sheet-menu-btn" data-act="oshoworld"><span class="sheet-menu-btn-left">${ICONS.external}<span class="sheet-menu-btn-label">Open on OshoWorld</span></span></button>` : '') +
       `</div>`;
 
     modalSheet.querySelector('[data-act="mark-complete"]')?.addEventListener('click', () => {
@@ -951,7 +946,6 @@
       });
     });
     modalSheet.querySelector('[data-act="series"]')?.addEventListener('click', () => { FN.closeModal(); FN.pushSeriesDetailScreen(meta.s, tab); });
-    modalSheet.querySelector('[data-act="oshoworld"]')?.addEventListener('click', () => { FN.closeModal(); window.open(`https://oshoworld.com/${encodeURIComponent(meta.v || meta.k)}`, '_blank', 'noopener'); });
     FN.openModal();
   }
 
@@ -1098,6 +1092,11 @@
         const draw = () => {
           if (!screenEl.isConnected) return;
           const docs = FN.getSortedDocsInSeries(seriesName);
+          const seriesRec = S.seriesList.find(sr => sr.title === seriesName) || null;
+          const expectedTalks = seriesRec?.expectedTalks || docs.length;
+          const seriesMetaLine = !docs.length
+            ? (expectedTalks > 0 ? `${expectedTalks} discourse${expectedTalks === 1 ? '' : 's'} · Not available yet` : 'Not available yet')
+            : (expectedTalks > docs.length ? `${docs.length} of ${expectedTalks} discourses available` : `${docs.length} discourse${docs.length === 1 ? '' : 's'}`);
           let totalClips = 0, completedClips = 0;
           const slugSet = new Set(docs.map(d => d.k));
           for (const d of docs) {
@@ -1110,7 +1109,9 @@
           let resumeSlug = docs.find(d => d.a !== false)?.k || docs[0]?.k || null, foundHist = false;
           for (let i = S.historyEvents.length - 1; i >= 0; i--) {
             const ev = S.historyEvents[i];
-            if (ev.event !== 'unmarked' && slugSet.has(ev.slug)) { resumeSlug = ev.slug; foundHist = true; break; }
+            if (ev.event !== 'unmarked' && slugSet.has(ev.slug) && ev.collectionKey === `discourse:${ev.slug}`) {
+              resumeSlug = ev.slug; foundHist = true; break;
+            }
           }
           if (!foundHist) {
             for (const d of docs) {
@@ -1134,7 +1135,7 @@
                 `<div class="collection-hero-info">` +
                   `<div class="collection-kicker">Discourse Series</div>` +
                   `<h1>${FN.esc(seriesName)}</h1>` +
-                  `<p class="collection-meta-line">${docs.length} discourse${docs.length === 1 ? '' : 's'}</p>` +
+                  `<p class="collection-meta-line">${FN.esc(seriesMetaLine)}</p>` +
                   `<div class="collection-progress-row">` +
                     `<div class="progress-track"><div class="progress-fill" style="width:${exactPct.toFixed(1)}%"></div></div>` +
                     `<span class="collection-progress-pct ${pct === 0 ? 'dim' : ''}">${pct}%</span>` +
@@ -1165,6 +1166,9 @@
           screenEl.querySelector('#seriesPlayBtn').onclick = () => { if (resumeSlug) FN.openInExpandedPlayer(`discourse:${resumeSlug}`, { expand: true, autoPlay: true }); };
 
           const list = screenEl.querySelector('#seriesList');
+          if (!docs.length) {
+            list.innerHTML = `<div class="empty-state"><h3>Not available yet</h3><p>This Osho series is recognized in the catalog, but its synced audio and transcripts haven’t been added yet.</p></div>`;
+          }
           for (let di = 0; di < docs.length; di++) {
             const doc = docs[di];
             let done = 0, off = 0;
@@ -1463,7 +1467,7 @@
 
     // 4. Popular Series Shelf
     const rankedSeries = FN.getSeriesGroups('all', false).filter(([name, docs]) => {
-      if (name === 'Individual Discourses') return false;
+      if (name === 'Individual Discourses' || !docs.length) return false;
       if (FN.getContentLang() === 'both') return true;
       const counts = new Map();
       for (const doc of docs) if (doc.l) counts.set(doc.l, (counts.get(doc.l) || 0) + 1);
@@ -1681,7 +1685,7 @@
             const list = document.createElement('div'); list.className = 'media-list';
             for (const s of res.series) {
               const row = document.createElement('button'); row.className = 'media-row';
-              row.innerHTML = `<div class="artwork media-thumb" style="${FN.coverStyleAttr(s.name)}">${FN.coverInnerHtml(s.name)}</div><div class="media-info"><h4 class="media-title">${FN.esc(s.name)}</h4><div class="media-sub"><span>Series · ${s.count} discourse${s.count === 1 ? '' : 's'}</span></div></div>`;
+              row.innerHTML = `<div class="artwork media-thumb" style="${FN.coverStyleAttr(s.name)}">${FN.coverInnerHtml(s.name)}</div><div class="media-info"><h4 class="media-title">${FN.esc(s.name)}</h4><div class="media-sub"><span>Series · ${s.count ? `${s.count} discourse${s.count === 1 ? '' : 's'}` : 'Not available yet'}</span></div></div>`;
               row.onclick = () => { rememberSearch(q); input.blur(); FN.pushSeriesDetailScreen(s.name, 'explore'); };
               list.appendChild(row);
             }
@@ -1814,7 +1818,7 @@
         `<div class="artwork media-thumb" style="${FN.coverStyleAttr(seriesName)}">${FN.coverInnerHtml(seriesName)}</div>` +
         `<div class="media-info">` +
           `<h4 class="media-title">${FN.esc(seriesName)}</h4>` +
-          `<div class="media-sub"><span>${docs.length} discourse${docs.length === 1 ? '' : 's'}</span></div>` +
+          `<div class="media-sub"><span>${docs.length ? `${docs.length} discourse${docs.length === 1 ? '' : 's'}` : 'Not available yet'}</span></div>` +
         `</div>`;
       row.onclick = () => FN.pushSeriesDetailScreen(seriesName, 'explore');
       list.appendChild(row);
@@ -1966,7 +1970,8 @@
                 await db.catalog_meta.clear(); await db.catalog_text.clear(); await db.catalog_audio.clear(); await db.query_cache.clear(); await db.download_chunks.clear();
               });
               await FN.setPref('downloadMeta', null);
-              S.metaList = []; S.metaBySlug.clear(); S.textLru.clear(); S.audioMapLru.clear();
+              await FN.setPref('seriesCatalog', []);
+              S.metaList = []; S.metaBySlug.clear(); S.seriesList = []; S.seriesById.clear(); S.textLru.clear(); S.audioMapLru.clear();
               S.activeCollection = null; S.feedItems = [];
               playerSheetEl.classList.remove('has-session'); appFrameEl.classList.remove('has-mini');
               FN.setSheetRestState(0);
@@ -1976,8 +1981,12 @@
           user: {
             t: 'Wipe user data?', b: 'Removes collections, history, and preferences.',
             fn: async () => {
+              const keepSeries = await db.prefs.get('seriesCatalog');
+              const keepUrl = await db.prefs.get('catalogUrl');
               await db.transaction('rw', db.collections, db.history, db.prefs, async () => {
                 await db.collections.clear(); await db.history.clear(); await db.prefs.clear();
+                if (keepSeries) await db.prefs.put(keepSeries);
+                if (keepUrl) await db.prefs.put(keepUrl);
               });
               await FN.loadAllStateFromDb();
               FN.renderTabRoot(S.nav.activeTab); if (S.tabRendered.home) FN.renderHomeRoot();

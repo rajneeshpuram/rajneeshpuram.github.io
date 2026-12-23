@@ -2341,6 +2341,26 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 body.dragging .drop-overlay { display: flex; }
 .drop-overlay strong { font-size: 1.08rem; color: var(--accent-bright); }
 .drop-overlay span { font-size: 0.84rem; color: var(--ink-soft); }
+
+/* @FOLLOW_PILL_TOUCH_PATCH */
+.follow-pill {
+  min-height: 44px;
+  padding: 10px 18px;
+  background: rgba(0, 0, 0, 0.52);
+  color: rgba(255, 255, 255, 0.94);
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  touch-action: manipulation;
+}
+.follow-pill::before {
+  content: "";
+  position: absolute;
+  inset: -14px -20px;
+  border-radius: 999px;
+}
+
 </style>
 
 <div class="drop-overlay">
@@ -2486,7 +2506,7 @@ body.dragging .drop-overlay { display: flex; }
    Read-only global constants consumed by core.js, player.js, and screens.js.
    ============================================================================= */
 
-const DEFAULT_CATALOG_URL = 'https://github.com/rajneesh-live/words-by-rajneesh/raw/refs/heads/main/osho-corpus.ndjson.br';
+const DEFAULT_CATALOG_URL = './osho-corpus.ndjson.br';
 const IS_FILE_BUILD = window.location.protocol === 'file:';
 const SPEED_STEPS = [0.85, 1, 1.15, 1.25, 1.5, 1.75];
 const SLEEP_OPTIONS = [
@@ -2909,9 +2929,11 @@ window.S = {
   // Dexie IndexedDB instance
   db: null,
 
-  // Catalog metadata & LRU caches
+  // Catalog metadata, series table & LRU caches
   metaList: [],
   metaBySlug: new Map(),
+  seriesList: [],
+  seriesById: new Map(),
   textLru: new Map(),
   audioMapLru: new Map(),
 
@@ -3072,16 +3094,17 @@ window.FN = window.FN || {};
     return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
   };
 
-  // Extract trailing discourse number from title or fallback
+  // Extract episode number or trailing discourse number from title
   FN.extractDiscourseNum = function (doc, fallbackNum) {
+    if (Number.isInteger(doc?.e) && doc.e > 0) return String(doc.e);
     if (!doc?.t) return String(fallbackNum);
     const m = doc.t.match(/(?:#|\b)(\d+)\s*$/);
     return m ? m[1] : String(fallbackNum);
   };
 
-  // Build canonical clip ID ("slug#start-end")
-  FN.makeClipId = function (slug, start, end = start) {
-    return `${slug}#${start}-${end}`;
+  // Build canonical clip ID ("{talkId}#{lineIndex}")
+  FN.makeClipId = function (slug, start, _end = start) {
+    return `${slug}#${start}`;
   };
 
   // Parse clip ID into { slug, start, end }
@@ -3413,17 +3436,29 @@ window.FN = window.FN || {};
     }
   };
 
-  function decodeAudioMap(pFlat) {
-    const n = (pFlat.length / 4) | 0;
-    const out = new Array(n);
-    let tDs = 0, b0 = 0;
+  // Decode 2-int delta-encoded [dt_ds, db] array into contiguous [t0, t1, b0, b1]
+  function decodeAudioMap(pFlat, durDs = 0, totalBytes = 0) {
+    if (!Array.isArray(pFlat) || !pFlat.length) return null;
+    const n = (pFlat.length / 2) | 0;
+    const startsT = new Float64Array(n);
+    const startsB = new Array(n);
+    let tDs = 0;
+    let b = 0;
     for (let i = 0; i < n; i++) {
-      const base = i * 4;
-      tDs += pFlat[base];
-      const durDs = pFlat[base + 1];
-      b0 += pFlat[base + 2];
-      const blen = pFlat[base + 3];
-      out[i] = [tDs / 10, (tDs + durDs) / 10, b0, b0 + blen - 1];
+      tDs += Number(pFlat[i * 2] || 0);
+      b += Number(pFlat[i * 2 + 1] || 0);
+      startsT[i] = tDs / 10;
+      startsB[i] = b;
+    }
+    const endT = durDs > 0 ? durDs / 10 : startsT[n - 1];
+    const endB = totalBytes > 0 ? totalBytes - 1 : startsB[n - 1];
+    const out = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const t0 = startsT[i];
+      const t1 = i + 1 < n ? Math.max(t0, startsT[i + 1]) : Math.max(t0, endT);
+      const b0 = startsB[i];
+      const b1 = i + 1 < n ? Math.max(b0, startsB[i + 1] - 1) : Math.max(b0, endB);
+      out[i] = [t0, t1, b0, b1];
     }
     return out;
   }
@@ -3434,8 +3469,10 @@ window.FN = window.FN || {};
     if (!missing.length) return;
     const recs = await db.catalog_audio.bulkGet(missing);
     for (let i = 0; i < missing.length; i++) {
-      const decoded = recs[i]?.p ? decodeAudioMap(recs[i].p) : null;
-      lruSet(S.audioMapLru, missing[i], decoded, MAX_AUDIO_MAP_CACHE);
+      const key = missing[i];
+      const meta = S.metaBySlug.get(key);
+      const decoded = recs[i]?.p ? decodeAudioMap(recs[i].p, meta?.d || 0, meta?.b || 0) : null;
+      lruSet(S.audioMapLru, key, decoded, MAX_AUDIO_MAP_CACHE);
     }
   };
 
@@ -3639,12 +3676,33 @@ window.FN = window.FN || {};
       }))),
     ]);
 
+    // Auto-migrate numeric talk IDs in IndexedDB to string keys
+    if (metas.length && typeof metas[0].k !== 'string') {
+      const [texts, audios] = await Promise.all([db.catalog_text.toArray(), db.catalog_audio.toArray()]);
+      const fixedMetas = metas.map(m => ({ ...m, k: String(m.k) }));
+      const fixedTexts = texts.map(t => ({ ...t, k: String(t.k) }));
+      const fixedAudios = audios.map(a => ({ ...a, k: String(a.k) }));
+      await db.transaction('rw', db.catalog_meta, db.catalog_text, db.catalog_audio, db.query_cache, async () => {
+        await db.catalog_meta.clear();
+        await db.catalog_text.clear();
+        await db.catalog_audio.clear();
+        await db.query_cache.clear();
+        await db.catalog_meta.bulkPut(fixedMetas);
+        await db.catalog_text.bulkPut(fixedTexts);
+        if (fixedAudios.length) await db.catalog_audio.bulkPut(fixedAudios);
+      });
+      metas.splice(0, metas.length, ...fixedMetas);
+    }
+
     S.metaList = metas;
     S.metaBySlug = new Map(metas.map(m => [m.k, m]));
 
     for (const p of prefRows) {
       if (p.key in S.prefs) S.prefs[p.key] = p.value;
     }
+    const seriesPref = prefRows.find(p => p.key === 'seriesCatalog');
+    S.seriesList = Array.isArray(seriesPref?.value) ? seriesPref.value : [];
+    S.seriesById = new Map(S.seriesList.map(sr => [sr.id, sr]));
 
     S.userCollections = new Map(cols.map(c => [c.id, c]));
     await ensureLikedCollection();
@@ -3673,7 +3731,7 @@ window.FN = window.FN || {};
       ? { id: c.id, kind: c.kind, title: c.title, query: c.query, createdAt: c.createdAt, updatedAt: c.updatedAt }
       : c
     );
-    const cleanPrefs = prefRows.filter(p => p.key !== 'downloadMeta');
+    const cleanPrefs = prefRows.filter(p => p.key !== 'downloadMeta' && p.key !== 'seriesCatalog');
     const payload = { format: 'osho-audio-backup', version: 1, exportedAt: new Date().toISOString(), collections: cleanCollections, history, prefs: cleanPrefs };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
@@ -3689,6 +3747,7 @@ window.FN = window.FN || {};
       if (data?.format !== 'osho-audio-backup' || !Array.isArray(data.collections) || !Array.isArray(data.history)) {
         throw new Error('Invalid backup file format');
       }
+      const preservedSeries = await db.prefs.get('seriesCatalog');
       await db.transaction('rw', db.collections, db.history, db.prefs, db.query_cache, async () => {
         await db.collections.clear();
         await db.history.clear();
@@ -3696,7 +3755,10 @@ window.FN = window.FN || {};
         await db.query_cache.clear();
         if (data.collections.length) await db.collections.bulkPut(data.collections);
         if (data.history.length) await db.history.bulkAdd(data.history.map(({ id, ...rest }) => rest));
-        if (Array.isArray(data.prefs) && data.prefs.length) await db.prefs.bulkPut(data.prefs);
+        if (Array.isArray(data.prefs) && data.prefs.length) {
+          await db.prefs.bulkPut(data.prefs.filter(p => p.key !== 'seriesCatalog'));
+        }
+        if (preservedSeries) await db.prefs.put(preservedSeries);
       });
       await FN.loadAllStateFromDb();
       if (S.audio) S.audio.playbackRate = S.prefs.speed || 1;
@@ -3802,6 +3864,8 @@ window.FN = window.FN || {};
       });
       S.textLru.clear(); S.audioMapLru.clear();
       S.metaList = []; S.metaBySlug.clear();
+      S.seriesList = []; S.seriesById.clear();
+      let seriesHeader = null;
 
       const flush = async () => {
         if (!metaBatch.length) return;
@@ -3819,16 +3883,34 @@ window.FN = window.FN || {};
         if (!trimmed) return;
         let rec;
         try { rec = JSON.parse(trimmed); } catch { return; }
+        if (rec._meta && Array.isArray(rec.series)) {
+          seriesHeader = rec.series;
+          S.seriesList = seriesHeader;
+          S.seriesById = new Map(seriesHeader.map(sr => [sr.id, sr]));
+          return;
+        }
+        const seriesRec = S.seriesById.get(rec.s);
+        const seriesTitle = seriesRec?.title || (typeof rec.s === 'string' ? rec.s : '');
         const rawText = String(rec.c || '');
-        const clipCount = rawText ? rawText.split('\n').length : 0;
+        const clipCount = Number.isInteger(rec.n) && rec.n > 0 ? rec.n : (rawText ? rawText.split('\n').length : 0);
+        const hasAudio = Boolean(rec.u) && Array.isArray(rec.p) && rec.p.length > 0;
+        const k = String(rec.k);
         const meta = {
-          k: rec.k, v: rec.v || rec.k, t: rec.t || rec.k,
-          s: rec.s || '', l: rec.l || '', u: rec.u || '',
-          a: rec.a !== false, clipCount,
+          k,
+          t: rec.t || k,
+          sId: rec.s,
+          s: seriesTitle,
+          e: rec.e ?? null,
+          l: rec.l || seriesRec?.lang || '',
+          u: rec.u || '',
+          d: rec.d || 0,
+          b: rec.b || 0,
+          a: hasAudio,
+          clipCount,
         };
         metaBatch.push(meta);
-        textBatch.push({ k: rec.k, c: rawText });
-        if (rec.a !== false && rec.p) audioBatch.push({ k: rec.k, p: rec.p });
+        textBatch.push({ k, c: rawText });
+        if (hasAudio) audioBatch.push({ k, p: rec.p });
         S.metaList.push(meta);
         S.metaBySlug.set(meta.k, meta);
       };
@@ -3849,6 +3931,7 @@ window.FN = window.FN || {};
       }
       await flush();
 
+      if (seriesHeader) await FN.setPref('seriesCatalog', seriesHeader);
       await db.download_chunks.clear();
       await FN.setPref('downloadMeta', null);
       await FN.setPref('catalogUrl', sourceUrl);
@@ -4063,9 +4146,14 @@ window.FN = window.FN || {};
     };
   }
 
-  // Group discourses by series sorted by size descending
+  // Group discourses by series (including empty coming-soon series from S.seriesList)
   FN.getSeriesGroups = function (langFilter = 'all', applyContentLang = true) {
     const map = new Map();
+    for (const sr of S.seriesList) {
+      if (langFilter !== 'all' && sr.lang !== langFilter) continue;
+      if (applyContentLang && langFilter === 'all' && FN.getContentLang() !== 'both' && sr.lang && sr.lang !== FN.getContentLang()) continue;
+      if (!map.has(sr.title)) map.set(sr.title, []);
+    }
     const preferredDocs = applyContentLang && langFilter === 'all' && FN.getContentLang() !== 'both'
       ? S.metaList.filter(doc => FN.matchesContentLang(doc)) : S.metaList;
     const docs = preferredDocs.length ? preferredDocs : S.metaList;
@@ -4078,11 +4166,11 @@ window.FN = window.FN || {};
     return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
   };
 
-  // Return naturally-sorted discourses belonging to a series
+  // Return episode-sorted discourses belonging to a series
   FN.getSortedDocsInSeries = function (seriesName) {
     return S.metaList
       .filter(d => (d.s || 'Individual Discourses') === seriesName)
-      .sort((a, b) => a.t.localeCompare(b.t, undefined, { numeric: true }));
+      .sort((a, b) => (a.e ?? 999999) - (b.e ?? 999999) || a.t.localeCompare(b.t, undefined, { numeric: true }));
   };
 
   // Execute bilingual full-corpus query with IndexedDB query_cache
@@ -4154,11 +4242,11 @@ window.FN = window.FN || {};
     const matchedSeries = [];
     for (const [seriesName, docs] of FN.getSeriesGroups('all')) {
       const matchingDocs = docs.filter(doc => FN.matchesContentLang(doc));
-      if (!matchingDocs.length) continue;
+      if (docs.length > 0 && !matchingDocs.length) continue;
       const sc = scoreText(seriesName);
       if (sc > 0) matchedSeries.push({ name: seriesName, count: matchingDocs.length, score: sc });
     }
-    matchedSeries.sort((a, b) => b.score - a.score || b.count - a.count || a.name.localeCompare(b.name));
+    matchedSeries.sort((a, b) => b.score - a.score || Number(b.count > 0) - Number(a.count > 0) || b.count - a.count || a.name.localeCompare(b.name));
 
     const matchedDiscourses = [];
     for (const doc of S.metaList) {
@@ -4305,7 +4393,7 @@ window.FN = window.FN || {};
     return null;
   };
 
-  // Compute global clip index to resume from inside a resolved collection
+  // Compute global clip index to resume from inside a resolved collection (context-strict)
   FN.computeResumeIndex = function (col) {
     if (!col || !col.clipIds.length || col.kind === 'recents') return 0;
     const indexMap = new Map();
@@ -4319,16 +4407,7 @@ window.FN = window.FN || {};
         return ev.event === 'completed' ? Math.min(col.clipIds.length - 1, idx + 1) : idx;
       }
     }
-    for (let i = S.historyEvents.length - 1; i >= 0; i--) {
-      const ev = S.historyEvents[i];
-      if (ev.event === 'unmarked') continue;
-      if (indexMap.has(ev.clipId)) {
-        const idx = indexMap.get(ev.clipId);
-        return ev.event === 'completed' ? Math.min(col.clipIds.length - 1, idx + 1) : idx;
-      }
-    }
-    const firstUn = col.clipIds.findIndex(id => !S.completedClipIds.has(id));
-    return firstUn >= 0 ? firstUn : 0;
+    return 0;
   };
 
   // Compute pinned + recent Continue Listening shelf entries
@@ -4474,20 +4553,10 @@ window.FN = window.FN || {};
 
       const rowStart = audioMap ? audioMap[parsed.start] : null;
       const rowEnd = audioMap ? audioMap[parsed.end] : null;
-      const nextRow = audioMap ? audioMap[parsed.end + 1] : null;
 
-      let b0 = rowStart ? rowStart[2] : NaN;
-      let b1 = rowEnd ? rowEnd[3] : NaN;
-      let tailEnd = b1;
-
-      if (Number.isFinite(b0) && Number.isFinite(b1) && nextRow && nextRow[2] > b1 + 1) {
-        const gapSec = nextRow[0] - rowEnd[1];
-        if (gapSec >= 0 && gapSec <= 6.0) tailEnd = nextRow[2] - 1;
-        else if (gapSec > 6.0) {
-          const speechDur = Math.max(0.5, rowEnd[1] - rowStart[0]);
-          tailEnd = Math.min(nextRow[2] - 1, b1 + Math.round(((b1 - b0) / speechDur) * 1.2));
-        }
-      }
+      const b0 = rowStart ? rowStart[2] : NaN;
+      const b1 = rowEnd ? rowEnd[3] : NaN;
+      const tailEnd = b1;
 
       items.push({
         pos: posOffset + i,
@@ -4578,9 +4647,9 @@ window.FN = window.FN || {};
     keepAliveNode = null;
   }
 
-  // Check if a hydrated clip item has valid audio URL and byte range
+  // Check if a hydrated clip item has valid audio URL and byte range (>= 1 MP3 frame)
   FN.isItemPlayable = function (item) {
-    return Boolean(item && item.audioUrl && Number.isFinite(item.b0) && Number.isFinite(item.tailEnd) && item.tailEnd >= item.b0);
+    return Boolean(item && item.audioUrl && Number.isFinite(item.b0) && Number.isFinite(item.tailEnd) && (item.tailEnd - item.b0 + 1) >= 28);
   };
 
   // Find next playable position in S.feedItems (loading next page if needed)
@@ -4810,8 +4879,10 @@ window.FN = window.FN || {};
     for (let k = 1; k < missingIndices.length; k++) {
       const prev = items[missingIndices[k - 1]];
       const cur = items[missingIndices[k]];
-      const contiguous = cur.audioUrl === prev.audioUrl && Number.isFinite(cur.b0) && Number.isFinite(prev.tailEnd)
-        && cur.b0 >= prev.b0 && (cur.b0 - prev.tailEnd) <= 32768 && (cur.tailEnd - items[curRun[0]].b0) <= 2400000;
+      const prevEnd = Number.isFinite(prev.tailEnd) ? prev.tailEnd : prev.b1;
+      const curEnd = Number.isFinite(cur.tailEnd) ? cur.tailEnd : cur.b1;
+      const contiguous = cur.audioUrl === prev.audioUrl && Number.isFinite(cur.b0) && Number.isFinite(prevEnd)
+        && cur.b0 >= prev.b0 && (cur.b0 - prevEnd) <= 32768 && (curEnd - items[curRun[0]].b0) <= 2400000;
       if (contiguous) curRun.push(missingIndices[k]);
       else { subRuns.push(curRun); curRun = [missingIndices[k]]; }
     }
@@ -5085,7 +5156,7 @@ window.FN = window.FN || {};
     if (audio.paused || audio.ended) {
       FN.stopPreviewAudio();
       FN.clearRefocusTimer();
-      S.autoScrollLocked = true;
+      if (isActiveClipVisibleInFeed()) S.autoScrollLocked = true;
       if (!FN.findSegmentInActiveBlock(pos)) { FN.playClipAt(pos, { lockScroll: true }); }
       else {
         audio.playbackRate = S.prefs.speed || 1;
@@ -5601,21 +5672,26 @@ window.FN = window.FN || {};
     if (S.sheetState.rafId !== null) { cancelAnimationFrame(S.sheetState.rafId); S.sheetState.rafId = null; }
   }
 
+  let skipRefreshOnCollapse = false;
+
   function onSheetSettled(goal) {
     if (goal === 1) {
       FN.syncPlaybackUI();
       if (S.pendingTargetClipId) {
         const targetPos = S.feedItems.findIndex(it => it.clipId === S.pendingTargetClipId);
-        if (targetPos >= 0) scrollFeedToPos(targetPos, false);
+        if (targetPos >= 0) scrollFeedToPos(targetPos, true);
         S.pendingTargetClipId = null;
       } else if (S.currentPos >= 0 && S.autoScrollLocked) {
-        FN.scrollActiveClipIntoCenter(false);
+        FN.scrollActiveClipIntoCenter(true);
       } else if (S.currentPos >= 0 && !S.autoScrollLocked && isActiveClipVisibleInFeed()) {
         scheduleRefocusCheck();
       }
     } else {
+      const skip = skipRefreshOnCollapse;
+      skipRefreshOnCollapse = false;
       FN.clearRefocusTimer();
       FN.syncPlaybackUI();
+      if (skip) return;
       if (S.nav.stacks[S.nav.activeTab].length > 0) {
         FN.refreshTopPushedScreen?.(S.nav.activeTab);
       } else {
@@ -5631,6 +5707,9 @@ window.FN = window.FN || {};
     S.sheetState.target = goal; S.sheetState.velocity = initialVelocity;
     cancelSheetAnimation();
 
+    if (goal === 0 && wasExpanded && S.currentPos >= 0 && !S.autoScrollLocked && isActiveClipVisibleInFeed()) {
+      S.autoScrollLocked = true;
+    }
     if (goal === 1 && !wasExpanded && syncHistory) FN.pushNavHistory?.();
     if (goal === 0 && wasExpanded && syncHistory) FN.popNavHistory?.();
     if (goal === 1 && document.activeElement?.tagName === 'INPUT') document.activeElement.blur();
@@ -5650,6 +5729,9 @@ window.FN = window.FN || {};
       S.sheetState.rafId = requestAnimationFrame(step);
     }
     applySheetProgress(S.sheetState.progress);
+    if (goal === 1 && !wasExpanded && S.currentPos >= 0 && S.autoScrollLocked && !S.pendingTargetClipId) {
+      scrollFeedToPos(S.currentPos, false);
+    }
     S.sheetState.rafId = requestAnimationFrame(step);
   };
 
@@ -5659,8 +5741,9 @@ window.FN = window.FN || {};
   };
 
   // Collapse the player sheet back into the mini bar
-  FN.collapsePlayer = function ({ syncHistory = true } = {}) {
+  FN.collapsePlayer = function ({ syncHistory = true, skipRefresh = false } = {}) {
     if (S.sheetState.progress <= 0.05 && S.sheetState.target === 0) return false;
+    if (skipRefresh) skipRefreshOnCollapse = true;
     FN.animateSheetTo(0, { syncHistory });
     return true;
   };
@@ -5773,34 +5856,56 @@ window.FN = window.FN || {};
     if (!el) return false;
     const feedRect = playerFeedEl.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
-    return elRect.bottom > feedRect.top + 6 && elRect.top < feedRect.bottom - 6;
+    const visTop = Math.max(feedRect.top, elRect.top);
+    const visBottom = Math.min(feedRect.bottom, elRect.bottom);
+    const visH = Math.max(0, visBottom - visTop);
+    return visH >= Math.min(40, elRect.height * 0.35);
   }
 
   function scheduleRefocusCheck() {
     FN.clearRefocusTimer();
-    const isActive = S.currentPos >= 0 && (!audio.paused || S.currentLoading);
-    if (!isActive || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
+    if (S.currentPos < 0 || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
 
     refocusTimer = setTimeout(() => {
       refocusTimer = null;
-      const stillActive = S.currentPos >= 0 && (!audio.paused || S.currentLoading);
-      if (!stillActive || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
+      if (S.currentPos < 0 || S.autoScrollLocked || S.sheetState.progress <= 0.7 || isFeedInteracting || S.sheetState.isDragging) return;
       if (isActiveClipVisibleInFeed()) {
         S.autoScrollLocked = true;
         FN.scrollActiveClipIntoCenter(true);
         FN.syncPlaybackUI();
       }
-    }, REFOCUS_IDLE_MS);
+    }, 550);
   }
+
+  function finishProgrammaticScroll() {
+    clearTimeout(programmaticScrollTimer);
+    programmaticScrollTimer = null;
+    isProgrammaticScroll = false;
+    updateFollowPill();
+  }
+
+  playerFeedEl.addEventListener('scrollend', () => {
+    if (isProgrammaticScroll) {
+      finishProgrammaticScroll();
+      return;
+    }
+    if (!isFeedInteracting && !S.autoScrollLocked && S.sheetState.progress > 0.7 && isActiveClipVisibleInFeed()) {
+      scheduleRefocusCheck();
+    }
+  }, { passive: true });
 
   function scrollFeedToPos(pos, smooth = false) {
     const el = S.rowMap.get(pos);
     if (!el) return;
     const targetTop = Math.max(0, el.offsetTop - Math.max(0, (playerFeedEl.clientHeight - el.offsetHeight) * 0.38));
+    if (Math.abs(playerFeedEl.scrollTop - targetTop) < 2) {
+      finishProgrammaticScroll();
+      return;
+    }
     isProgrammaticScroll = true;
     clearTimeout(programmaticScrollTimer);
     playerFeedEl.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'instant' });
-    programmaticScrollTimer = setTimeout(() => { isProgrammaticScroll = false; }, smooth ? 680 : 120);
+    programmaticScrollTimer = setTimeout(finishProgrammaticScroll, smooth ? 1200 : 140);
   }
 
   // Scroll the active paragraph row to center of the player feed
@@ -5861,18 +5966,20 @@ window.FN = window.FN || {};
     S.feedItems = await FN.hydrateClipIds(col.clipIds.slice(S.loadedPageStart, S.loadedPageEnd), 0);
     const localIdx = FN.clamp(targetGlobalIdx - S.loadedPageStart, 0, Math.max(0, S.feedItems.length - 1));
     const targetClipId = S.feedItems[localIdx]?.clipId || null;
+    S.currentPos = S.feedItems.length > 0 ? localIdx : -1;
+    S.autoScrollLocked = true;
 
     renderFeedDOM();
     FN.updatePlayerProgressUI();
     FN.syncPlaybackUI();
 
+    if (targetClipId) {
+      S.pendingTargetClipId = targetClipId;
+      requestAnimationFrame(() => scrollFeedToPos(localIdx, S.sheetState.progress >= 0.98));
+      if (S.sheetState.progress >= 0.98) S.pendingTargetClipId = null;
+    }
     if (autoPlay && S.feedItems.length > 0) {
-      S.pendingTargetClipId = targetClipId;
       FN.playClipAt(localIdx, { lockScroll: true, seamless });
-      if (S.sheetState.progress >= 0.98) { requestAnimationFrame(() => scrollFeedToPos(localIdx, false)); S.pendingTargetClipId = null; }
-    } else if (targetClipId) {
-      S.pendingTargetClipId = targetClipId;
-      if (S.sheetState.progress >= 0.98) { requestAnimationFrame(() => scrollFeedToPos(localIdx, false)); S.pendingTargetClipId = null; }
     }
   };
 
@@ -6095,7 +6202,7 @@ window.FN = window.FN || {};
   }
 
   function yieldAutoScroll({ fromTouchMove = false } = {}) {
-    if (isProgrammaticScroll) return;
+    if (isProgrammaticScroll || S.sheetState.progress < 0.95 || S.sheetState.isDragging || S.drag.active) return;
     FN.clearRefocusTimer();
     if (S.autoScrollLocked) {
       S.autoScrollLocked = false;
@@ -6114,7 +6221,7 @@ window.FN = window.FN || {};
   }, { passive: true });
 
   playerFeedEl.addEventListener('touchmove', () => {
-    if (!S.drag.engaged) yieldAutoScroll({ fromTouchMove: true });
+    if (!S.drag.active && !S.drag.engaged) yieldAutoScroll({ fromTouchMove: true });
   }, { passive: true });
 
   const onFeedTouchEnd = () => {
@@ -6128,7 +6235,12 @@ window.FN = window.FN || {};
   playerFeedEl.addEventListener('wheel', () => yieldAutoScroll(), { passive: true });
 
   playerFeedEl.addEventListener('scroll', () => {
-    if (!isProgrammaticScroll) yieldAutoScroll();
+    if (isProgrammaticScroll) {
+      clearTimeout(programmaticScrollTimer);
+      programmaticScrollTimer = setTimeout(finishProgrammaticScroll, 180);
+    } else {
+      yieldAutoScroll();
+    }
     if (!dynamicPagingBusy && S.activeCollection) {
       if (S.loadedPageEnd < S.activeCollection.clipIds.length && playerFeedEl.scrollHeight - (playerFeedEl.scrollTop + playerFeedEl.clientHeight) < 420) {
         appendNextFeedPage();
@@ -6139,12 +6251,16 @@ window.FN = window.FN || {};
   }, { passive: true });
 
   function updateFollowPill() {
-    const show = S.sheetState.progress > 0.7 && S.currentPos >= 0 && !S.autoScrollLocked && !isActiveClipVisibleInFeed();
+    const show = S.sheetState.progress > 0.7 && S.currentPos >= 0 && !isProgrammaticScroll && !isActiveClipVisibleInFeed();
     followPillEl.classList.toggle('visible', show);
     if (!show) return;
     const el = S.rowMap.get(S.currentPos);
     const arrow = (el && (el.offsetTop + el.offsetHeight * 0.5) < (playerFeedEl.scrollTop + playerFeedEl.clientHeight * 0.5)) ? ICONS.arrowUp : ICONS.arrowDown;
     followPillEl.innerHTML = `${arrow}<span>Back to playing</span>`;
+  }
+
+  for (const evName of ['pointerdown', 'touchstart']) {
+    followPillEl.addEventListener(evName, e => e.stopPropagation(), { passive: true });
   }
 
   // Synchronize mini-bar, FAB, feed focus dimming, follow pill & tracklist badges
@@ -6176,7 +6292,7 @@ window.FN = window.FN || {};
 
   // Collapse player and open a clip's parent discourse inside Explore
   FN.jumpOutToParentDiscourse = function (slug, focusClipId = null) {
-    FN.collapsePlayer();
+    FN.collapsePlayer({ skipRefresh: true });
     FN.selectTab?.('explore');
     FN.pushCollectionScreen?.(`discourse:${slug}`, 'explore', { focusClipId });
   };
@@ -6791,7 +6907,6 @@ window.FN = window.FN || {};
         (canAudio ? `<button class="sheet-menu-btn" data-act="export-mp3"><span class="sheet-menu-btn-left">${ICONS.exportFile}<span class="sheet-menu-btn-label">Export MP3</span></span></button>` : '') +
         (S.activeCollection?.kind !== 'discourse' ? `<button class="sheet-menu-btn" data-act="parent"><span class="sheet-menu-btn-left">${ICONS.arrowRight}<span class="sheet-menu-btn-label">Open ${FN.esc(item.title)}</span></span></button>` : '') +
         `<button class="sheet-menu-btn" data-act="copy"><span class="sheet-menu-btn-left">${ICONS.copy}<span class="sheet-menu-btn-label">Copy text</span></span></button>` +
-        (meta ? `<button class="sheet-menu-btn" data-act="oshoworld"><span class="sheet-menu-btn-left">${ICONS.external}<span class="sheet-menu-btn-label">Open on OshoWorld</span></span></button>` : '') +
       `</div>`;
 
     modalSheet.querySelector('[data-act="like"]').onclick = async () => { FN.closeModal(); await FN.toggleLikeClip(item.clipId); };
@@ -6823,10 +6938,6 @@ window.FN = window.FN || {};
       try { await navigator.clipboard.writeText(`${item.text}\n— Osho, ${item.title}`); FN.showToast('Text copied'); }
       catch { FN.showToast('Unable to copy'); }
     };
-    modalSheet.querySelector('[data-act="oshoworld"]')?.addEventListener('click', () => {
-      FN.closeModal();
-      window.open(`https://oshoworld.com/${encodeURIComponent(meta.v || item.slug)}`, '_blank', 'noopener');
-    });
     FN.openModal();
   };
 
@@ -7033,6 +7144,7 @@ window.FN = window.FN || {};
             screenEl.querySelector('#colBackErr').onclick = () => FN.popTabScreen(tab);
             return;
           }
+          const prevRenderedCount = renderedCount;
           currentCol = col;
           renderedCount = 0;
 
@@ -7281,7 +7393,7 @@ window.FN = window.FN || {};
             } finally { appending = false; }
           };
 
-          let initialBatch = PREVIEW_PAGE_SIZE;
+          let initialBatch = Math.max(PREVIEW_PAGE_SIZE, prevRenderedCount);
           if (focusClipId) {
             const fIdx = col.clipIds.indexOf(focusClipId);
             if (fIdx >= initialBatch) initialBatch = Math.min(col.clipIds.length, fIdx + 16);
@@ -7361,7 +7473,6 @@ window.FN = window.FN || {};
         (offlineCount > 0 ? `<button class="sheet-menu-btn" data-act="clear-offline"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Remove offline audio</span></span></button>` : '') +
         (col.kind === 'query' ? `<button class="sheet-menu-btn" data-act="delete-col"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Delete Collection</span></span></button>` : '') +
         (meta?.s ? `<button class="sheet-menu-btn" data-act="series"><span class="sheet-menu-btn-left">${ICONS.arrowRight}<span class="sheet-menu-btn-label">Open ${FN.esc(meta.s)}</span></span></button>` : '') +
-        (meta ? `<button class="sheet-menu-btn" data-act="oshoworld"><span class="sheet-menu-btn-left">${ICONS.external}<span class="sheet-menu-btn-label">Open on OshoWorld</span></span></button>` : '') +
       `</div>`;
 
     modalSheet.querySelector('[data-act="mark-complete"]')?.addEventListener('click', () => {
@@ -7424,7 +7535,6 @@ window.FN = window.FN || {};
       });
     });
     modalSheet.querySelector('[data-act="series"]')?.addEventListener('click', () => { FN.closeModal(); FN.pushSeriesDetailScreen(meta.s, tab); });
-    modalSheet.querySelector('[data-act="oshoworld"]')?.addEventListener('click', () => { FN.closeModal(); window.open(`https://oshoworld.com/${encodeURIComponent(meta.v || meta.k)}`, '_blank', 'noopener'); });
     FN.openModal();
   }
 
@@ -7571,6 +7681,11 @@ window.FN = window.FN || {};
         const draw = () => {
           if (!screenEl.isConnected) return;
           const docs = FN.getSortedDocsInSeries(seriesName);
+          const seriesRec = S.seriesList.find(sr => sr.title === seriesName) || null;
+          const expectedTalks = seriesRec?.expectedTalks || docs.length;
+          const seriesMetaLine = !docs.length
+            ? (expectedTalks > 0 ? `${expectedTalks} discourse${expectedTalks === 1 ? '' : 's'} · Not available yet` : 'Not available yet')
+            : (expectedTalks > docs.length ? `${docs.length} of ${expectedTalks} discourses available` : `${docs.length} discourse${docs.length === 1 ? '' : 's'}`);
           let totalClips = 0, completedClips = 0;
           const slugSet = new Set(docs.map(d => d.k));
           for (const d of docs) {
@@ -7583,7 +7698,9 @@ window.FN = window.FN || {};
           let resumeSlug = docs.find(d => d.a !== false)?.k || docs[0]?.k || null, foundHist = false;
           for (let i = S.historyEvents.length - 1; i >= 0; i--) {
             const ev = S.historyEvents[i];
-            if (ev.event !== 'unmarked' && slugSet.has(ev.slug)) { resumeSlug = ev.slug; foundHist = true; break; }
+            if (ev.event !== 'unmarked' && slugSet.has(ev.slug) && ev.collectionKey === `discourse:${ev.slug}`) {
+              resumeSlug = ev.slug; foundHist = true; break;
+            }
           }
           if (!foundHist) {
             for (const d of docs) {
@@ -7607,7 +7724,7 @@ window.FN = window.FN || {};
                 `<div class="collection-hero-info">` +
                   `<div class="collection-kicker">Discourse Series</div>` +
                   `<h1>${FN.esc(seriesName)}</h1>` +
-                  `<p class="collection-meta-line">${docs.length} discourse${docs.length === 1 ? '' : 's'}</p>` +
+                  `<p class="collection-meta-line">${FN.esc(seriesMetaLine)}</p>` +
                   `<div class="collection-progress-row">` +
                     `<div class="progress-track"><div class="progress-fill" style="width:${exactPct.toFixed(1)}%"></div></div>` +
                     `<span class="collection-progress-pct ${pct === 0 ? 'dim' : ''}">${pct}%</span>` +
@@ -7638,6 +7755,9 @@ window.FN = window.FN || {};
           screenEl.querySelector('#seriesPlayBtn').onclick = () => { if (resumeSlug) FN.openInExpandedPlayer(`discourse:${resumeSlug}`, { expand: true, autoPlay: true }); };
 
           const list = screenEl.querySelector('#seriesList');
+          if (!docs.length) {
+            list.innerHTML = `<div class="empty-state"><h3>Not available yet</h3><p>This Osho series is recognized in the catalog, but its synced audio and transcripts haven’t been added yet.</p></div>`;
+          }
           for (let di = 0; di < docs.length; di++) {
             const doc = docs[di];
             let done = 0, off = 0;
@@ -7936,7 +8056,7 @@ window.FN = window.FN || {};
 
     // 4. Popular Series Shelf
     const rankedSeries = FN.getSeriesGroups('all', false).filter(([name, docs]) => {
-      if (name === 'Individual Discourses') return false;
+      if (name === 'Individual Discourses' || !docs.length) return false;
       if (FN.getContentLang() === 'both') return true;
       const counts = new Map();
       for (const doc of docs) if (doc.l) counts.set(doc.l, (counts.get(doc.l) || 0) + 1);
@@ -8154,7 +8274,7 @@ window.FN = window.FN || {};
             const list = document.createElement('div'); list.className = 'media-list';
             for (const s of res.series) {
               const row = document.createElement('button'); row.className = 'media-row';
-              row.innerHTML = `<div class="artwork media-thumb" style="${FN.coverStyleAttr(s.name)}">${FN.coverInnerHtml(s.name)}</div><div class="media-info"><h4 class="media-title">${FN.esc(s.name)}</h4><div class="media-sub"><span>Series · ${s.count} discourse${s.count === 1 ? '' : 's'}</span></div></div>`;
+              row.innerHTML = `<div class="artwork media-thumb" style="${FN.coverStyleAttr(s.name)}">${FN.coverInnerHtml(s.name)}</div><div class="media-info"><h4 class="media-title">${FN.esc(s.name)}</h4><div class="media-sub"><span>Series · ${s.count ? `${s.count} discourse${s.count === 1 ? '' : 's'}` : 'Not available yet'}</span></div></div>`;
               row.onclick = () => { rememberSearch(q); input.blur(); FN.pushSeriesDetailScreen(s.name, 'explore'); };
               list.appendChild(row);
             }
@@ -8287,7 +8407,7 @@ window.FN = window.FN || {};
         `<div class="artwork media-thumb" style="${FN.coverStyleAttr(seriesName)}">${FN.coverInnerHtml(seriesName)}</div>` +
         `<div class="media-info">` +
           `<h4 class="media-title">${FN.esc(seriesName)}</h4>` +
-          `<div class="media-sub"><span>${docs.length} discourse${docs.length === 1 ? '' : 's'}</span></div>` +
+          `<div class="media-sub"><span>${docs.length ? `${docs.length} discourse${docs.length === 1 ? '' : 's'}` : 'Not available yet'}</span></div>` +
         `</div>`;
       row.onclick = () => FN.pushSeriesDetailScreen(seriesName, 'explore');
       list.appendChild(row);
@@ -8439,7 +8559,8 @@ window.FN = window.FN || {};
                 await db.catalog_meta.clear(); await db.catalog_text.clear(); await db.catalog_audio.clear(); await db.query_cache.clear(); await db.download_chunks.clear();
               });
               await FN.setPref('downloadMeta', null);
-              S.metaList = []; S.metaBySlug.clear(); S.textLru.clear(); S.audioMapLru.clear();
+              await FN.setPref('seriesCatalog', []);
+              S.metaList = []; S.metaBySlug.clear(); S.seriesList = []; S.seriesById.clear(); S.textLru.clear(); S.audioMapLru.clear();
               S.activeCollection = null; S.feedItems = [];
               playerSheetEl.classList.remove('has-session'); appFrameEl.classList.remove('has-mini');
               FN.setSheetRestState(0);
@@ -8449,8 +8570,12 @@ window.FN = window.FN || {};
           user: {
             t: 'Wipe user data?', b: 'Removes collections, history, and preferences.',
             fn: async () => {
+              const keepSeries = await db.prefs.get('seriesCatalog');
+              const keepUrl = await db.prefs.get('catalogUrl');
               await db.transaction('rw', db.collections, db.history, db.prefs, async () => {
                 await db.collections.clear(); await db.history.clear(); await db.prefs.clear();
+                if (keepSeries) await db.prefs.put(keepSeries);
+                if (keepUrl) await db.prefs.put(keepUrl);
               });
               await FN.loadAllStateFromDb();
               FN.renderTabRoot(S.nav.activeTab); if (S.tabRendered.home) FN.renderHomeRoot();
