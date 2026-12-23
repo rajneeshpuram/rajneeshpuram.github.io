@@ -1,0 +1,4444 @@
+[
+  {
+    "id": 1,
+    "title": "A Bird on the Wing",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "a-bird-on-the-wing-01-11",
+        "url": "https://oshoworld.com/a-bird-on-the-wing-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/A%20Bird%20on%20the%20Wing%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "title": "Ah This",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "ah-this-01-08",
+        "url": "https://oshoworld.com/ah-this-01-08"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Ah%20This%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "title": "Ancient Music In The Pines",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "ancient-music-in-the-pines-01-09",
+        "url": "https://oshoworld.com/ancient-music-in-the-pines-01-09"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Ancient%20Music%20in%20the%20Pines%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "title": "And the Flowers Showerd",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "and-the-flowers-showered-01-11",
+        "url": "https://oshoworld.com/and-the-flowers-showered-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/And%20The%20Flowers%20Showered%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "title": "Be Still and Know",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "be-still-and-know-01-10",
+        "url": "https://oshoworld.com/be-still-and-know-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Be%20Still%20and%20Know%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "title": "Beyond Enlightenment",
+    "lang": "en",
+    "expectedTalks": 32,
+    "sources": {
+      "oshoworld": {
+        "slug": "beyond-enlightenment-01-32",
+        "url": "https://oshoworld.com/beyond-enlightenment-01-32"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Beyond%20Enlightenment%2001-32%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "title": "Beyond Psychology",
+    "lang": "en",
+    "expectedTalks": 44,
+    "sources": {
+      "oshoworld": {
+        "slug": "beyond-psychology-01-44",
+        "url": "https://oshoworld.com/beyond-psychology-01-44"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Beyond%20Psychology%2001-44%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "title": "Bodhidharma The Greatest Zen Master",
+    "lang": "en",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "bodhidharma-the-greatest-zen-master-01-20",
+        "url": "https://oshoworld.com/bodhidharma-the-greatest-zen-master-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Bodhidharma%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "title": "Buddha Emptiness of Heart",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Buddha%20Emptiness%20of%20Heart%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "title": "Christianity and Zen",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "christianity-and-zen-01-08",
+        "url": "https://oshoworld.com/christianity-and-zen-01-08"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Christianity%20The%20Deadliest%20Poison%20and%20Zen%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "title": "Come Come Yet Again Come",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "come-come-yet-again-come-01-15",
+        "url": "https://oshoworld.com/come-come-yet-again-come-01-15"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Come%20Come%20Yet%20Again%20Come%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "title": "Come Follow to You Vol 1",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "come-follow-to-you-vol-01",
+        "url": "https://oshoworld.com/come-follow-to-you-vol-01"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Come%20Follow%20Yourself%2001-42%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "title": "Come Follow to You Vol 2",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "come-follow-to-you-vol-02",
+        "url": "https://oshoworld.com/come-follow-to-you-vol-02"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Come%20Follow%20Yourself%2001-42%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "title": "Come Follow to You Vol 3",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "come-follow-to-you-vol-03",
+        "url": "https://oshoworld.com/come-follow-to-you-vol-03"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Come%20Follow%20Yourself%2001-42%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "title": "Come Follow to You Vol 4",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "come-follow-to-you-vol-04",
+        "url": "https://oshoworld.com/come-follow-to-you-vol-04"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Come%20Follow%20Yourself%2001-42%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "title": "Communism And Zen Fire Zen Wind",
+    "lang": "en",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "communism-and-zen-fire-zen-wind-01-07",
+        "url": "https://oshoworld.com/communism-and-zen-fire-zen-wind-01-07"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Communism%20%26%20Zen%20Fire%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "title": "Dang Dang Doko Dang",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "dang-dang-doko-dang-01-10",
+        "url": "https://oshoworld.com/dang-dang-doko-dang-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Dang%20Dang%20Doko%20Dang%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "title": "Dogen The Zen Master-A Search and A Fulfilment",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "dogen-the-zen-master-a-search-and-a-fulfilment-01-08",
+        "url": "https://oshoworld.com/dogen-the-zen-master-a-search-and-a-fulfilment-01-08"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Dogen%20the%20Zen%20Master%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "title": "Ecstasy Forgotten Language",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "ecstasy-forgotten-language-01-10",
+        "url": "https://oshoworld.com/ecstasy-forgotten-language-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Ecstasy%20The%20Forgotten%20Language%20-%20Songs%20of%20Kabir%20-%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "title": "From Bondage to Freedom",
+    "lang": "en",
+    "expectedTalks": 43,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-bondage-to-freedom-01-43",
+        "url": "https://oshoworld.com/from-bondage-to-freedom-01-43"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Bondage%20to%20Freedom%2001-43%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "title": "From Darkness to Light",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-darkness-to-light-series",
+        "url": "https://oshoworld.com/from-darkness-to-light-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Darkness%20to%20Light%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "title": "From Death to Deathlessness",
+    "lang": "en",
+    "expectedTalks": 40,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-death-to-deathlessness-series",
+        "url": "https://oshoworld.com/from-death-to-deathlessness-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Death%20to%20Deathlessness%2001-40%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "title": "From Ignorance to Innocence",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-ignorance-to-innocence-series",
+        "url": "https://oshoworld.com/from-ignorance-to-innocence-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Ignorance%20to%20Innocence%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "title": "From Misery to Enlightenment",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-misery-to-enlightenment-series",
+        "url": "https://oshoworld.com/from-misery-to-enlightenment-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Misery%20to%20Enlightenment%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 25,
+    "title": "From Personality to Individuality",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-personality-to-individuality-series",
+        "url": "https://oshoworld.com/from-personality-to-individuality-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Personality%20to%20Individuality%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "title": "From Unconscious to Consciousness",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "from-unconscious-to-consciousness-series",
+        "url": "https://oshoworld.com/from-unconscious-to-consciousness-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20Unconciousness%20to%20Conscious%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 27,
+    "title": "From the False to the Truth",
+    "lang": "en",
+    "expectedTalks": 34,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/From%20the%20False%20to%20the%20Truth%2001-34%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 28,
+    "title": "God is Dead Zen is the Only Living Truth",
+    "lang": "en",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "god-is-dead-zen-is-the-only-living-truth-series",
+        "url": "https://oshoworld.com/god-is-dead-zen-is-the-only-living-truth-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/God%20is%20Dead%20Now%20Zen%20Is%20the%20Only%20Living%20Truth%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 29,
+    "title": "Guida Spirituale",
+    "lang": "en",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "guida-spirituale-series",
+        "url": "https://oshoworld.com/guida-spirituale-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Guida%20Spirituale%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 30,
+    "title": "Hari Om Tat Sat",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "hari-om-tat-sat-series",
+        "url": "https://oshoworld.com/hari-om-tat-sat-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Hari%20Om%20Tat%20Sat%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 31,
+    "title": "Hsin Hsin Ming",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Hsin%20Hsin%20Ming%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 32,
+    "title": "Hyakujo The Everest of Zen with Basho's Haikus",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "hyakujo-the-everest-of-zen-with-bashos-haikus-series",
+        "url": "https://oshoworld.com/hyakujo-the-everest-of-zen-with-bashos-haikus-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Hyakujo%20The%20Everest%20of%20Zen%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 33,
+    "title": "I Am That",
+    "lang": "en",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "i-am-that-series",
+        "url": "https://oshoworld.com/i-am-that-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/I%20Am%20That%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 34,
+    "title": "I Celebrate Myself",
+    "lang": "en",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "i-celebrate-myself-series",
+        "url": "https://oshoworld.com/i-celebrate-myself-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/I%20Celebrate%20Myself%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 35,
+    "title": "I Say Unto You",
+    "lang": "en",
+    "expectedTalks": 19,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/I%20Say%20Unto%20You%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 36,
+    "title": "Isan No Footprints In the Blue Sky",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "isan-no-footprints-in-the-blue-sky-series",
+        "url": "https://oshoworld.com/isan-no-footprints-in-the-blue-sky-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Isan%20No%20Footprints%20in%20the%20Blue%20Sky%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 37,
+    "title": "Jesus Crucified Again 01",
+    "lang": "en",
+    "expectedTalks": 1,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Jesus%20Crucified%20Again%2001%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 38,
+    "title": "Joshu The Lion's Roar",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "joshu-the-lions-roar-series",
+        "url": "https://oshoworld.com/joshu-the-lions-roar-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Joshu%20The%20Lions%20Roar%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 39,
+    "title": "Just Like That",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "just-like-that-series",
+        "url": "https://oshoworld.com/just-like-that-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Just%20Like%20That%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 40,
+    "title": "Kyozan A True Man of Zen",
+    "lang": "en",
+    "expectedTalks": 4,
+    "sources": {
+      "oshoworld": {
+        "slug": "kyozan-a-true-man-of-zen-series",
+        "url": "https://oshoworld.com/kyozan-a-true-man-of-zen-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Kyozan%20A%20True%20Man%20of%20Zen%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 41,
+    "title": "Light on the Path 01-38",
+    "lang": "en",
+    "expectedTalks": 35,
+    "sources": {
+      "oshoworld": {
+        "slug": "light-on-the-path-by-osho-01-38",
+        "url": "https://oshoworld.com/light-on-the-path-by-osho-01-38"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Light%20on%20the%20Path%2001-38%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 42,
+    "title": "Live Zen",
+    "lang": "en",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "live-zen-series",
+        "url": "https://oshoworld.com/live-zen-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Live%20Zen%2001-17%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 43,
+    "title": "Ma Tzu The Empty Mirror",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "ma-tzu-the-empty-mirror-series",
+        "url": "https://oshoworld.com/ma-tzu-the-empty-mirror-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Ma%20Tzu%20The%20Empty%20Mirror%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 44,
+    "title": "My Way Way of White Clouds",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "my-way-way-of-white-clouds-series",
+        "url": "https://oshoworld.com/my-way-way-of-white-clouds-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/My%20Way%20The%20Way%20of%20White%20Clouds%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 45,
+    "title": "Nansen Point of Departure",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "nansen-point-of-departure-series",
+        "url": "https://oshoworld.com/nansen-point-of-departure-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Nansen%20The%20Point%20of%20Departure%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 46,
+    "title": "Nirvana The Last Nightmare",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "nirvana-the-last-nightmare-series",
+        "url": "https://oshoworld.com/nirvana-the-last-nightmare-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Nirvana%20The%20Last%20Nightmare%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 47,
+    "title": "No Mind The Flowers of Eternity",
+    "lang": "en",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "no-mind-the-flowers-of-eternity-series",
+        "url": "https://oshoworld.com/no-mind-the-flowers-of-eternity-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/No%20Mind%20The%20Flowers%20of%20Eternity%2001-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 48,
+    "title": "No Water No Moon",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "no-water-no-moon-series",
+        "url": "https://oshoworld.com/no-water-no-moon-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/No%20Water%20No%20Moon%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 49,
+    "title": "Om Mani Padme Hum",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "om-mani-padme-hum-series",
+        "url": "https://oshoworld.com/om-mani-padme-hum-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Om%20Mani%20Padme%20Hum%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 50,
+    "title": "Om Shantih Shantih Shantih",
+    "lang": "en",
+    "expectedTalks": 27,
+    "sources": {
+      "oshoworld": {
+        "slug": "om-shantih-shantih-shantih-series",
+        "url": "https://oshoworld.com/om-shantih-shantih-shantih-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Om%20Shantih%20Shantih%20Shantih%2001-27%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 51,
+    "title": "One Seed Makes The Whole Earth Green",
+    "lang": "en",
+    "expectedTalks": 4,
+    "sources": {
+      "oshoworld": {
+        "slug": "one-seed-makes-the-whole-earth-green-series",
+        "url": "https://oshoworld.com/one-seed-makes-the-whole-earth-green-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/One%20Seed%20Makes%20Whole%20Earth%20Green%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 52,
+    "title": "Philosophia Perennisia",
+    "lang": "en",
+    "expectedTalks": 21,
+    "sources": {
+      "oshoworld": {
+        "slug": "philosophia-perennisia-series",
+        "url": "https://oshoworld.com/philosophia-perennisia-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Philosophia%20Perennis%2001-21%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 53,
+    "title": "Philosophia Ultima",
+    "lang": "en",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "philosophia-ultima-series",
+        "url": "https://oshoworld.com/philosophia-ultima-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Philosophia%20Ultima%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 54,
+    "title": "Press Conference",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Press%20Conference%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 55,
+    "title": "Returning to the Source",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "returning-to-the-source-series",
+        "url": "https://oshoworld.com/returning-to-the-source-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Returning%20to%20the%20Source%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 56,
+    "title": "Rinzai Master of the Irrational",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "rinzai-master-of-the-irrational-series",
+        "url": "https://oshoworld.com/rinzai-master-of-the-irrational-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Rinzai%20Master%20of%20the%20Irrational%201-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 57,
+    "title": "Sat Chit Anand",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "sat-chit-anand-series",
+        "url": "https://oshoworld.com/sat-chit-anand-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Sat%20Chit%20Anand%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 58,
+    "title": "Satyam Shivam Sundaram",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "satyam-shivam-sundaram-series",
+        "url": "https://oshoworld.com/satyam-shivam-sundaram-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Satyam%20Shivam%20Sundram%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 59,
+    "title": "Seeds of Revolution",
+    "lang": "en",
+    "expectedTalks": 21,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Seeds%20of%20Revolution%2001-21%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 60,
+    "title": "Sermons in Stones",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "sermons-in-stones-series",
+        "url": "https://oshoworld.com/sermons-in-stones-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Sermons%20in%20Stones%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 61,
+    "title": "Socrates Poisoned Again After Twenty Five Centuries",
+    "lang": "en",
+    "expectedTalks": 28,
+    "sources": {
+      "oshoworld": {
+        "slug": "socrates-poisoned-again-after-twenty-five-centuries-series",
+        "url": "https://oshoworld.com/socrates-poisoned-again-after-twenty-five-centuries-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Socrates%20Poisoned%20Again%2001-28%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 62,
+    "title": "Sufis People of the Path",
+    "lang": "en",
+    "expectedTalks": 31,
+    "sources": {
+      "oshoworld": {
+        "slug": "sufis-people-of-the-path-series",
+        "url": "https://oshoworld.com/sufis-people-of-the-path-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Sufis%20The%20People%20of%20Path%2001-31%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 63,
+    "title": "Take it Easy",
+    "lang": "en",
+    "expectedTalks": 27,
+    "sources": {
+      "oshoworld": {
+        "slug": "take-it-easy-series",
+        "url": "https://oshoworld.com/take-it-easy-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Take%20It%20Easy%2001-27%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 64,
+    "title": "Tantra The Supreme Understanding",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "tantra-the-supreme-understanding-series",
+        "url": "https://oshoworld.com/tantra-the-supreme-understanding-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Tantra%20Supreme%20Understanding%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 65,
+    "title": "Tao The Golden Gate",
+    "lang": "en",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Tao%20The%20Golden%20Gate%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 66,
+    "title": "Tao The Pathless Path",
+    "lang": "en",
+    "expectedTalks": 28,
+    "sources": {
+      "oshoworld": {
+        "slug": "tao-the-pathless-path-series",
+        "url": "https://oshoworld.com/tao-the-pathless-path-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Tao%20The%20Pathless%20Path%2001-28%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 67,
+    "title": "Tao Vol 1: Absolute Tao The Three Treasures",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "tao-vol-1-absolute-tao-the-three-treasures-series",
+        "url": "https://oshoworld.com/tao-vol-1-absolute-tao-the-three-treasures-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Tao%20The%20Three%20Treasures%2001-39%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 68,
+    "title": "Tao Vol 2: Living Tao The Three Treasures",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "tao-vol-2-living-tao-the-three-treasures-series",
+        "url": "https://oshoworld.com/tao-vol-2-living-tao-the-three-treasures-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Tao%20The%20Three%20Treasures%2001-39%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 69,
+    "title": "That Art Thou",
+    "lang": "en",
+    "expectedTalks": 51,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/That%20Art%20Thou%2001-51%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 70,
+    "title": "The Art of Dying",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Art%20of%20Dying%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 71,
+    "title": "The Beloved",
+    "lang": "en",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Beloved%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 72,
+    "title": "The Book of Wisdom",
+    "lang": "en",
+    "expectedTalks": 28,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Book%20of%20Wisdom%2001-28%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 73,
+    "title": "The Dhammapada - The way of the Buddha -",
+    "lang": "en",
+    "expectedTalks": 100,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Dhammapada%20-%20The%20way%20of%20the%20Buddha%20-%2001-126%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 74,
+    "title": "The Diamond Sutra - The buddha also said -",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Diamond%20Sutra%20-%20The%20buddha%20also%20said%20-%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 75,
+    "title": "The Discipline of Transcendence",
+    "lang": "en",
+    "expectedTalks": 42,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Discipline%20of%20Transcendence%2001-42%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 76,
+    "title": "The Divine Melody",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Divine%20Melody%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 77,
+    "title": "The Empty Boat",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Empty%20Boat%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 78,
+    "title": "The First Principle",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20First%20Principle%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 79,
+    "title": "Fish In the Sea Is Not Thirsty",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "fish-in-the-sea-is-not-thirsty-01-15",
+        "url": "https://oshoworld.com/fish-in-the-sea-is-not-thirsty-01-15"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Fish%20in%20the%20Sea%20is%20Not%20Thirsty%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 80,
+    "title": "The Golden Future",
+    "lang": "en",
+    "expectedTalks": 40,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Golden%20Future%2001-40%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 81,
+    "title": "The Goose is Out",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Goose%20is%20Out%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 82,
+    "title": "The Grass Grows By Itself",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Grass%20Grows%20By%20Itself%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 83,
+    "title": "The Great Pilgrimage",
+    "lang": "en",
+    "expectedTalks": 28,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Great%20Pilgrimage%2001-28%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 84,
+    "title": "Ta Hui Great Zen Master",
+    "lang": "en",
+    "expectedTalks": 38,
+    "sources": {
+      "oshoworld": {
+        "slug": "ta-hui-great-zen-master-series",
+        "url": "https://oshoworld.com/ta-hui-great-zen-master-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Great%20Zen%20Master%20Ta%20Hui%2001-38%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 85,
+    "title": "The Guest",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Guest%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 86,
+    "title": "The Heart Sutra",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Heart%20Sutra%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 87,
+    "title": "The Hidden Harmony",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Hidden%20Harmony%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 88,
+    "title": "The Invitation",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Invitation%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 89,
+    "title": "The Language of Existence",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Language%20of%20Existence%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 90,
+    "title": "The Last Testament",
+    "lang": "en",
+    "expectedTalks": 100,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Last%20Testament%2001-157%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 91,
+    "title": "The Messiah",
+    "lang": "en",
+    "expectedTalks": 47,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Messiah%2001-47%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 92,
+    "title": "The Miracle",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Miracle%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 93,
+    "title": "New Alchemy To Turn You On",
+    "lang": "en",
+    "expectedTalks": 34,
+    "sources": {
+      "oshoworld": {
+        "slug": "new-alchemy-to-turn-you-on-series",
+        "url": "https://oshoworld.com/new-alchemy-to-turn-you-on-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20New%20Alchemy%2001-34%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 94,
+    "title": "The New Dawn",
+    "lang": "en",
+    "expectedTalks": 33,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20New%20Dawn%2001-33%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 95,
+    "title": "The Original Man",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Original%20Man%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 96,
+    "title": "Osho Upanishad",
+    "lang": "en",
+    "expectedTalks": 44,
+    "sources": {
+      "oshoworld": {
+        "slug": "osho-upanishad-series",
+        "url": "https://oshoworld.com/osho-upanishad-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Osho%20Upanishad%2001-44%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 97,
+    "title": "The Path of Love",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Path%20of%20Love%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 98,
+    "title": "The Path of the Mystic",
+    "lang": "en",
+    "expectedTalks": 44,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Path%20of%20the%20Mystic%2001-44%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 99,
+    "title": "The Perfect Master",
+    "lang": "en",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Perfect%20Master%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 100,
+    "title": "The Razors Edge",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Razors%20Edge%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 101,
+    "title": "The Rebel",
+    "lang": "en",
+    "expectedTalks": 35,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Rebel%2001-35%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 102,
+    "title": "Rebellious Spirit",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "rebellious-spirit-series",
+        "url": "https://oshoworld.com/rebellious-spirit-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Rebellious%20Spirit%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 103,
+    "title": "The Revolution",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Revolution%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 104,
+    "title": "The Search",
+    "lang": "en",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Search%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 105,
+    "title": "The Secret",
+    "lang": "en",
+    "expectedTalks": 21,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Secret%2001-21%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 106,
+    "title": "The Secret of Secrets",
+    "lang": "en",
+    "expectedTalks": 31,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Secret%20of%20Secrets%2001-31%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 107,
+    "title": "Sun Rises in the Evening",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "sun-rises-in-the-evening-series",
+        "url": "https://oshoworld.com/sun-rises-in-the-evening-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Sun%20Rises%20in%20Evening%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 108,
+    "title": "The Supreme Doctrine",
+    "lang": "en",
+    "expectedTalks": 17,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Supreme%20Doctrine%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 109,
+    "title": "The Sword and the Lotus",
+    "lang": "en",
+    "expectedTalks": 25,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Sword%20and%20the%20Lotus%2001-25%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 110,
+    "title": "Tantra Vision Vol 1 Tantra Experience",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "tantra-vision-vol-1-tantra-experience-series",
+        "url": "https://oshoworld.com/tantra-vision-vol-1-tantra-experience-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Tantra%20Vision%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 111,
+    "title": "Tantra Vision Vol 2 Tantric Transformation",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "tantra-vision-vol-2-tantric-transformation-series",
+        "url": "https://oshoworld.com/tantra-vision-vol-2-tantric-transformation-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Tantra%20Vision%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 112,
+    "title": "The Transmission of Lamp",
+    "lang": "en",
+    "expectedTalks": 46,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Transmission%20of%20Lamp%2001-46%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 113,
+    "title": "The True Sage",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20True%20Sage%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 114,
+    "title": "The Ultimate Alchemy",
+    "lang": "en",
+    "expectedTalks": 21,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Ultimate%20Alchemy%2001-25%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 115,
+    "title": "The White Lotus",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20White%20Lotus%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 116,
+    "title": "The Wild Geese & Water",
+    "lang": "en",
+    "expectedTalks": 14,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Wild%20Geese%20%26%20Water%2001-14%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 117,
+    "title": "Wisdom of The Sands",
+    "lang": "en",
+    "expectedTalks": 18,
+    "sources": {
+      "oshoworld": {
+        "slug": "wisdom-of-the-sands-series",
+        "url": "https://oshoworld.com/wisdom-of-the-sands-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Wisdom%20of%20Sands%2001-18%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 118,
+    "title": "Zen Manifesto Freedom From Oneself",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-manifesto-freedom-from-oneself-series",
+        "url": "https://oshoworld.com/zen-manifesto-freedom-from-oneself-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/The%20Zen%20Manifesto%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 119,
+    "title": "Theologia Mystica",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Theologia%20Mystica%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 120,
+    "title": "This A Thousand Times",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/This%20A%20Thousand%20Times%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 121,
+    "title": "This Very Body the Buddha",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/This%20Very%20Body%20the%20Buddha%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 122,
+    "title": "Turning In",
+    "lang": "en",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Turning%20In%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 123,
+    "title": "Unio Mystica",
+    "lang": "en",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "unio-mystica-series",
+        "url": "https://oshoworld.com/unio-mystica-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Unio%20Mystica%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 124,
+    "title": "Until You Die",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Until%20You%20Die%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 125,
+    "title": "Vedanta Seven Steps to Samadhi",
+    "lang": "en",
+    "expectedTalks": 17,
+    "sources": {
+      "oshoworld": {
+        "slug": "vedanta-seven-steps-to-samadhi-series",
+        "url": "https://oshoworld.com/vedanta-seven-steps-to-samadhi-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Vedanta%20Seven%20Steps%20to%20Samadhi%2001-17%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 126,
+    "title": "Vigyan Bhairav Tantra Vol 1",
+    "lang": "en",
+    "expectedTalks": 40,
+    "sources": {
+      "oshoworld": {
+        "slug": "vigyan-bhairav-tantra-vol-01",
+        "url": "https://oshoworld.com/vigyan-bhairav-tantra-vol-01"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Vigyan%20Bhairav%20Tantra%2001-80%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 127,
+    "title": "Vigyan Bhairav Tantra Vol 2",
+    "lang": "en",
+    "expectedTalks": 40,
+    "sources": {
+      "oshoworld": {
+        "slug": "vigyan-bhairav-tantra-vol-02",
+        "url": "https://oshoworld.com/vigyan-bhairav-tantra-vol-02"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Vigyan%20Bhairav%20Tantra%2001-80%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 128,
+    "title": "Walk Without Feet Fly Without Wings",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "walk-without-feet-fly-without-wings-series",
+        "url": "https://oshoworld.com/walk-without-feet-fly-without-wings-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Walk%20Without%20Feet%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 129,
+    "title": "Walking in Zen Sitting in Zen",
+    "lang": "en",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "walking-in-zen-sitting-in-zen-series",
+        "url": "https://oshoworld.com/walking-in-zen-sitting-in-zen-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Walking%20in%20Zen%20Sitting%20in%20Zen%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 130,
+    "title": "Yaa hoo! The Mystic Rose",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "oshoworld": {
+        "slug": "yaa-hoo-the-mystic-rose-series",
+        "url": "https://oshoworld.com/yaa-hoo-the-mystic-rose-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/YAA%20HOO%20The%20Mystic%20Rose%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 131,
+    "title": "Yakusan Straight to the Point of Enlightenment",
+    "lang": "en",
+    "expectedTalks": 5,
+    "sources": {
+      "oshoworld": {
+        "slug": "yakusan-straight-to-the-point-of-enlightenment-series",
+        "url": "https://oshoworld.com/yakusan-straight-to-the-point-of-enlightenment-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yakusan%20Straight%20to%20the%20Point%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 132,
+    "title": "Yoga Vol 10: The Supreme Science",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-10-the-supreme-science-series",
+        "url": "https://oshoworld.com/yoga-vol-10-the-supreme-science-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 133,
+    "title": "Yoga Vol 1: The Path of Yoga",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-1-the-path-of-yoga-series",
+        "url": "https://oshoworld.com/yoga-vol-1-the-path-of-yoga-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 134,
+    "title": "Yoga Vol 2: The Science of Soul",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-2-the-science-of-soul-series",
+        "url": "https://oshoworld.com/yoga-vol-2-the-science-of-soul-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 135,
+    "title": "Yoga Vol 3: The Mystery Beyond Mind",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-3-the-mystery-beyond-mind-series",
+        "url": "https://oshoworld.com/yoga-vol-3-the-mystery-beyond-mind-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 136,
+    "title": "Yoga Vol 4: The Alchemy of Yoga",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-4-the-alchemy-of-yoga-series",
+        "url": "https://oshoworld.com/yoga-vol-4-the-alchemy-of-yoga-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 137,
+    "title": "Yoga Vol 5: A New Direction",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "yoga-vol-5-a-new-direction-series",
+        "url": "https://oshoworld.com/yoga-vol-5-a-new-direction-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Yoga%20The%20Alpha%20%26%20Omega%2001-100%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 138,
+    "title": "Zarathustra A God Can Dance",
+    "lang": "en",
+    "expectedTalks": 23,
+    "sources": {
+      "oshoworld": {
+        "slug": "zarathustra-a-god-can-dance-series",
+        "url": "https://oshoworld.com/zarathustra-a-god-can-dance-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zarathustra%20A%20God%20That%20Can%2001-23%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 139,
+    "title": "Zarathustra The Laughing Prophet",
+    "lang": "en",
+    "expectedTalks": 23,
+    "sources": {
+      "oshoworld": {
+        "slug": "zarathustra-the-laughing-prophet-series",
+        "url": "https://oshoworld.com/zarathustra-the-laughing-prophet-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zarathustra%20Laughing%20Prophet%2001-23%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 140,
+    "title": "Zen The Diamond Thunderbolt",
+    "lang": "en",
+    "expectedTalks": 13,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-the-diamond-thunderbolt-series",
+        "url": "https://oshoworld.com/zen-the-diamond-thunderbolt-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Diamond%20Thunderbolt%2001-13%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 141,
+    "title": "Zen Mystery and the Poetry of the Beyond",
+    "lang": "en",
+    "expectedTalks": 5,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-mystery-and-the-poetry-of-the-beyond-series",
+        "url": "https://oshoworld.com/zen-mystery-and-the-poetry-of-the-beyond-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Mystery%20and%20Poetry%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 142,
+    "title": "Zen The Path of Paradox",
+    "lang": "en",
+    "expectedTalks": 30,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Path%20of%20Paradox%2001-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 143,
+    "title": "Zen The Quantum Leap From Mind to No Mind",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-the-quantum-leap-from-mind-to-no-mind-series",
+        "url": "https://oshoworld.com/zen-the-quantum-leap-from-mind-to-no-mind-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Quantum%20Leap%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 144,
+    "title": "Zen The Solitary Bird Cockoo of the Forest",
+    "lang": "en",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-the-solitary-bird-cockoo-of-the-forest-series",
+        "url": "https://oshoworld.com/zen-the-solitary-bird-cockoo-of-the-forest-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Solitary%20Bird%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 145,
+    "title": "Zen The Special Transmission",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "zen-the-special-transmission-series",
+        "url": "https://oshoworld.com/zen-the-special-transmission-series"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20The%20Special%20Transmission%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 146,
+    "title": "Zen Zest Zip Zap and Zing",
+    "lang": "en",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/English/Zen%20Zest%20Zip%20Zap%20and%20Zing%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 147,
+    "title": "A Sudden Clash of Thunder",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "a-sudden-clash-of-thunder-01-10",
+        "url": "https://oshoworld.com/a-sudden-clash-of-thunder-01-10"
+      }
+    }
+  },
+  {
+    "id": 148,
+    "title": "I Say Unto You",
+    "lang": "en",
+    "expectedTalks": 19,
+    "sources": {
+      "oshoworld": {
+        "slug": "i-say-unto-you-series",
+        "url": "https://oshoworld.com/i-say-unto-you-series"
+      }
+    }
+  },
+  {
+    "id": 149,
+    "title": "Jesus Crucified Again",
+    "lang": "en",
+    "expectedTalks": 18,
+    "sources": {
+      "oshoworld": {
+        "slug": "jesus-crucified-again-series",
+        "url": "https://oshoworld.com/jesus-crucified-again-series"
+      }
+    }
+  },
+  {
+    "id": 150,
+    "title": "Journey to the Heart: Sufism",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "journey-to-the-heart-sufism-series",
+        "url": "https://oshoworld.com/journey-to-the-heart-sufism-series"
+      }
+    }
+  },
+  {
+    "id": 151,
+    "title": "Press Conference 01-11",
+    "lang": "en",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "press-conference-01-11",
+        "url": "https://oshoworld.com/press-conference-01-11"
+      }
+    }
+  },
+  {
+    "id": 152,
+    "title": "When the Shoe Fits",
+    "lang": "en",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "when-the-shoe-fits-series",
+        "url": "https://oshoworld.com/when-the-shoe-fits-series"
+      }
+    }
+  },
+  {
+    "id": 153,
+    "title": "Adhyatam Upanishad (अध्यात्म उपनिषद्) # 1-17",
+    "lang": "hi",
+    "expectedTalks": 17,
+    "sources": {
+      "oshoworld": {
+        "slug": "adhyatam-upanishad-by-osho-1-17",
+        "url": "https://oshoworld.com/adhyatam-upanishad-by-osho-1-17"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/001-Adhyatam%20Upanishad/"
+      }
+    }
+  },
+  {
+    "id": 154,
+    "title": "Ami Jharat Bigsat Kanwal  (अमी झरत, बिगसत कंवल) # 1-14",
+    "lang": "hi",
+    "expectedTalks": 14,
+    "sources": {
+      "oshoworld": {
+        "slug": "ami-jharat-bigsat-kanwal-by-osho-1-14",
+        "url": "https://oshoworld.com/ami-jharat-bigsat-kanwal-by-osho-1-14"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/002-Ami%20Jharat%20Bigsat%20Kanwal/"
+      }
+    }
+  },
+  {
+    "id": 155,
+    "title": "Ajhun Chet Ganwar (अजहूं चेत गंवार) # 1-14",
+    "lang": "hi",
+    "expectedTalks": 21,
+    "sources": {
+      "oshoworld": {
+        "slug": "ajhun-chet-ganwar-by-osho-1-21",
+        "url": "https://oshoworld.com/ajhun-chet-ganwar-by-osho-1-21"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/003-Ajhun%20Chet%20Ganwar/"
+      }
+    }
+  },
+  {
+    "id": 156,
+    "title": "Ari, Main To Naam Ke Rang Chhaki",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/004-Ari%2C%20Main%20To%20Naam%20Ke%20Rang%20Chhaki/"
+      }
+    }
+  },
+  {
+    "id": 157,
+    "title": "Athato Bhakti Jigyasa",
+    "lang": "hi",
+    "expectedTalks": 40,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/005-Athato%20Bhakti%20Jigyasa/"
+      }
+    }
+  },
+  {
+    "id": 158,
+    "title": "Anahad Mein Bisram (अनहद में बिसराम) #1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "anahad-mein-bisram-by-osho-1-10",
+        "url": "https://oshoworld.com/anahad-mein-bisram-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/006-Anahad%20Mein%20Bisram%20%231-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 159,
+    "title": "Apui Gai Hiray",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/007-Apui%20Gai%20Hiray/"
+      }
+    }
+  },
+  {
+    "id": 160,
+    "title": "Apne Mahin Tatol",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/008-Apne%20Mahin%20Tatol/"
+      }
+    }
+  },
+  {
+    "id": 161,
+    "title": "Asambhav Kranti",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/009-Asambhav%20Kranti/"
+      }
+    }
+  },
+  {
+    "id": 162,
+    "title": "Agyat Ki Aur",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/010-Agyat%20Ki%20Aur/"
+      }
+    }
+  },
+  {
+    "id": 163,
+    "title": "Amrit Dwar",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/011-Amrit%20Dwar/"
+      }
+    }
+  },
+  {
+    "id": 164,
+    "title": "Amrit Ki Disha",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/012-%20Amrit%20Ki%20Disha/"
+      }
+    }
+  },
+  {
+    "id": 165,
+    "title": "Amrit Varsha",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/013-Amrit%20Varsha/"
+      }
+    }
+  },
+  {
+    "id": 166,
+    "title": "Anant Ki Pukar",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/014-Anant%20Ki%20Pukar/"
+      }
+    }
+  },
+  {
+    "id": 167,
+    "title": "Antar Ki Khoj",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/015-Antar%20Ki%20Khoj/"
+      }
+    }
+  },
+  {
+    "id": 168,
+    "title": "Bin Ghan Parat Phuhar (बिन घन परत फुहार) # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "bin-ghan-parat-phuhar-by-osho-1-10",
+        "url": "https://oshoworld.com/bin-ghan-parat-phuhar-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/016-Bin%20Ghan%20Parat%20Phuhar%20%28%E0%A4%AC%E0%A4%BF%E0%A4%A8%20%E0%A4%98%E0%A4%A8%20%E0%A4%AA%E0%A4%B0%E0%A4%A4%20%E0%A4%AB%E0%A5%81%E0%A4%B9%E0%A4%BE%E0%A4%B0%29/"
+      }
+    }
+  },
+  {
+    "id": 169,
+    "title": "Birhani Mandir Diyana Baar # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "birhani-mandir-diyana-baar-by-osho-01-11",
+        "url": "https://oshoworld.com/birhani-mandir-diyana-baar-by-osho-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/017-Birhani%20Mandir%20Diyana%20Baar%20%E0%A4%AC%E0%A4%BF%E0%A4%B0%E0%A4%B9%E0%A4%A8%E0%A5%80%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%A6%E0%A4%BF%E0%A4%AF%E0%A4%A8%E0%A4%BE%20%E0%A4%AC%E0%A4%BE%E0%A4%B0/"
+      }
+    }
+  },
+  {
+    "id": 170,
+    "title": "Bin Bati Bin Tel (बिन बाती बिन तेल) # 1-19",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "oshoworld": {
+        "slug": "bin-bati-bin-tel-by-osho-1-19",
+        "url": "https://oshoworld.com/bin-bati-bin-tel-by-osho-1-19"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/018-Bin%20Bati%20Bin%20Tel%20%28%E0%A4%AC%E0%A4%BF%E0%A4%A8%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%E0%A5%80%20%E0%A4%AC%E0%A4%BF%E0%A4%A8%20%E0%A4%A4%E0%A5%87%E0%A4%B2%29/"
+      }
+    }
+  },
+  {
+    "id": 171,
+    "title": "Bhakti-Sutra (भक्ति-सूत्र) # 1-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "bhakti-sutra-by-osho-1-20",
+        "url": "https://oshoworld.com/bhakti-sutra-by-osho-1-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/019-Bhakti-Sutra%20%28%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF-%E0%A4%B8%E0%A5%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%29/"
+      }
+    }
+  },
+  {
+    "id": 172,
+    "title": "Bhaj Govindam (भज गोविन्दम्) # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "bhaj-govindam-by-osho-1-10",
+        "url": "https://oshoworld.com/bhaj-govindam-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/020-Bhaj%20Govindam%20%28%E0%A4%AD%E0%A4%9C%20%E0%A4%97%E0%A5%8B%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%AE%E0%A5%8D%29/"
+      }
+    }
+  },
+  {
+    "id": 173,
+    "title": "Bahuri Na Aiso Daon # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "bahuri-na-aiso-daon-by-osho-1-10",
+        "url": "https://oshoworld.com/bahuri-na-aiso-daon-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/021-Bahuri%20Na%20Aiso%20Daon/"
+      }
+    }
+  },
+  {
+    "id": 174,
+    "title": "Bahutere Hain Ghat (बहुतेरे हैं घाट) # 1-4",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "oshoworld": {
+        "slug": "bahutere-hain-ghat-by-osho-1-4",
+        "url": "https://oshoworld.com/bahutere-hain-ghat-by-osho-1-4"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/022-Bahutere%20Hain%20Ghat%20%28%E0%A4%AC%E0%A4%B9%E0%A5%81%E0%A4%A4%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%20%E0%A4%98%E0%A4%BE%E0%A4%9F%29/"
+      }
+    }
+  },
+  {
+    "id": 175,
+    "title": "Bharat Ka Bhavishya (भारत का भविष्य)",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/023-Bharat%20Ka%20Bhavishya%20%28%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%20%E0%A4%95%E0%A4%BE%20%E0%A4%AD%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%AF%29%201-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 176,
+    "title": "Cheti Sake To Cheti (चेति सकै तो चेति) # 1-6",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "cheti-sake-to-cheti-by-osho-1-6",
+        "url": "https://oshoworld.com/cheti-sake-to-cheti-by-osho-1-6"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/024-Cheti%20Sake%20To%20Cheti%20%28%E0%A4%9A%E0%A5%87%E0%A4%A4%E0%A4%BF%20%E0%A4%B8%E0%A4%95%E0%A5%88%20%E0%A4%A4%E0%A5%8B%20%E0%A4%9A%E0%A5%87%E0%A4%A4%E0%A4%BF%29/"
+      }
+    }
+  },
+  {
+    "id": 177,
+    "title": "Chit Chakmak Lage Nahin (चित चकमक लागै नहीं) # 1-6",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "chit-chakmak-lage-nahin-by-osho-1-6",
+        "url": "https://oshoworld.com/chit-chakmak-lage-nahin-by-osho-1-6"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/025-Chit%20Chakmak%20Lage%20Nahin%20%28%E0%A4%9A%E0%A4%BF%E0%A4%A4%20%E0%A4%9A%E0%A4%95%E0%A4%AE%E0%A4%95%20%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A5%88%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82%29/"
+      }
+    }
+  },
+  {
+    "id": 178,
+    "title": "Dariya Kahe Sabad Nirvana # 1-9",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "dariya-kahe-sabad-nirvana-by-osho-1-9",
+        "url": "https://oshoworld.com/dariya-kahe-sabad-nirvana-by-osho-1-9"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/026-Dariya%20Kahe%20Sabad%20Nirvana/"
+      }
+    }
+  },
+  {
+    "id": 179,
+    "title": "Diye Tale Andhera (दीया तले अंधेरा)",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/027-Diye%20Tale%20Andhera%20%28%E0%A4%A6%E0%A5%80%E0%A4%AF%E0%A4%BE%20%E0%A4%A4%E0%A4%B2%E0%A5%87%20%E0%A4%85%E0%A4%82%E0%A4%A7%E0%A5%87%E0%A4%B0%E0%A4%BE%29%20%231-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 180,
+    "title": "Deepak Bara Naam Ka (दीपक बारा नाम का) 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "deepak-bara-naam-ka-by-osho-1-10",
+        "url": "https://oshoworld.com/deepak-bara-naam-ka-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/028-Deepak%20Bara%20Naam%20Ka%20%28%E0%A4%A6%E0%A5%80%E0%A4%AA%E0%A4%95%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%BE%20%E0%A4%A8%E0%A4%BE%E0%A4%AE%20%E0%A4%95%E0%A4%BE%29%201-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 181,
+    "title": "Dharam Sadhana Ke Sutra # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "dharam-sadhana-ke-sutra-by-osho-01-10",
+        "url": "https://oshoworld.com/dharam-sadhana-ke-sutra-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/029-Dharam%20Sadhana%20Ke%20Sutra/"
+      }
+    }
+  },
+  {
+    "id": 182,
+    "title": "Dhyan Darshan (ध्यान दर्शन) # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "dhyan-darshan-by-osho-1-10",
+        "url": "https://oshoworld.com/dhyan-darshan-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/030-Dhyan%20Darshan%20%28%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%29/"
+      }
+    }
+  },
+  {
+    "id": 183,
+    "title": "Dhyan Ke Kamal (ध्यान के कमल) #1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "dhyan-ke-kamal-by-osho-1-10",
+        "url": "https://oshoworld.com/dhyan-ke-kamal-by-osho-1-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/031-Dhyan%20Ke%20Kamal%20%28%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A5%87%20%E0%A4%95%E0%A4%AE%E0%A4%B2%29%20%231-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 184,
+    "title": "Dhyan-Sutra (ध्यान-सूत्र)",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/032-Dhyan-Sutra%20%28%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8-%E0%A4%B8%E0%A5%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%29/"
+      }
+    }
+  },
+  {
+    "id": 185,
+    "title": "Dekh Kabira Roya (देख कबीरा रोया)",
+    "lang": "hi",
+    "expectedTalks": 30,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/033-Dekh%20Kabira%20Roya%20%28%E0%A4%A6%E0%A5%87%E0%A4%96%20%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0%E0%A4%BE%20%E0%A4%B0%E0%A5%8B%E0%A4%AF%E0%A4%BE%29%201-30%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 186,
+    "title": "Dharam Aur Anand",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/034-Dharam%20Aur%20Anand/"
+      }
+    }
+  },
+  {
+    "id": 187,
+    "title": "Dharam Ki Yatra",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/035-Dharam%20Ki%20Yatra/"
+      }
+    }
+  },
+  {
+    "id": 188,
+    "title": "Es Dhammo Sanantano (एस धम्मो सनंतनो) # 1-122",
+    "lang": "hi",
+    "expectedTalks": 122,
+    "sources": {
+      "oshoworld": {
+        "slug": "es-dhammo-sanantano-by-osho-1-122",
+        "url": "https://oshoworld.com/es-dhammo-sanantano-by-osho-1-122"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/036-Es%20Dhammo%20Sanantano%20%28%E0%A4%8F%E0%A4%B8%20%E0%A4%A7%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A5%8B%20%E0%A4%B8%E0%A4%A8%E0%A4%82%E0%A4%A4%E0%A4%A8%E0%A5%8B%29/"
+      }
+    }
+  },
+  {
+    "id": 189,
+    "title": "Ek Omkar Satnam # 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "ek-omkar-satnam-by-osho-01-20",
+        "url": "https://oshoworld.com/ek-omkar-satnam-by-osho-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/037-Ek%20Omkar%20Satnam/"
+      }
+    }
+  },
+  {
+    "id": 190,
+    "title": "Ek Ek Kadam (एक एक कदम) # 1-7",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "ek-ek-kadam-by-osho-1-7",
+        "url": "https://oshoworld.com/ek-ek-kadam-by-osho-1-7"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/038-Ek%20Ek%20Kadam%20%28%E0%A4%8F%E0%A4%95%20%E0%A4%8F%E0%A4%95%20%E0%A4%95%E0%A4%A6%E0%A4%AE%29/"
+      }
+    }
+  },
+  {
+    "id": 191,
+    "title": "Ek Naya Dwar (एक नया द्वार) #1-5",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "oshoworld": {
+        "slug": "ek-naya-dwar-by-osho-1-5",
+        "url": "https://oshoworld.com/ek-naya-dwar-by-osho-1-5"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/039-Ek%20Naya%20Dwar%20%28%E0%A4%8F%E0%A4%95%20%E0%A4%A8%E0%A4%AF%E0%A4%BE%20%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0%29%20%231-5%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 192,
+    "title": "Geeta Darshan Vol-1 & 2 # 1-18",
+    "lang": "hi",
+    "expectedTalks": 18,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-1-2-by-osho-1-18",
+        "url": "https://oshoworld.com/geeta-darshan-vol-1-2-by-osho-1-18"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/040-Geeta%20Darshan/"
+      }
+    }
+  },
+  {
+    "id": 193,
+    "title": "Guru-Partap Sadh Ki Sangati (गुरु-परताप साध की संगति)",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/057-Guru-Partap%20Sadh%20Ki%20Sangati%20%28%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81-%E0%A4%AA%E0%A4%B0%E0%A4%A4%E0%A4%BE%E0%A4%AA%20%E0%A4%B8%E0%A4%BE%E0%A4%A7%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A4%A4%E0%A4%BF%29/"
+      }
+    }
+  },
+  {
+    "id": 194,
+    "title": "Gahre Pani Paith (गहरे पानी पैठ) # 1-4",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "oshoworld": {
+        "slug": "gahre-pani-paith-by-osho-1-4",
+        "url": "https://oshoworld.com/gahre-pani-paith-by-osho-1-4"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/058-Gahre%20Pani%20Paith%20%28%E0%A4%97%E0%A4%B9%E0%A4%B0%E0%A5%87%20%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80%20%E0%A4%AA%E0%A5%88%E0%A4%A0%29/"
+      }
+    }
+  },
+  {
+    "id": 195,
+    "title": "Hansa To Moti Chuge (हंसा तो मोती चुगैं ) # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "hansa-to-moti-chuge-by-osho-01-10",
+        "url": "https://oshoworld.com/hansa-to-moti-chuge-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/059-Hansa%20To%20Moti%20Chuge%20%28%E0%A4%B9%E0%A4%82%E0%A4%B8%E0%A4%BE%20%E0%A4%A4%E0%A5%8B%20%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%20%E0%A4%9A%E0%A5%81%E0%A4%97%E0%A5%88%E0%A4%82%20%29/"
+      }
+    }
+  },
+  {
+    "id": 196,
+    "title": "Hari Bolo Hari Bol (हरि बोलो हरि बोल)# 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "hari-bolo-hari-bol-by-osho-01-10",
+        "url": "https://oshoworld.com/hari-bolo-hari-bol-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/060-Hari%20Bolo%20Hari%20Bol%20%28%E0%A4%B9%E0%A4%B0%E0%A4%BF%20%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A5%8B%20%E0%A4%B9%E0%A4%B0%E0%A4%BF%20%E0%A4%AC%E0%A5%8B%E0%A4%B2%29%23%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 197,
+    "title": "Hasiba Kheliba Dhariba Dhyanam (हसिबा खेलिबा धरिबा ध्यानम्) # 01-03",
+    "lang": "hi",
+    "expectedTalks": 3,
+    "sources": {
+      "oshoworld": {
+        "slug": "hasiba-kheliba-dhariba-dhyanam-by-osho-01-03",
+        "url": "https://oshoworld.com/hasiba-kheliba-dhariba-dhyanam-by-osho-01-03"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/061-Hasiba%20Kheliba%20Dhariba%20Dhyanam%20%28%E0%A4%B9%E0%A4%B8%E0%A4%BF%E0%A4%AC%E0%A4%BE%20%E0%A4%96%E0%A5%87%E0%A4%B2%E0%A4%BF%E0%A4%AC%E0%A4%BE%20%E0%A4%A7%E0%A4%B0%E0%A4%BF%E0%A4%AC%E0%A4%BE%20%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A5%8D%29/"
+      }
+    }
+  },
+  {
+    "id": 198,
+    "title": "Ishavashya Upanishad (ईशावास्योपनिषद्) # 01-13",
+    "lang": "hi",
+    "expectedTalks": 13,
+    "sources": {
+      "oshoworld": {
+        "slug": "ishavashya-upanishad-by-osho-01-13",
+        "url": "https://oshoworld.com/ishavashya-upanishad-by-osho-01-13"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/062-Ishavashya%20Upanishad%20%28%E0%A4%88%E0%A4%B6%E0%A4%BE%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%AA%E0%A4%A8%E0%A4%BF%E0%A4%B7%E0%A4%A6%E0%A5%8D%29/"
+      }
+    }
+  },
+  {
+    "id": 199,
+    "title": "Jin Sutra",
+    "lang": "hi",
+    "expectedTalks": 62,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/063-Jin%20Sutra%2001-62%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 200,
+    "title": "Jyon Ki Tyon",
+    "lang": "hi",
+    "expectedTalks": 13,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/064-Jyon%20Ki%20Tyon/"
+      }
+    }
+  },
+  {
+    "id": 201,
+    "title": "Jharat Dashahun Dis Moti",
+    "lang": "hi",
+    "expectedTalks": 21,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/065-Jharat%20Dashahun%20Dis%20Moti/"
+      }
+    }
+  },
+  {
+    "id": 202,
+    "title": "Jagat Taraiya Bhor Ki # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "jagat-taraiya-bhor-ki-by-osho-01-10",
+        "url": "https://oshoworld.com/jagat-taraiya-bhor-ki-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/066-Jagat%20Taraiya%20Bhor%20Ki/"
+      }
+    }
+  },
+  {
+    "id": 203,
+    "title": "Jas Panihar Dhare Sir Gagar # 01-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "jas-panihar-dhare-sir-gagar-by-osho-01-11",
+        "url": "https://oshoworld.com/jas-panihar-dhare-sir-gagar-by-osho-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/067-Jas%20Panihar%20Dhare%20Sir%20Gagar/"
+      }
+    }
+  },
+  {
+    "id": 204,
+    "title": "Jyoti Se Jyoti Jale",
+    "lang": "hi",
+    "expectedTalks": 21,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/068-Jyoti%20Se%20Jyoti%20Jale/"
+      }
+    }
+  },
+  {
+    "id": 205,
+    "title": "Jo Bole To Hari katha",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/069-Jo%20Bole%20To%20Hari%20katha/"
+      }
+    }
+  },
+  {
+    "id": 206,
+    "title": "Jyun Macchali Bin Neer",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/070-Jyun%20Macchali%20Bin%20Neer/"
+      }
+    }
+  },
+  {
+    "id": 207,
+    "title": "Jyun Tha Tyun Thaharaya",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/071-Jyun%20Tha%20Tyun%20Thaharaya/"
+      }
+    }
+  },
+  {
+    "id": 208,
+    "title": "Jeevan Sangeet # 01-09",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "jeevan-sangeet-by-osho-01-09",
+        "url": "https://oshoworld.com/jeevan-sangeet-by-osho-01-09"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/072-Jeevan%20Sangeet/"
+      }
+    }
+  },
+  {
+    "id": 209,
+    "title": "Jo Ghar Bare Aapna",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/073-Jo%20Ghar%20Bare%20Aapna/"
+      }
+    }
+  },
+  {
+    "id": 210,
+    "title": "Jeevan Hi Hain Prabhu # 01-07",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "jeevan-hi-hain-prabhu-by-osho-01-07",
+        "url": "https://oshoworld.com/jeevan-hi-hain-prabhu-by-osho-01-07"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/074-Jeevan%20Hi%20Hain%20Prabhu/"
+      }
+    }
+  },
+  {
+    "id": 211,
+    "title": "Jin Khoja Tin Paiyan",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/075-Jin%20Khoja%20Tin%20Paiyan/"
+      }
+    }
+  },
+  {
+    "id": 212,
+    "title": "Jeevan Darshan # 01-07",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "jeevan-darshan-by-osho-01-07",
+        "url": "https://oshoworld.com/jeevan-darshan-by-osho-01-07"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/076-Jeevan%20Darshan/"
+      }
+    }
+  },
+  {
+    "id": 213,
+    "title": "Jeevan Ki Khoj # 01-09",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "jeevan-ki-khoj-by-osho-01-09",
+        "url": "https://oshoworld.com/jeevan-ki-khoj-by-osho-01-09"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/077-Jeevan%20Ki%20Khoj/"
+      }
+    }
+  },
+  {
+    "id": 214,
+    "title": "Jeevan Kranti Ke Sutra # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "jeevan-kranti-ke-sutra-by-osho-01-10",
+        "url": "https://oshoworld.com/jeevan-kranti-ke-sutra-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/078-Jeevan%20Kranti%20Ke%20Sutra/"
+      }
+    }
+  },
+  {
+    "id": 215,
+    "title": "Jevan Rahasya # 01-13",
+    "lang": "hi",
+    "expectedTalks": 13,
+    "sources": {
+      "oshoworld": {
+        "slug": "jevan-rahasya-by-osho-01-13",
+        "url": "https://oshoworld.com/jevan-rahasya-by-osho-01-13"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/079-Jevan%20Rahasya/"
+      }
+    }
+  },
+  {
+    "id": 216,
+    "title": "Jyotish",
+    "lang": "hi",
+    "expectedTalks": 2,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/080-Jyotish/"
+      }
+    }
+  },
+  {
+    "id": 217,
+    "title": "Kathopanishad",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/081-Kathopanishad%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 218,
+    "title": "Kaivalya Upanishad 01-19",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "oshoworld": {
+        "slug": "kaivalya-upanishad-by-osho-01-19",
+        "url": "https://oshoworld.com/kaivalya-upanishad-by-osho-01-19"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/082-Kaivalya%20Upanishad%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 219,
+    "title": "Krishna Smriti",
+    "lang": "hi",
+    "expectedTalks": 22,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/083-Krishna%20Smriti%2001-22%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 220,
+    "title": "Kahe Kabir Main Pura Paya 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "kahe-kabir-main-pura-paya-by-osho-01-20",
+        "url": "https://oshoworld.com/kahe-kabir-main-pura-paya-by-osho-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/084-Kahe%20Kabir%20Main%20Pura%20Paya%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 221,
+    "title": "Kahe Kabir Diwana 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "kahe-kabir-diwana-by-osho-01-20",
+        "url": "https://oshoworld.com/kahe-kabir-diwana-by-osho-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/085-Kahe%20Kabir%20Diwana%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 222,
+    "title": "Kan Thore Kankar Ghane 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "kan-thore-kankar-ghane-by-osho-01-10",
+        "url": "https://oshoworld.com/kan-thore-kankar-ghane-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/086-Kan%20Thore%20Kankar%20Ghane%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 223,
+    "title": "Kano Suni So Juth Sab",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/087-Kano%20Suni%20So%20Juth%20Sab%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 224,
+    "title": "Kahe Hot Adheer 01-19",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "oshoworld": {
+        "slug": "kahe-hot-adheer-by-osho-01-19",
+        "url": "https://oshoworld.com/kahe-hot-adheer-by-osho-01-19"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/088-Kahe%20Hot%20Adheer%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 225,
+    "title": "Ka Sovai Din Rain 01-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "ka-sovai-din-rain-by-osho-01-11",
+        "url": "https://oshoworld.com/ka-sovai-din-rain-by-osho-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/089-Ka%20Sovai%20Din%20Rain%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 226,
+    "title": "Kahe Vajid Pukar 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "kahe-vajid-pukar-by-osho-01-10",
+        "url": "https://oshoworld.com/kahe-vajid-pukar-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/090-Kahe%20Vajid%20Pukar%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 227,
+    "title": "Kaha Kahun Us Desh Ki",
+    "lang": "hi",
+    "expectedTalks": 2,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/091-Kaha%20Kahun%20Us%20Desh%20Ki%2001-02%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 228,
+    "title": "Koplen Phir Phoot Aayeen",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/092-Koplen%20Phir%20Phoot%20Aayeen%2001-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 229,
+    "title": "Kya Sove Tu Bavri",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/093-Kya%20Sove%20Tu%20Bavri%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 230,
+    "title": "Karuna Aur Kranti",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/094-Karuna%20Aur%20Kranti%2001-06%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 231,
+    "title": "Kya Ishwar Mar Gaya Hai",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/095-Kya%20Ishwar%20Mar%20Gaya%20Hai%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 232,
+    "title": "Lagan Mahurat Jhooth Sab # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "lagan-mahurat-jhooth-sab-by-osho-01-10",
+        "url": "https://oshoworld.com/lagan-mahurat-jhooth-sab-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/096-Lagan%20Mahurat%20Jhooth%20Sab%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 233,
+    "title": "Mahaveer Meri Drishti Mein 01-25",
+    "lang": "hi",
+    "expectedTalks": 26,
+    "sources": {
+      "oshoworld": {
+        "slug": "mahaveer-meri-drishti-mein-by-osho-01-25",
+        "url": "https://oshoworld.com/mahaveer-meri-drishti-mein-by-osho-01-25"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/097-Mahaveer%20Meri%20Drishti%20Mein%2001-25%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 234,
+    "title": "Mahaveer Vani 01-54",
+    "lang": "hi",
+    "expectedTalks": 54,
+    "sources": {
+      "oshoworld": {
+        "slug": "mahaveer-vani-by-osho-01-54",
+        "url": "https://oshoworld.com/mahaveer-vani-by-osho-01-54"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/098-Mahaveer%20Vani%2001-54%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 235,
+    "title": "Mahaveer Ya Mahavinash 01-08",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "mahaveer-ya-mahavinash-by-osho-01-08",
+        "url": "https://oshoworld.com/mahaveer-ya-mahavinash-by-osho-01-08"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/099-Mahaveer%20Ya%20Mahavinash%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 236,
+    "title": "Maha Geeta 01-91",
+    "lang": "hi",
+    "expectedTalks": 91,
+    "sources": {
+      "oshoworld": {
+        "slug": "maha-geeta-by-osho-01-91",
+        "url": "https://oshoworld.com/maha-geeta-by-osho-01-91"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/100-Maha%20Geeta%2001-91%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 237,
+    "title": "Man Hi Pooja Man Hi Dhoop 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "man-hi-pooja-man-hi-dhoop-by-osho-01-10",
+        "url": "https://oshoworld.com/man-hi-pooja-man-hi-dhoop-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/101-Man%20Hi%20Pooja%20Man%20Hi%20Dhoop%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 238,
+    "title": "Mare He Jogi Maro",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/102-Mare%20He%20Jogi%20Maro%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 239,
+    "title": "Mati Kahe Kumhar Su",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/103-Mati%20Kahe%20Kumhar%20Su%2001-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 240,
+    "title": "Mrityoma Amritam Gamaya",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/104-Mrityoma%20Amritam%20Gamaya%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 241,
+    "title": "Main Kaun Hun 01-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "main-kaun-hun-by-osho-01-11",
+        "url": "https://oshoworld.com/main-kaun-hun-by-osho-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/105-Main%20Kaun%20Hun%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 242,
+    "title": "Main Mrityu Sikhata Hun 01-15",
+    "lang": "hi",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "main-mrityu-sikhata-hun-by-osho-01-15",
+        "url": "https://oshoworld.com/main-mrityu-sikhata-hun-by-osho-01-15"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/106-Main%20Mrityu%20Sikhata%20Hun%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 243,
+    "title": "Main Kahta Akhan Dekhi 01-07",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "main-kahta-akhan-dekhi-by-osho-01-07",
+        "url": "https://oshoworld.com/main-kahta-akhan-dekhi-by-osho-01-07"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/107-Main%20Kahta%20Akhan%20Dekhi%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 244,
+    "title": "Nirvan Upanishad",
+    "lang": "hi",
+    "expectedTalks": 17,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/108-Nirvan%20Upanishad%2001-17%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 245,
+    "title": "Na Kano Suna",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/109-Na%20Kano%20Suna%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 246,
+    "title": "Nahin Sanjh Nahin Bhor 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "nahin-sanjh-nahin-bhor-by-osho-01-10",
+        "url": "https://oshoworld.com/nahin-sanjh-nahin-bhor-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/110-Nahin%20Sanjh%20Nahin%20Bhor%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 247,
+    "title": "Nam Sumir Man Bavre 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "nam-sumir-man-bavre-by-osho-01-10",
+        "url": "https://oshoworld.com/nam-sumir-man-bavre-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/111-Nam%20Sumir%20Man%20Bavre%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 248,
+    "title": "Neti Neti Sambhavnaon Ki Aahat",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/113-Neti%20Neti%20Sambhavnaon%20Ki%20Aahat%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 249,
+    "title": "Neti Neti Satya Ki Khoj",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/114-Neti%20Neti%20Satya%20Ki%20Khoj%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 250,
+    "title": "Neti Neti Shunya Ki Naon",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/115-Neti%20Neti%20Shunya%20Ki%20Naon%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 251,
+    "title": "Nari Aur Kranti 01-06",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "nari-aur-kranti-by-osho-01-06",
+        "url": "https://oshoworld.com/nari-aur-kranti-by-osho-01-06"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/116-Nari%20Aur%20Kranti%2001-06%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 252,
+    "title": "Naye Bharat Ka Janm",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/117-Naye%20Bharat%20Ka%20Janm%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 253,
+    "title": "Naye Bharat Ki Khoj",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/118-Naye%20Bharat%20Ki%20Khoj%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 254,
+    "title": "Naye Samaj Ki Khoj",
+    "lang": "hi",
+    "expectedTalks": 17,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/119-Naye%20Samaj%20Ki%20Khoj%2001-17%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 255,
+    "title": "Nanak Dukhya Sab Sansar",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/120-Nanak%20Dukhya%20Sab%20Sansar%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 256,
+    "title": "Naye Manushya Ka Dharam",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/121-Naye%20Manushya%20Ka%20Dharam%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 257,
+    "title": "Pad Gungharoo Bandh",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/122-Pad%20Gungharoo%20Bandh%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 258,
+    "title": "Piv Piv Lagi Pyas 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "piv-piv-lagi-pyas-by-osho-01-10",
+        "url": "https://oshoworld.com/piv-piv-lagi-pyas-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/123-Piv%20Piv%20Lagi%20Pyas%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 259,
+    "title": "Prem Rang Ras Audh Chadariya",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/124-Prem%20Rang%20Ras%20Audh%20Chadariya%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 260,
+    "title": "Panth Prem Ko Atpato 01-03",
+    "lang": "hi",
+    "expectedTalks": 3,
+    "sources": {
+      "oshoworld": {
+        "slug": "panth-prem-ko-atpato-by-osho-01-03",
+        "url": "https://oshoworld.com/panth-prem-ko-atpato-by-osho-01-03"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/125-Panth%20Prem%20Ko%20Atpato%2001-03%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 261,
+    "title": "Peevat Ramras Lagi Khumari 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "peevat-ramras-lagi-khumari-by-osho-01-10",
+        "url": "https://oshoworld.com/peevat-ramras-lagi-khumari-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/126-Peevat%20Ramras%20Lagi%20Khumari%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 262,
+    "title": "Piya KoKhojan Main Chali 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "piya-kokhojan-main-chali-by-osho-01-10",
+        "url": "https://oshoworld.com/piya-kokhojan-main-chali-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/127-Piya%20KoKhojan%20Main%20Chali%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 263,
+    "title": "Preetam Chhabi Nainan Basee 01-16",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "preetam-chhabi-nainan-basee-by-osho-01-16",
+        "url": "https://oshoworld.com/preetam-chhabi-nainan-basee-by-osho-01-16"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/128-Preetam%20Chhabi%20Nainan%20Basee%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 264,
+    "title": "Prem Panth Aiso Kathin",
+    "lang": "hi",
+    "expectedTalks": 15,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/129-Prem%20Panth%20Aiso%20Kathin%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 265,
+    "title": "Prem Darshan",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/130-Prem%20Darshan%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 266,
+    "title": "Phir Amrit Ki Boond Padi 01-05",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "oshoworld": {
+        "slug": "phir-amrit-ki-boond-padi-by-osho-01-05",
+        "url": "https://oshoworld.com/phir-amrit-ki-boond-padi-by-osho-01-05"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/131-Phir%20Amrit%20Ki%20Boond%20Padi%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 267,
+    "title": "Prabhu Mandir Ke Dwar Par 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "prabhu-mandir-ke-dwar-par-by-osho-01-10",
+        "url": "https://oshoworld.com/prabhu-mandir-ke-dwar-par-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/132-Prabhu%20Mandir%20Ke%20Dwar%20Par%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 268,
+    "title": "Prem Ganga",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/133-Prem%20Ganga%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 269,
+    "title": "Prem Hai Dwar Prabhu Ka",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/134-Prem%20Hai%20Dwar%20Prabhu%20Ka%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 270,
+    "title": "Prem Nadi Ke Teera",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/135-Prem%20Nadi%20Ke%20Teera%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 271,
+    "title": "Ram Duware Jo Mare 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "ram-duware-jo-mare-by-osho-01-10",
+        "url": "https://oshoworld.com/ram-duware-jo-mare-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/136-Ram%20Duware%20Jo%20Mare%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 272,
+    "title": "Rahiman Dhaga Prem Ka 01-12",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "rahiman-dhaga-prem-ka-by-osho-01-12",
+        "url": "https://oshoworld.com/rahiman-dhaga-prem-ka-by-osho-01-12"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/137-Rahiman%20Dhaga%20Prem%20Ka%2001-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 273,
+    "title": "Ramnam Janyo Nahin 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "ramnam-janyo-nahin-by-osho-01-10",
+        "url": "https://oshoworld.com/ramnam-janyo-nahin-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/138-Ramnam%20Janyo%20Nahin%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 274,
+    "title": "Rom Rom Ras Peejiye 01-09",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "rom-rom-ras-peejiye-by-osho-01-09",
+        "url": "https://oshoworld.com/rom-rom-ras-peejiye-by-osho-01-09"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/139-Rom%20Rom%20Ras%20Peejiye%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 275,
+    "title": "Saravsar Upanishad",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/140-Saravsar%20Upanishad%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 276,
+    "title": "Suno Bhai Sadho",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/141-Suno%20Bhai%20Sadho%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 277,
+    "title": "Sabai Sayane Ek Mat 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "sabai-sayane-ek-mat-by-osho-01-10",
+        "url": "https://oshoworld.com/sabai-sayane-ek-mat-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/142-Sabai%20Sayane%20Ek%20Mat%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 278,
+    "title": "Sapna Yeh Sansar",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/143-Sapna%20Yeh%20Sansar%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 279,
+    "title": "Santo Magan Bhaya Man Mera",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/144-Santo%20Magan%20Bhaya%20Man%20Mera%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 280,
+    "title": "Sahaj Samadhi Bhali 01-21",
+    "lang": "hi",
+    "expectedTalks": 21,
+    "sources": {
+      "oshoworld": {
+        "slug": "sahaj-samadhi-bhali-by-osho-01-21",
+        "url": "https://oshoworld.com/sahaj-samadhi-bhali-by-osho-01-21"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/145-Sahaj%20Samadhi%20Bhali%2001-21%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 281,
+    "title": "Shiv Sutra",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/146-Shiv%20Sutra%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 282,
+    "title": "Sadhana Sutra 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "sadhana-sutra-by-osho-01-20",
+        "url": "https://oshoworld.com/sadhana-sutra-by-osho-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/147-Sadhana%20Sutra%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 283,
+    "title": "Sahaj Yog 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "sahaj-yog-by-osho-01-20",
+        "url": "https://oshoworld.com/sahaj-yog-by-osho-01-20"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/148-Sahaj%20Yog%2001-20%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 284,
+    "title": "Samadhi Ke Sapat Dwar",
+    "lang": "hi",
+    "expectedTalks": 19,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/149-Samadhi%20Ke%20Sapat%20Dwar%2001-19%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 285,
+    "title": "Saheb Mil Saheb Bhave",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "saheb-mil-saheb-bhave",
+        "url": "https://oshoworld.com/saheb-mil-saheb-bhave"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/151-Saheb%20Mil%20Saheb%20Bhave%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 286,
+    "title": "Sanch Sanch So Sanch",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/152-Sanch%20Sanch%20So%20Sanch%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 287,
+    "title": "Sumiran Mera Hari Kare",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/153-Sumiran%20Mera%20Hari%20Kare%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 288,
+    "title": "Sambhog Se Samadhi Ki Aur",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/154-Sambhog%20Se%20Samadhi%20Ki%20Aur%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 289,
+    "title": "Sakshi Ki Sadhana 01-13",
+    "lang": "hi",
+    "expectedTalks": 13,
+    "sources": {
+      "oshoworld": {
+        "slug": "sakshi-ki-sadhana-by-osho-01-13",
+        "url": "https://oshoworld.com/sakshi-ki-sadhana-by-osho-01-13"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/155-Sakshi%20Ki%20Sadhana%2001-13%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 290,
+    "title": "Samadhi Kamal",
+    "lang": "hi",
+    "expectedTalks": 15,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/156-Samadhi%20Kamal%2001-15%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 291,
+    "title": "Samadhi Ke Dwar Par",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/157-Samadhi%20Ke%20Dwar%20Par%2001-06%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 292,
+    "title": "Shunya Ke Par",
+    "lang": "hi",
+    "expectedTalks": 4,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/158-Shunya%20Ke%20Par%2001-04%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 293,
+    "title": "Sadhana Path",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/159-Sadhana%20Path%2001-16%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 294,
+    "title": "Shiksha Aur Dharam",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/160-Shiksha%20Aur%20Dharam%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 295,
+    "title": "Shiksha Main Kranti",
+    "lang": "hi",
+    "expectedTalks": 28,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/161-Shiksha%20Main%20Kranti%2001-28%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 296,
+    "title": "Swarn Pakhi Tha Jo Kabhi",
+    "lang": "hi",
+    "expectedTalks": 22,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/162-Swarn%20Pakhi%20Tha%20Jo%20Kabhi%2001-23%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 297,
+    "title": "Samund Samana Bund Main",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/163-Samund%20Samana%20Bund%20Main%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 298,
+    "title": "Satya Ki Pyas",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/164-Satya%20Ki%20Pyas%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 299,
+    "title": "Shunya Samadhi",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/165-Shunya%20Samadhi%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 300,
+    "title": "Sukh Aur Shanti",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/166-Sukh%20Aur%20Shanti%2001-09%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 301,
+    "title": "Swayam Ki Satta",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/167-Swayam%20Ki%20Satta%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 302,
+    "title": "Sahaj Mile Avinashi",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/168-Sahaj%20Mile%20Avinashi%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 303,
+    "title": "Sambodhi Ke Kshan",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/169-Sambodhi%20Ke%20Kshan%2001-05%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 304,
+    "title": "Tao Upanishad 01-127",
+    "lang": "hi",
+    "expectedTalks": 127,
+    "sources": {
+      "oshoworld": {
+        "slug": "tao-upanishad-by-osho-01-127",
+        "url": "https://oshoworld.com/tao-upanishad-by-osho-01-127"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/170-Tao%20Upanishad%2001-127%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 305,
+    "title": "Trisha Gai Ek Bund Se 01-07",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "trisha-gai-ek-bund-se-by-osho-01-07",
+        "url": "https://oshoworld.com/trisha-gai-ek-bund-se-by-osho-01-07"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/171-Trisha%20Gai%20Ek%20Bund%20Se%2001-07%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 306,
+    "title": "Tamso Ma Jyotirgamaya",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/172-Tamso%20Ma%20Jyotirgamaya%2001-08%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 307,
+    "title": "Udio Pankh Pasar 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "udio-pankh-pasar-by-osho-01-10",
+        "url": "https://oshoworld.com/udio-pankh-pasar-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/173-Udio%20Pankh%20Pasar%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 308,
+    "title": "Utsav Amar Jati Anand Amar Gotar 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "utsav-amar-jati-anand-amar-gotar-by-osho-01-10",
+        "url": "https://oshoworld.com/utsav-amar-jati-anand-amar-gotar-by-osho-01-10"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/174-Utsav%20Amar%20Jati%20Anand%20Amar%20Gotar%2001-10%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 309,
+    "title": "Upasana Ke Kshan 01-12",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "upasana-ke-kshan-by-osho-01-12",
+        "url": "https://oshoworld.com/upasana-ke-kshan-by-osho-01-12"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/175-Upasana%20Ke%20Kshan%2001-12%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 310,
+    "title": "Vigyan Dharam Aur Kala 01-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "vigyan-dharam-aur-kala-by-osho-01-11",
+        "url": "https://oshoworld.com/vigyan-dharam-aur-kala-by-osho-01-11"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/176-Vigyan%20Dharam%20Aur%20Kala%2001-11%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 311,
+    "title": "Vysat Jeevan Main Ishwar Ki Khoj 01-06",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "vysat-jeevan-main-ishwar-ki-khoj-by-osho-01-06",
+        "url": "https://oshoworld.com/vysat-jeevan-main-ishwar-ki-khoj-by-osho-01-06"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/177-Vysat%20Jeevan%20Main%20Ishwar%20Ki%20Khoj%2001-06%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 312,
+    "title": "Yog Naye Aayam 01-06",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "yog-naye-aayam-by-osho-01-06",
+        "url": "https://oshoworld.com/yog-naye-aayam-by-osho-01-06"
+      },
+      "archive": {
+        "url": "https://archive.org/download/osho-audio-discourses-collection/OSHO_WORLD/Hindi/178-Yog%20Naye%20Aayam%2001-06%20%E2%80%93%20Osho%20World/"
+      }
+    }
+  },
+  {
+    "id": 313,
+    "title": "shiksha-aur-dharam",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-shiksha-main-kranti-22/osho_new_discourses/shiksha-aur-dharam/"
+      }
+    }
+  },
+  {
+    "id": 314,
+    "title": "shiksha-main-kranti",
+    "lang": "hi",
+    "expectedTalks": 28,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-shiksha-main-kranti-22/osho_new_discourses/shiksha-main-kranti/"
+      }
+    }
+  },
+  {
+    "id": 315,
+    "title": "sri-krishna",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-shiksha-main-kranti-22/osho_new_discourses/sri-krishna/"
+      }
+    }
+  },
+  {
+    "id": 316,
+    "title": "tantra-aur-kaam",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "archive": {
+        "url": "https://archive.org/download/osho-shiksha-main-kranti-22/osho_new_discourses/tantra-aur-kaam/"
+      }
+    }
+  },
+  {
+    "id": 317,
+    "title": "Agyat Ki Aur (अज्ञात की ओर) # 1-7",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "010-agyat-ki-aur-1-7",
+        "url": "https://oshoworld.com/010-agyat-ki-aur-1-7"
+      }
+    }
+  },
+  {
+    "id": 318,
+    "title": "Amrit Dwar (अमृत द्वार) # 1-6",
+    "lang": "hi",
+    "expectedTalks": 6,
+    "sources": {
+      "oshoworld": {
+        "slug": "011-amrit-dwar-1-6",
+        "url": "https://oshoworld.com/011-amrit-dwar-1-6"
+      }
+    }
+  },
+  {
+    "id": 319,
+    "title": "Amrit Ki Disha (अमृत की दिशा) # 1-8",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "012-amrit-ki-disha-1-8",
+        "url": "https://oshoworld.com/012-amrit-ki-disha-1-8"
+      }
+    }
+  },
+  {
+    "id": 320,
+    "title": "Amrit Varsha (अमृत वर्षा) # 1-5",
+    "lang": "hi",
+    "expectedTalks": 5,
+    "sources": {
+      "oshoworld": {
+        "slug": "013-amrit-varsha-1-5",
+        "url": "https://oshoworld.com/013-amrit-varsha-1-5"
+      }
+    }
+  },
+  {
+    "id": 321,
+    "title": "Bharat Ka Bhavishya (भारत का भविष्य) 1-12",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "bharat-ka-bhavishya-by-osho-1-12",
+        "url": "https://oshoworld.com/bharat-ka-bhavishya-by-osho-1-12"
+      }
+    }
+  },
+  {
+    "id": 322,
+    "title": "Dekh Kabira Roya (देख कबीरा रोया) 1-30",
+    "lang": "hi",
+    "expectedTalks": 25,
+    "sources": {
+      "oshoworld": {
+        "slug": "dekh-kabira-roya-by-osho-1-30",
+        "url": "https://oshoworld.com/dekh-kabira-roya-by-osho-1-30"
+      }
+    }
+  },
+  {
+    "id": 323,
+    "title": "Dharam Aur Anand # 01-09",
+    "lang": "hi",
+    "expectedTalks": 9,
+    "sources": {
+      "oshoworld": {
+        "slug": "dharam-aur-anand-by-osho-01-09",
+        "url": "https://oshoworld.com/dharam-aur-anand-by-osho-01-09"
+      }
+    }
+  },
+  {
+    "id": 324,
+    "title": "Dharam Ki Yatra # 01-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "dharam-ki-yatra-by-osho-01-10",
+        "url": "https://oshoworld.com/dharam-ki-yatra-by-osho-01-10"
+      }
+    }
+  },
+  {
+    "id": 325,
+    "title": "Geeta Darshan Vol-10 # 1-15",
+    "lang": "hi",
+    "expectedTalks": 15,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-10-by-osho-1-15",
+        "url": "https://oshoworld.com/geeta-darshan-vol-10-by-osho-1-15"
+      }
+    }
+  },
+  {
+    "id": 326,
+    "title": "Geeta Darshan Vol-11 # 1-12",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-11-by-osho-1-12",
+        "url": "https://oshoworld.com/geeta-darshan-vol-11-by-osho-1-12"
+      }
+    }
+  },
+  {
+    "id": 327,
+    "title": "Geeta Darshan Vol-12 # 1-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-12-by-osho-1-11",
+        "url": "https://oshoworld.com/geeta-darshan-vol-12-by-osho-1-11"
+      }
+    }
+  },
+  {
+    "id": 328,
+    "title": "Geeta Darshan Vol-13 # 1-12",
+    "lang": "hi",
+    "expectedTalks": 12,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-13-by-osho-1-12",
+        "url": "https://oshoworld.com/geeta-darshan-vol-13-by-osho-1-12"
+      }
+    }
+  },
+  {
+    "id": 329,
+    "title": "Geeta Darshan Vol-14 # 1-10",
+    "lang": "hi",
+    "expectedTalks": 10,
+    "sources": {
+      "oshoworld": {
+        "slug": "geeta-darshan-vol-14-by-osho-1-10",
+        "url": "https://oshoworld.com/geeta-darshan-vol-14-by-osho-1-10"
+      }
+    }
+  },
+  {
+    "id": 330,
+    "title": "Kaha Kahun Us Desh Ki 01-02",
+    "lang": "hi",
+    "expectedTalks": 2,
+    "sources": {
+      "oshoworld": {
+        "slug": "kaha-kahun-us-desh-ki-by-osho-01-02",
+        "url": "https://oshoworld.com/kaha-kahun-us-desh-ki-by-osho-01-02"
+      }
+    }
+  },
+  {
+    "id": 331,
+    "title": "Na Kano Suna 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "na-kano-suna-by-osho-01-20",
+        "url": "https://oshoworld.com/na-kano-suna-by-osho-01-20"
+      }
+    }
+  },
+  {
+    "id": 332,
+    "title": "Nahin Ram Bin Thaon 01-16",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "nahin-ram-bin-thaon-by-osho-01-16",
+        "url": "https://oshoworld.com/nahin-ram-bin-thaon-by-osho-01-16"
+      }
+    }
+  },
+  {
+    "id": 333,
+    "title": "Nanak Dukhya Sab Sansar 01-08",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "nanak-dukhya-sab-sansar-by-osho-01-08",
+        "url": "https://oshoworld.com/nanak-dukhya-sab-sansar-by-osho-01-08"
+      }
+    }
+  },
+  {
+    "id": 334,
+    "title": "Naye Bharat Ka Janm 01-11",
+    "lang": "hi",
+    "expectedTalks": 11,
+    "sources": {
+      "oshoworld": {
+        "slug": "naye-bharat-ka-janm-by-osho-01-11",
+        "url": "https://oshoworld.com/naye-bharat-ka-janm-by-osho-01-11"
+      }
+    }
+  },
+  {
+    "id": 335,
+    "title": "Naye Bharat Ki Khoj 01-07",
+    "lang": "hi",
+    "expectedTalks": 7,
+    "sources": {
+      "oshoworld": {
+        "slug": "naye-bharat-ki-khoj-by-osho-01-07",
+        "url": "https://oshoworld.com/naye-bharat-ki-khoj-by-osho-01-07"
+      }
+    }
+  },
+  {
+    "id": 336,
+    "title": "Pad Gungharoo Bandh 01-20",
+    "lang": "hi",
+    "expectedTalks": 20,
+    "sources": {
+      "oshoworld": {
+        "slug": "pad-gungharoo-bandh-by-osho-01-20",
+        "url": "https://oshoworld.com/pad-gungharoo-bandh-by-osho-01-20"
+      }
+    }
+  },
+  {
+    "id": 337,
+    "title": "Sadhana Path 01-16",
+    "lang": "hi",
+    "expectedTalks": 16,
+    "sources": {
+      "oshoworld": {
+        "slug": "sadhana-path-by-osho-01-16",
+        "url": "https://oshoworld.com/sadhana-path-by-osho-01-16"
+      }
+    }
+  },
+  {
+    "id": 338,
+    "title": "Sahaj Mile Avinashi 01-08",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "168-sahaj-mile-avinashi-01-08",
+        "url": "https://oshoworld.com/168-sahaj-mile-avinashi-01-08"
+      }
+    }
+  },
+  {
+    "id": 339,
+    "title": "Tamso Ma Jyotirgamaya 01-08",
+    "lang": "hi",
+    "expectedTalks": 8,
+    "sources": {
+      "oshoworld": {
+        "slug": "tamso-ma-jyotirgamaya-by-osho-01-08",
+        "url": "https://oshoworld.com/tamso-ma-jyotirgamaya-by-osho-01-08"
+      }
+    }
+  }
+]
