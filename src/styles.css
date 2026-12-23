@@ -1510,6 +1510,84 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 }
 .faq-item.open .faq-a { display: block; }
 
+/* Home High-Intent PWA Install Banner & Install Help Sheet */
+.home-pwa-banner {
+  margin: 2px 16px 12px;
+  padding: 10px 8px 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.home-pwa-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.home-pwa-icon svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.home-pwa-copy {
+  flex: 1;
+  min-width: 0;
+}
+.home-pwa-copy strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-pwa-copy span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-pwa-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.home-pwa-install {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 0.76rem;
+}
+.home-pwa-close {
+  width: 30px;
+  height: 30px;
+  color: var(--ink-soft);
+}
+
+.pwa-steps {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.pwa-steps li::marker {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
 /* =========================================================================
    3-TAB BOTTOM NAVIGATION BAR
    ========================================================================= */

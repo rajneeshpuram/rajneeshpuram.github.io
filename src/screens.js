@@ -1314,6 +1314,31 @@
     const frag = document.createDocumentFragment();
     let hasTopSection = false;
 
+    // 0. High-intent PWA Install Banner (after >=1 clip listened, dismissible)
+    if (!FN.isPwaInstalled() && !S.prefs.pwaBannerDismissed && S.completedClipIds.size > 0) {
+      const banner = document.createElement('div');
+      banner.className = 'home-pwa-banner';
+      banner.innerHTML =
+        `<div class="home-pwa-icon" aria-hidden="true">` +
+          `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#1DB954"/><path d="M26 21v22l17-11z" fill="#000000"/></svg>` +
+        `</div>` +
+        `<div class="home-pwa-copy">` +
+          `<strong>Install App</strong>` +
+          `<span>Add to home screen</span>` +
+        `</div>` +
+        `<div class="home-pwa-actions">` +
+          `<button class="btn primary sm home-pwa-install" type="button">Install</button>` +
+          `<button class="icon-btn home-pwa-close" type="button" aria-label="Dismiss">${ICONS.close}</button>` +
+        `</div>`;
+      banner.querySelector('.home-pwa-install').onclick = () => handlePwaInstallClick();
+      banner.querySelector('.home-pwa-close').onclick = async () => {
+        banner.remove();
+        await FN.setPref('pwaBannerDismissed', true);
+        FN.showToast('You can install anytime from the You tab');
+      };
+      frag.appendChild(banner);
+    }
+
     // 1. Continue Listening
     const contItems = FN.computeContinueListening(queryCountMap, 10);
     if (contItems.length) {
@@ -1824,6 +1849,58 @@
     });
   }
 
+  function isIosDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function openPwaInstallHelpModal() {
+    const ios = isIosDevice();
+    modalSheet.innerHTML =
+      `<div class="modal-handle"></div>` +
+      `<h3>Install Rajneeshpuram</h3>` +
+      `<p>${ios
+        ? 'Safari doesn’t support one-tap install prompts. Add the app to your home screen in two steps:'
+        : 'Automatic install isn’t available in this browser right now. You can still install manually:'}</p>` +
+      `<ol class="pwa-steps">` +
+        (ios
+          ? `<li>Tap the <strong>Share</strong> button in Safari’s toolbar.</li><li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>`
+          : `<li>Open your browser menu (<strong>⋮</strong> or the address bar install icon).</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>`) +
+      `</ol>` +
+      `<div class="modal-actions"><button class="btn primary" id="pwaHelpDone">Got it</button></div>`;
+    modalSheet.querySelector('#pwaHelpDone').onclick = FN.closeModal;
+    FN.openModal();
+  }
+
+  async function handlePwaInstallClick() {
+    if (IS_FILE_BUILD) {
+      FN.showToast('Install isn’t supported in local file:// mode');
+      return;
+    }
+    if (FN.isPwaInstalled()) {
+      FN.showToast('App is already installed');
+      return;
+    }
+    if (S.deferredInstallPrompt) {
+      const promptEvent = S.deferredInstallPrompt;
+      S.deferredInstallPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const res = await promptEvent.userChoice;
+        if (res?.outcome === 'accepted') {
+          S.pwaInstalled = true;
+          FN.showToast('App installed');
+        }
+      } catch {
+        FN.showToast('Could not open install prompt');
+      }
+      if (S.tabRendered.home) FN.renderHomeRoot();
+      if (S.tabRendered.you) FN.renderYouRoot();
+      return;
+    }
+    openPwaInstallHelpModal();
+  }
+
   function pushAboutScreen() {
     FN.pushTabScreen('you', {
       id: 'about-screen',
@@ -1936,7 +2013,7 @@
     }
 
     const sleepLabel = FN.getSleepTimerLabel();
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isStandalone = FN.isPwaInstalled();
     const recentCount = FN.getRecentClipIds(50).length;
     const offlineSummary = FN.offlineLibrarySummary();
     const idSub = discoursesTouched.size > 0
@@ -2002,7 +2079,7 @@
 
       `<div class="section-head"><h2>More</h2></div>` +
       `<div class="flat-settings">` +
-        (S.deferredInstallPrompt && !isStandalone ? `<button class="setting-row" id="youInstallPwaBtn"><div class="setting-row-left">${ICONS.install}<div><strong>Install App</strong><small>Add to home screen</small></div></div><span class="badge green">Install</span></button>` : '') +
+        `<button class="setting-row" id="youInstallPwaBtn"><div class="setting-row-left">${ICONS.install}<div><strong>Install App</strong><small>${isStandalone ? 'Installed on this device' : 'Add to home screen'}</small></div></div></button>` +
         `<button class="setting-row" id="youManageDataBtn"><div class="setting-row-left">${ICONS.database}<div><strong>Manage Data</strong><small>Export or restore your library</small></div></div>${ICONS.chevronRight}</button>` +
         `<button class="setting-row" id="youAboutBtn"><div class="setting-row-left">${ICONS.info}<div><strong>About</strong><small>How it works &amp; FAQs</small></div></div>${ICONS.chevronRight}</button>` +
         (IS_FILE_BUILD ? `<button class="setting-row" id="youDebugBtn"><div class="setting-row-left">${ICONS.settings}<div><strong>Debug Tools</strong><small>Local catalog &amp; IndexedDB controls</small></div></div>${ICONS.chevronRight}</button>` : '') +
@@ -2024,14 +2101,7 @@
     body.querySelector('#youSpeedBtn').onclick = () => FN.openSpeedModal();
     body.querySelector('#youSleepBtn').onclick = () => FN.openSleepTimerModal();
     body.querySelector('#youContentLangBtn').onclick = () => FN.openContentLangModal();
-    body.querySelector('#youInstallPwaBtn')?.addEventListener('click', async () => {
-      if (!S.deferredInstallPrompt) return;
-      S.deferredInstallPrompt.prompt();
-      const res = await S.deferredInstallPrompt.userChoice;
-      S.deferredInstallPrompt = null;
-      if (res?.outcome === 'accepted') FN.showToast('App installed');
-      FN.renderYouRoot();
-    });
+    body.querySelector('#youInstallPwaBtn').onclick = () => handlePwaInstallClick();
     body.querySelector('#youManageDataBtn').onclick = () => pushManageDataScreen();
     body.querySelector('#youAboutBtn').onclick = () => pushAboutScreen();
     body.querySelector('#youDebugBtn')?.addEventListener('click', () => pushDebugToolsScreen());

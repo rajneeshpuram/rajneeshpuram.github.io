@@ -33,6 +33,7 @@ window.S = {
     offlineMigrationDone: false,
     searchEngineVersion: 0,
     contentLang: 'both',
+    pwaBannerDismissed: false,
   },
 
   // Discovery, search & PWA install state
@@ -41,6 +42,7 @@ window.S = {
   exploreLang: 'all',
   activeSearchToken: 0,
   deferredInstallPrompt: null,
+  pwaInstalled: false,
   refreshActiveSearch: null,
 
   // Audio playback & player feed state
@@ -420,9 +422,23 @@ window.FN = window.FN || {};
   });
   S.db = db;
 
+  // Check whether the app is already running as an installed PWA
+  FN.isPwaInstalled = function () {
+    return S.pwaInstalled
+      || window.matchMedia('(display-mode: standalone)').matches
+      || window.navigator.standalone === true;
+  };
+
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     S.deferredInstallPrompt = e;
+    if (S.nav.activeTab === 'you') FN.renderYouRoot?.();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    S.deferredInstallPrompt = null;
+    S.pwaInstalled = true;
+    if (S.tabRendered.home) FN.renderHomeRoot?.();
     if (S.nav.activeTab === 'you') FN.renderYouRoot?.();
   });
 
@@ -594,8 +610,10 @@ window.FN = window.FN || {};
     row.id = id;
     S.historyEvents.push(row);
 
+    const hadCompleted = S.completedClipIds.size > 0;
     if (event === 'completed') { S.completedClipIds.add(clipId); S.wordsCacheSig = ''; }
     else if (event === 'unmarked') { S.completedClipIds.delete(clipId); S.wordsCacheSig = ''; }
+    if (!hadCompleted && S.completedClipIds.size > 0 && S.tabRendered.home) FN.renderHomeRoot?.();
 
     FN.refreshClipStatusEverywhere?.(clipId);
     FN.updatePlayerProgressUI?.();
