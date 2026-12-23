@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+    <meta name="theme-color" content="#121212"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="Rajneeshpuram"/>
+    <title>Osho — Audio Player</title>
+    <link rel="manifest" href="./manifest.webmanifest"/>
+    <link rel="apple-touch-icon" href="./icon-192.png"/>
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%231DB954'/%3E%3Cpath d='M26 22v20l16-10z' fill='%23000000'/%3E%3C/svg%3E"/>
+    <style>
+        /* Critical first-packet paint: splash & crash recovery render before styles.css streams */
+        html, body {
+          margin: 0; padding: 0; width: 100%; height: 100%;
+          background: #000000; color: #ffffff;
+          font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+          overflow: hidden;
+        }
+        @property --splash-radius {
+          syntax: '<length>';
+          inherits: false;
+          initial-value: 0px;
+        }
+        .app-splash {
+          --splash-logo-y: calc(50% - 19px);
+          position: fixed;
+          inset: 0;
+          z-index: 500;
+          overflow: hidden;
+          pointer-events: auto;
+        }
+        .app-splash.done { display: none; }
+        .splash-cover {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          background: radial-gradient(ellipse at center, rgba(29, 185, 84, 0.09), transparent 58%), #121212;
+          mask-image: radial-gradient(circle at 50% var(--splash-logo-y), transparent var(--splash-radius), #000 calc(var(--splash-radius) + 1px));
+          -webkit-mask-image: radial-gradient(circle at 50% var(--splash-logo-y), transparent var(--splash-radius), #000 calc(var(--splash-radius) + 1px));
+        }
+        .splash-bar {
+          position: absolute;
+          top: env(safe-area-inset-top, 0px);
+          left: 0; right: 0;
+          height: 2px;
+          overflow: hidden;
+          background: rgba(255, 255, 255, 0.06);
+          transition: opacity 0.2s ease;
+        }
+        .splash-bar::after {
+          content: "";
+          position: absolute;
+          top: 0; bottom: 0; left: 0;
+          width: 34%;
+          background: #1ed760;
+          border-radius: 2px;
+          animation: splashLoadBar 1.15s ease-in-out infinite;
+        }
+        .app-splash.exiting .splash-bar { opacity: 0; }
+        .splash-brand {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+        }
+        .splash-mark {
+          display: grid;
+          place-items: center;
+          width: 42px; height: 42px;
+          border-radius: 50%;
+          background: #1db954;
+          color: #000000;
+        }
+        .splash-mark svg { width: 20px; height: 20px; display: block; }
+        .splash-wordmark {
+          color: #ffffff;
+          font-size: 1.35rem;
+          font-weight: 700;
+          letter-spacing: -0.035em;
+          line-height: 1.15;
+        }
+        .splash-ripple {
+          position: absolute;
+          left: 50%; top: var(--splash-logo-y);
+          width: 34px; aspect-ratio: 1;
+          border: 1px solid rgba(30, 215, 96, 0.16);
+          border-radius: 50%;
+          opacity: 0;
+          pointer-events: none;
+        }
+        .app-splash.exiting { pointer-events: none; }
+        .app-splash.exiting .splash-cover {
+          animation: splashReveal 0.82s cubic-bezier(0.55, 0, 0.25, 1) 0.18s both;
+        }
+        .app-splash.exiting .splash-ripple {
+          animation: splashRipple 0.82s cubic-bezier(0.55, 0, 0.25, 1) 0.18s both;
+        }
+        .app-splash.exiting .splash-mark {
+          animation: splashMarkMorph 0.56s ease-in-out both;
+        }
+        @keyframes splashLoadBar {
+          0%   { transform: translateX(-110%); }
+          100% { transform: translateX(310%); }
+        }
+        @keyframes splashReveal {
+          from { --splash-radius: 0px; }
+          to   { --splash-radius: 150vmax; }
+        }
+        @keyframes splashRipple {
+          from { width: 34px; opacity: 0.8; transform: translate(-50%, -50%); }
+          to   { width: 300vmax; opacity: 0; transform: translate(-50%, -50%); }
+        }
+        @keyframes splashMarkMorph {
+          0%   { transform: scale(1); opacity: 1; }
+          32%  { transform: scale(0.82); opacity: 1; }
+          100% { transform: scale(1.6); opacity: 0; }
+        }
+        @supports not (mask-image: radial-gradient(circle, #000, transparent)) {
+          .app-splash.exiting .splash-cover { mask-image: none; animation: splashFade 0.45s ease-out both; }
+        }
+        @keyframes splashFade { from { opacity: 1; } to { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .app-splash.exiting { animation: splashFade 0.15s linear both; }
+          .app-splash.exiting .splash-cover,
+          .app-splash.exiting .splash-mark,
+          .app-splash.exiting .splash-ripple { animation: none; }
+        }
+
+        .boot-fallback {
+          position: fixed;
+          inset: 0;
+          z-index: 600;
+          display: none;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          padding: 28px;
+          background: #121212;
+          color: #ffffff;
+          text-align: center;
+        }
+        .boot-fallback.visible { display: flex; }
+        .boot-fallback h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+        .boot-fallback p {
+          margin: 0; max-width: 340px; font-size: 0.84rem;
+          line-height: 1.5; color: #b3b3b3; word-break: break-word;
+        }
+        .boot-fallback-actions {
+          display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px;
+        }
+        .boot-fallback button {
+          height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+          font: 700 0.84rem/1 inherit; cursor: pointer;
+        }
+        .boot-btn-primary { background: #1db954; color: #000000; }
+        .boot-btn-secondary { background: #2a2a2a; color: #ffffff; }
+    </style>
+</head>
+<body>
+
+<!-- INSTANT FIRST-PACKET LAUNCH SPLASH -->
+<div class="app-splash" id="appSplash" aria-hidden="true">
+    <div class="splash-cover">
+        <div class="splash-bar"></div>
+        <div class="splash-brand">
+            <span class="splash-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 5v14l11-7z"/></svg></span>
+            <span class="splash-wordmark">Rajneeshpuram</span>
+        </div>
+    </div>
+    <div class="splash-ripple"></div>
+</div>
+
+<!-- PRE-BOOT CRASH / STORAGE RECOVERY FALLBACK -->
+<div class="boot-fallback" id="bootFallback" role="alert">
+    <h2>Unable to start player</h2>
+    <p id="bootErrorMsg">Startup did not complete. Your listening history is safe on this device.</p>
+    <div class="boot-fallback-actions">
+        <button class="boot-btn-primary" id="bootReloadBtn" type="button">Reload</button>
+        <button class="boot-btn-secondary" id="bootResetCacheBtn" type="button">Reset App Cache</button>
+        <button class="boot-btn-secondary" id="bootCopyErrBtn" type="button">Copy Error</button>
+    </div>
+</div>
+
+<script>
+/* Pre-boot watchdog & event-driven splash controller (zero dependencies) */
+(function () {
+  var bootStart = Date.now();
+  var splashDismissed = false;
+  var bootError = '';
+  window.__APP_BOOTED__ = false;
+
+  function showFallback(reason) {
+    if (window.__APP_BOOTED__) return;
+    if (reason && !bootError) bootError = String(reason);
+    var msg = document.getElementById('bootErrorMsg');
+    if (msg && bootError) msg.textContent = bootError;
+    var el = document.getElementById('bootFallback');
+    if (el) el.classList.add('visible');
+    var sp = document.getElementById('appSplash');
+    if (sp) sp.classList.add('done');
+  }
+
+  window.__dismissSplash = function (immediate) {
+    window.__APP_BOOTED__ = true;
+    var fb = document.getElementById('bootFallback');
+    if (fb) fb.classList.remove('visible');
+    if (splashDismissed) return;
+    splashDismissed = true;
+    var sp = document.getElementById('appSplash');
+    if (!sp) return;
+    if (immediate) { sp.classList.add('done'); return; }
+    var elapsed = Date.now() - bootStart;
+    var minHold = Math.max(0, 340 - elapsed);
+    setTimeout(function () {
+      sp.classList.add('exiting');
+      setTimeout(function () { sp.classList.add('done'); }, 1050);
+    }, minHold);
+  };
+
+  window.addEventListener('error', function (e) {
+    if (!window.__APP_BOOTED__) {
+      showFallback((e && e.message) ? (e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')) : 'Script error during startup');
+    }
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    if (!window.__APP_BOOTED__) {
+      var r = e && e.reason;
+      showFallback((r && r.message) ? r.message : String(r || 'Startup promise rejected'));
+    }
+  });
+
+  /* Arm watchdog only AFTER HTML finishes streaming so slow 2G never false-triggers */
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      if (!window.__APP_BOOTED__) {
+        showFallback(bootError || 'Startup timed out. Check storage permissions or reload.');
+      }
+    }, 8000);
+  });
+
+  document.getElementById('bootReloadBtn').onclick = function () { location.reload(); };
+  document.getElementById('bootResetCacheBtn').onclick = function () {
+    var done = function () { location.reload(); };
+    Promise.all([
+      ('caches' in window) ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve(),
+      ('serviceWorker' in navigator) ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : Promise.resolve()
+    ]).then(done, done);
+  };
+  document.getElementById('bootCopyErrBtn').onclick = function () {
+    var text = bootError || 'Startup timed out';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+  };
+})();
+</script>
+
+<!-- @INLINE_CSS_START -->
+<link rel="stylesheet" href="./styles.css"/>
+<!-- @INLINE_CSS_END -->
+
+<div class="drop-overlay">
+    <strong>Drop corpus archive to install</strong>
+    <span>osho-corpus.ndjson.br will be unpacked and saved offline</span>
+</div>
+
+<!-- MINIMAL FULL-SCREEN INSTALL OVERLAY -->
+<div class="setup-screen" id="setupScreen" role="dialog" aria-modal="true" aria-label="Installing">
+    <div class="setup-inner">
+        <div class="setup-emblem pulsing" id="setupEmblem">
+            <svg class="ic" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+        </div>
+        <h1 class="setup-title" id="setupTitle">Installing</h1>
+        <div class="setup-progress-wrap" id="setupProgressWrap">
+            <div class="setup-progress-track">
+                <div class="setup-progress-fill" id="setupProgressFill"></div>
+            </div>
+            <div class="setup-metric" id="setupMetric"></div>
+        </div>
+        <div class="setup-actions" id="setupActions"></div>
+    </div>
+</div>
+
+<div class="app-frame player-collapsed" id="appFrame">
+    <div class="tabs-viewport">
+        <section class="tab-pane active" id="pane-home" aria-label="Home">
+            <div class="tab-root" id="root-home"></div>
+        </section>
+
+        <section class="tab-pane" id="pane-explore" aria-label="Explore">
+            <div class="tab-root" id="root-explore"></div>
+        </section>
+
+        <section class="tab-pane" id="pane-you" aria-label="You">
+            <div class="tab-root" id="root-you"></div>
+        </section>
+    </div>
+
+    <!-- EXPANDED PLAYER (UNIFIED DRAGGABLE SPRING BOTTOM SHEET) -->
+    <section class="expandable-sheet is-collapsed" id="playerSheet" aria-label="Audio Player">
+        <div class="sheet-mini-bar" id="sheetMiniBar">
+            <div class="artwork mini-art" id="miniArt"></div>
+            <div class="mini-text">
+                <div class="mini-title" id="miniTitle">Ready to listen</div>
+                <div class="mini-sub" id="miniSub">Tap or swipe up to open</div>
+            </div>
+            <button class="mini-play-btn" id="miniPlayBtn" aria-label="Play or pause"></button>
+            <div class="mini-progress-track">
+                <div class="mini-progress-fill" id="miniBarFill"></div>
+            </div>
+        </div>
+
+        <div class="sheet-full-content" id="sheetFullContent">
+            <header class="player-header" id="playerHeader">
+                <button class="circle-glass-btn" id="playerCollapseBtn"
+                        aria-label="Collapse player">
+                    <svg class="ic sm" viewBox="0 0 24 24">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </button>
+                <button class="player-heading" id="playerHeadingBtn" type="button"
+                        aria-label="Open collection details">
+                    <strong id="playerTitle">Now Playing</strong>
+                    <span id="playerSubtitle"></span>
+                </button>
+                <button class="circle-glass-btn" id="playerOptionsBtn"
+                        aria-label="Playback options">
+                    <svg class="ic sm" viewBox="0 0 24 24">
+                        <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                        <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="player-feed" id="playerFeed"></div>
+
+            <button class="follow-pill" id="followPill"
+                    aria-label="Return to playing"></button>
+            <button class="play-fab" id="fabPlayBtn" aria-label="Play or pause"></button>
+        </div>
+    </section>
+
+    <!-- 3-TAB BOTTOM NAVIGATION -->
+    <nav class="tab-bar" id="tabBar" aria-label="Primary navigation">
+        <button class="tab-btn active" data-tab="home" aria-label="Home">
+            <svg class="ic ic-outline" viewBox="0 0 24 24">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>
+            </svg>
+            <svg class="ic fill ic-solid" viewBox="0 0 24 24">
+                <path d="M12 2.2 2.4 10.1A1 1 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5.5a1 1 0 0 0 1-1v-6h3v6a1 1 0 0 0 1 1H20a2 2 0 0 0 2-2v-9.1a1 1 0 0 0-.4-.8L12 2.2Z"/>
+            </svg>
+            <span>Home</span>
+        </button>
+        <button class="tab-btn" data-tab="explore" aria-label="Explore">
+            <svg class="ic ic-outline" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7.5"/>
+                <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <svg class="ic ic-solid" viewBox="0 0 24 24" style="stroke-width:2.7;">
+                <circle cx="11" cy="11" r="7.2"/>
+                <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <span>Explore</span>
+        </button>
+        <button class="tab-btn" data-tab="you" aria-label="You">
+            <svg class="ic ic-outline" viewBox="0 0 24 24">
+                <circle cx="12" cy="8.5" r="4"/>
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+            </svg>
+            <svg class="ic fill ic-solid" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4.5"/>
+                <path d="M4 20.5c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/>
+            </svg>
+            <span>You</span>
+        </button>
+    </nav>
+
+    <!-- MODAL BOTTOM SHEET -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-sheet" id="modalSheet"></div>
+    </div>
+
+    <!-- TOAST HOST -->
+    <div class="toast-host" id="toastHost"></div>
+
+    <input id="corpusFileInput" type="file" accept=".br,.ndjson" style="display:none;"/>
+    <input id="backupFileInput" type="file" accept=".json,application/json" style="display:none;"/>
+</div>
+
+<audio id="primaryAudio" preload="auto"></audio>
+
+<!-- @INLINE_SCRIPTS_START -->
+<script defer src="../vendor/dexie.min.js"></script>
+<script defer src="./data.js"></script>
+<script defer src="./core.js"></script>
+<script defer src="./player.js"></script>
+<script defer src="./screens.js"></script>
+<!-- @INLINE_SCRIPTS_END -->
+</body>
+</html>
