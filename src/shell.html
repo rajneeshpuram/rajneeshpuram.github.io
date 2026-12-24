@@ -18,7 +18,7 @@
         /* Critical first-packet paint: splash & crash recovery render before styles.css streams */
         html, body {
           margin: 0; padding: 0; width: 100%; height: 100%;
-          background: #000000; color: #ffffff;
+          background: #121212; color: #ffffff;
           font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
           overflow: hidden;
         }
@@ -218,7 +218,7 @@
     if (!sp) return;
     if (immediate) { sp.classList.add('done'); return; }
     var elapsed = Date.now() - bootStart;
-    var minHold = Math.max(0, 340 - elapsed);
+    var minHold = Math.max(0, 1000 - elapsed);
     setTimeout(function () {
       sp.classList.add('exiting');
       setTimeout(function () { sp.classList.add('done'); }, 1050);
@@ -270,6 +270,18 @@
 <div class="drop-overlay">
     <strong>Drop corpus archive to install</strong>
     <span>osho-corpus.ndjson.br will be unpacked and saved offline</span>
+</div>
+
+<!-- FIRST-RUN ONBOARDING FLOW -->
+<div class="onboarding-screen" id="onboardingScreen" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="onb-cover">
+        <div class="onb-viewport" id="onbViewport"></div>
+        <div class="onb-footer" id="onbFooter">
+            <div class="onb-dots" id="onbDots"></div>
+            <div class="onb-actions" id="onbActions"></div>
+        </div>
+    </div>
+    <div class="onb-ripple"></div>
 </div>
 
 <!-- MINIMAL FULL-SCREEN INSTALL OVERLAY -->

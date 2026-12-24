@@ -32,6 +32,21 @@
     }
   };
 
+  // Keep browser address bar query params synced with active Series / Collection screen
+  FN.syncUrlToTopScreen = function () {
+    try {
+      const stack = S.nav.stacks[S.nav.activeTab] || [];
+      const top = stack[stack.length - 1];
+      const base = window.location.protocol === 'file:'
+        ? window.location.href.split(/[?#]/)[0]
+        : `${window.location.origin}${window.location.pathname}`;
+      const nextUrl = top?.urlQuery ? `${base}?${top.urlQuery}` : base;
+      if (window.location.href !== nextUrl) {
+        history.replaceState(history.state, '', nextUrl);
+      }
+    } catch {}
+  };
+
   // Switch active bottom tab ('home' | 'explore' | 'you')
   FN.selectTab = function (tab, { recordHistory = true } = {}) {
     FN.stopPreviewAudio();
@@ -52,6 +67,7 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     FN.renderTabRoot(tab);
     FN.refreshTopPushedScreen(tab);
+    FN.syncUrlToTopScreen();
   };
 
   // Push a sub-screen onto a tab's navigation stack
@@ -68,6 +84,7 @@
     screenSpec.render.call(entry, screenEl);
     if (screenSpec.onRefresh && !entry.onRefresh) entry.onRefresh = screenSpec.onRefresh;
     if (syncHistory) FN.pushNavHistory();
+    FN.syncUrlToTopScreen();
   };
 
   // Pop the top sub-screen from a tab's navigation stack
@@ -80,6 +97,8 @@
     if (syncHistory) FN.popNavHistory();
     FN.refreshTopPushedScreen(tab);
     if (!stack.length) FN.renderTabRoot(tab);
+    FN.syncUrlToTopScreen();
+    setTimeout(() => FN.syncUrlToTopScreen(), 30);
     return true;
   };
 
@@ -87,6 +106,8 @@
     const stack = S.nav.stacks[tab];
     while (stack.length) { const top = stack.pop(); top.onDestroy?.(); top.el?.remove(); FN.popNavHistory(); }
     FN.renderTabRoot(tab);
+    FN.syncUrlToTopScreen();
+    setTimeout(() => FN.syncUrlToTopScreen(), 30);
   }
 
   // Trigger onRefresh on the top pushed screen of a tab if present
@@ -109,9 +130,10 @@
   };
 
   window.addEventListener('popstate', () => {
-    if (S.nav.ignoringPopstate > 0) { S.nav.ignoringPopstate--; return; }
+    if (S.nav.ignoringPopstate > 0) { S.nav.ignoringPopstate--; FN.syncUrlToTopScreen(); return; }
     S.nav.historyDepth = Math.max(0, S.nav.historyDepth - 1);
     FN.handleBackPress({ fromPopstate: true });
+    FN.syncUrlToTopScreen();
   });
 
   /* ===========================================================================
@@ -191,53 +213,73 @@
       `</div>`;
 
     const prevBtn = modalSheet.querySelector('#sheetPrevBtn');
+    const clipTextEl = modalSheet.querySelector('.sheet-clip-text');
     if (prevBtn) {
       const scrubEl = modalSheet.querySelector('#sheetPrevScrub');
       const fillEl = modalSheet.querySelector('#sheetPrevFill');
       const timeEl = modalSheet.querySelector('#sheetPrevTime');
+      const sheetToken = S.previewRequestToken;
+      let preparePromise = null;
+      let wantPlay = Boolean(S.autoplayBottomSheetAudio);
+
+      const preparePreviewAudio = () => {
+        if (preparePromise) return preparePromise;
+        preparePromise = (async () => {
+          const raw = await FN.getRawMp3ForSingleClip(item);
+          if (sheetToken !== S.previewRequestToken) return null;
+          const { mp4Blob } = FN.stitchMp3SlicesToMp4([raw]);
+          S.previewBlobUrl = URL.createObjectURL(mp4Blob);
+          const pAudio = new Audio(S.previewBlobUrl);
+          pAudio.preload = 'auto';
+          pAudio.playbackRate = S.prefs.speed || 1;
+          pAudio.ontimeupdate = () => {
+            if (S.previewAudio !== pAudio) return;
+            const dur = pAudio.duration || 0, cur = pAudio.currentTime || 0;
+            if (dur > 0) fillEl.style.width = `${FN.clamp((cur / dur) * 100, 0, 100).toFixed(1)}%`;
+            timeEl.textContent = FN.fmtTime(cur);
+          };
+          pAudio.onended = () => {
+            if (S.previewAudio !== pAudio) return;
+            prevBtn.innerHTML = ICONS.play;
+            fillEl.style.width = '100%';
+          };
+          S.previewAudio = pAudio;
+          return pAudio;
+        })();
+        return preparePromise;
+      };
 
       const startOrTogglePreview = async ({ manual = false } = {}) => {
         if (S.previewAudio && !S.previewAudio.paused) {
+          wantPlay = false;
           S.autoplayBottomSheetAudio = false;
           S.previewAudio.pause();
           prevBtn.innerHTML = ICONS.play;
           return;
         }
-        if (S.previewAudio && S.previewAudio.paused && S.previewAudio.currentTime > 0 && !S.previewAudio.ended) {
-          if (manual) S.autoplayBottomSheetAudio = true;
-          if (!audio.paused) audio.pause();
-          S.previewAudio.play().catch(() => {});
-          prevBtn.innerHTML = ICONS.pause;
-          return;
-        }
         if (manual) S.autoplayBottomSheetAudio = true;
-        FN.stopPreviewAudio();
-        const requestToken = S.previewRequestToken;
+        wantPlay = true;
         if (!audio.paused) audio.pause();
-        prevBtn.innerHTML = `<div class="spinner light"></div>`;
+        if (!S.previewAudio) prevBtn.innerHTML = `<div class="spinner light"></div>`;
         try {
-          const raw = await FN.getRawMp3ForSingleClip(item);
-          if (requestToken !== S.previewRequestToken || !modalBackdrop.classList.contains('open')) return;
-          const { mp4Blob } = FN.stitchMp3SlicesToMp4([raw]);
-          S.previewBlobUrl = URL.createObjectURL(mp4Blob);
-          S.previewAudio = new Audio(S.previewBlobUrl);
-          S.previewAudio.playbackRate = S.prefs.speed || 1;
-          S.previewAudio.ontimeupdate = () => {
-            if (!S.previewAudio) return;
-            const dur = S.previewAudio.duration || 0, cur = S.previewAudio.currentTime || 0;
-            if (dur > 0) fillEl.style.width = `${FN.clamp((cur / dur) * 100, 0, 100).toFixed(1)}%`;
-            timeEl.textContent = FN.fmtTime(cur);
-          };
-          S.previewAudio.onended = () => { prevBtn.innerHTML = ICONS.play; fillEl.style.width = '100%'; };
-          const audioToPlay = S.previewAudio;
-          await audioToPlay.play();
-          if (requestToken !== S.previewRequestToken || S.previewAudio !== audioToPlay || !modalBackdrop.classList.contains('open')) {
-            audioToPlay.pause();
+          const pAudio = S.previewAudio || await preparePreviewAudio();
+          if (!pAudio || sheetToken !== S.previewRequestToken || !wantPlay || !modalBackdrop.classList.contains('open')) {
+            if (pAudio && !pAudio.paused) pAudio.pause();
+            if (sheetToken === S.previewRequestToken) prevBtn.innerHTML = ICONS.play;
+            return;
+          }
+          if (pAudio.ended) pAudio.currentTime = 0;
+          pAudio.playbackRate = S.prefs.speed || 1;
+          await pAudio.play();
+          if (sheetToken !== S.previewRequestToken || !wantPlay || !modalBackdrop.classList.contains('open')) {
+            pAudio.pause();
             return;
           }
           prevBtn.innerHTML = ICONS.pause;
         } catch (err) {
-          if (requestToken !== S.previewRequestToken) return;
+          if (sheetToken !== S.previewRequestToken) return;
+          wantPlay = false;
+          preparePromise = null;
           FN.stopPreviewAudio();
           prevBtn.innerHTML = ICONS.play;
           FN.showToast(`Preview failed: ${err.message}`);
@@ -245,6 +287,10 @@
       };
 
       prevBtn.onclick = () => startOrTogglePreview({ manual: true });
+      if (clipTextEl) {
+        clipTextEl.style.cursor = 'pointer';
+        clipTextEl.onclick = () => startOrTogglePreview({ manual: true });
+      }
 
       let scrubbing = false;
       const seekPreview = clientX => {
@@ -266,6 +312,8 @@
       scrubEl.addEventListener('pointerup', endScrub);
       scrubEl.addEventListener('pointercancel', endScrub);
 
+      // Immediately pre-buffer & cache in background; auto-play only if flag is true
+      preparePreviewAudio().catch(() => { preparePromise = null; });
       if (S.autoplayBottomSheetAudio) startOrTogglePreview();
     }
 
@@ -446,22 +494,16 @@
 
   // Open expanded player top-right playback options sheet
   FN.openPlayerOptionsModal = function () {
-    const linkUrl = FN.buildCollectionUrl(S.activeCollection);
     modalSheet.innerHTML =
       `<div class="modal-handle"></div>` +
       `<h3>Playback Options</h3>` +
       `<div class="sheet-menu-list">` +
         `<button class="sheet-menu-btn" data-opt="speed"><span class="sheet-menu-btn-left">${ICONS.speed}<span class="sheet-menu-btn-label">Playback Speed</span></span><span class="badge green">${S.prefs.speed}×</span></button>` +
         `<button class="sheet-menu-btn" data-opt="sleep"><span class="sheet-menu-btn-left">${ICONS.moon}<span class="sheet-menu-btn-label">Sleep Timer</span></span><span class="badge ${S.sleepMode !== 'off' ? 'green' : ''}">${FN.esc(FN.getSleepTimerLabel())}</span></button>` +
-        (linkUrl ? `<button class="sheet-menu-btn" data-opt="copy-link"><span class="sheet-menu-btn-left">${ICONS.link}<span class="sheet-menu-btn-label">Copy link</span></span></button>` : '') +
         (S.activeCollection ? `<button class="sheet-menu-btn" data-opt="details"><span class="sheet-menu-btn-left">${ICONS.arrowRight}<span class="sheet-menu-btn-label">Go to ${FN.esc(S.activeCollection.title)}</span></span></button>` : '') +
       `</div>`;
     modalSheet.querySelector('[data-opt="speed"]').onclick = () => FN.openSpeedModal();
     modalSheet.querySelector('[data-opt="sleep"]').onclick = () => FN.openSleepTimerModal();
-    modalSheet.querySelector('[data-opt="copy-link"]')?.addEventListener('click', () => {
-      FN.closeModal();
-      FN.copyLink(linkUrl);
-    });
     modalSheet.querySelector('[data-opt="details"]')?.addEventListener('click', () => {
       const key = S.activeCollection.key; FN.closeModal(); FN.collapsePlayer(); FN.pushCollectionScreen(key, S.nav.activeTab);
     });
@@ -515,16 +557,20 @@
     return `<button class="circle-action-btn" id="colOfflineBtn" title="Download offline">${ICONS.download}</button>`;
   }
 
-  const collectionProgressAnimationsPlayed = new Set();
-
   // Push collection detail screen (discourse, manual, query, curated, recents, liked)
   FN.pushCollectionScreen = function (collectionKey, tab = S.nav.activeTab, { focusClipId = null } = {}) {
     let batchListener = null;
     let wasCachingHere = false;
     let observer = null;
+    const colUrlQuery = collectionKey.startsWith('discourse:')
+      ? `collection=${encodeURIComponent(collectionKey.slice('discourse:'.length))}`
+      : collectionKey.startsWith('curated:')
+        ? `collection=${encodeURIComponent(collectionKey)}`
+        : null;
 
     const screenSpec = {
       id: `col-${collectionKey}`,
+      urlQuery: colUrlQuery,
       onDestroy() {
         if (batchListener) S.batchState.listeners.delete(batchListener);
         if (observer) { observer.disconnect(); observer = null; }
@@ -578,9 +624,20 @@
           wasCachingHere = isCachingThis;
           const pinned = FN.isCollectionPinned(col.key);
           const isVirtualView = col.kind === 'offline' || col.kind === 'recents' || col.id === 'liked';
-          const animateProgress = !isVirtualView && exactPct > 0 &&
-            !collectionProgressAnimationsPlayed.has(col.key) &&
-            !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let segRunsHtml = '';
+          if (!isVirtualView && total > 0) {
+            let runStart = -1;
+            for (let i = 0; i <= total; i++) {
+              const done = i < total && S.completedClipIds.has(col.clipIds[i]);
+              if (done && runStart < 0) runStart = i;
+              else if (!done && runStart >= 0) {
+                const left = (runStart / total) * 100;
+                const width = ((i - runStart) / total) * 100;
+                segRunsHtml += `<span class="seg-run" style="left:${left.toFixed(3)}%;width:${width.toFixed(3)}%"></span>`;
+                runStart = -1;
+              }
+            }
+          }
           const isPlayingThis = S.activeCollection?.key === col.key && S.currentPos >= 0 && !audio.paused;
           const linkUrl = FN.buildCollectionUrl(col);
 
@@ -660,14 +717,14 @@
                   `<p class="collection-meta-line">${FN.esc(metaParts.join(' · '))}</p>` +
                   (!isVirtualView && total > 0 ? (
                     `<div class="collection-progress-row">` +
-                      `<div class="progress-track"><div class="progress-fill${animateProgress ? ' first-progress' : ''}" style="width:${exactPct}%"></div></div>` +
+                      `<div class="segmented-progress-track">${segRunsHtml}</div>` +
                       `<span class="collection-progress-pct ${pct === 0 ? 'dim' : ''}">${pct}%</span>` +
                     `</div>`
                   ) : '') +
                   `<div class="spotify-action-bar">` +
                     `<div class="spotify-action-left">` +
                       (col.kind !== 'offline' && audioCapable > 0 ? renderDownloadBtnHtml({ isCachingThis, allOffline, dlPct }) : '') +
-                      (!isVirtualView ? `<button class="circle-action-btn ${pinned ? 'active' : ''}" id="colPinBtn" title="${pinned ? 'Unpin' : 'Pin'}">${ICONS.pin}</button>` : '') +
+                      (!isVirtualView ? `<button class="circle-action-btn ${pinned ? 'active' : ''}" id="colPinBtn" title="${pinned ? 'Unpin from Home' : 'Pin to Home'}">${ICONS.pin}</button>` : '') +
                       (linkUrl ? `<button class="circle-action-btn" id="colCopyLinkBtn" title="Copy link" aria-label="Copy link">${ICONS.link}</button>` : '') +
                       `<button class="circle-action-btn" id="colHeroMore" title="More options">${ICONS.more}</button>` +
                     `</div>` +
@@ -679,14 +736,11 @@
                   `</div>` +
                 `</div>` +
               `</div>` +
+              (linkedFooterHtml ? `<div class="linked-nav-top">${linkedFooterHtml}</div>` : '') +
               `<div id="colClipsHost" style="padding:4px 4px 0;"></div>` +
               `<div class="scroll-sentinel" id="colSentinel"></div>` +
-              linkedFooterHtml +
+              (total > 0 ? `<div class="scroll-top-wrap"><button class="btn secondary sm" id="colScrollTopBtn" type="button">${ICONS.arrowUp}<span>Scroll to top</span></button></div>` : '') +
             `</div>`;
-
-          if (animateProgress && screenEl.querySelector('.progress-fill.first-progress')) {
-            collectionProgressAnimationsPlayed.add(col.key);
-          }
           const scrollEl = screenEl.querySelector('#colDetailScroll');
           const floatBar = screenEl.querySelector('#colFloatBar');
           const artWrap = screenEl.querySelector('#colArtWrap');
@@ -732,6 +786,9 @@
           });
           screenEl.querySelector('#colLinkedSeries')?.addEventListener('click', () => {
             FN.pushSeriesDetailScreen(col.series, tab);
+          });
+          screenEl.querySelector('#colScrollTopBtn')?.addEventListener('click', () => {
+            scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
           });
 
           if (!col.clipIds.length) {
@@ -879,7 +936,7 @@
         (canMarkComplete ? `<button class="sheet-menu-btn" data-act="mark-complete"><span class="sheet-menu-btn-left">${ICONS.listenedCheck}<span class="sheet-menu-btn-label">Mark as complete</span></span></button>` : '') +
         (canMarkUnlistened && !canMarkComplete ? `<button class="sheet-menu-btn" data-act="mark-unlistened"><span class="sheet-menu-btn-left">${ICONS.reset}<span class="sheet-menu-btn-label">Mark as unlistened</span></span></button>` : '') +
         (linkUrl ? `<button class="sheet-menu-btn" data-act="copy-link"><span class="sheet-menu-btn-left">${ICONS.link}<span class="sheet-menu-btn-label">Copy link</span></span></button>` : '') +
-        (!isVirtual ? `<button class="sheet-menu-btn" data-act="pin"><span class="sheet-menu-btn-left">${ICONS.pin}<span class="sheet-menu-btn-label">${pinned ? 'Unpin from Continue Listening' : 'Pin to Continue Listening'}</span></span></button>` : '') +
+        (!isVirtual ? `<button class="sheet-menu-btn" data-act="pin"><span class="sheet-menu-btn-left">${ICONS.pin}<span class="sheet-menu-btn-label">${pinned ? 'Unpin from Home' : 'Pin to Home'}</span></span></button>` : '') +
         (col.kind === 'curated' ? `<button class="sheet-menu-btn" data-act="save-curated"><span class="sheet-menu-btn-left">${ICONS.plus}<span class="sheet-menu-btn-label">Save to Your Collections</span></span></button>` : '') +
         (offlineCount > 0 ? `<button class="sheet-menu-btn" data-act="clear-offline"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Remove offline audio</span></span></button>` : '') +
         (col.kind === 'query' ? `<button class="sheet-menu-btn" data-act="delete-col"><span class="sheet-menu-btn-left">${ICONS.trash}<span class="sheet-menu-btn-label">Delete Collection</span></span></button>` : '') +
@@ -975,7 +1032,18 @@
         body: `Mark all ${docs.length} discourse${docs.length === 1 ? '' : 's'} in “${seriesName}” as listened?`,
         confirmLabel: 'Mark complete',
         onConfirm: async () => {
-          await FN.markClipIdsStatus(allClipIds, 'completed', p => `discourse:${p.slug}`);
+          const showProg = allClipIds.length > 1500;
+          if (showProg) {
+            modalSheet.innerHTML = `<div class="modal-handle"></div><h3>Updating series…</h3><p id="seriesProgTxt">0%</p>`;
+            FN.openModal();
+          }
+          await FN.markClipIdsStatus(allClipIds, 'completed', p => `discourse:${p.slug}`, {
+            onProgress: showProg ? (done, tot) => {
+              const el = modalSheet.querySelector('#seriesProgTxt');
+              if (el) el.textContent = `${Math.round((done / Math.max(1, tot)) * 100)}% (${done.toLocaleString()} / ${tot.toLocaleString()})`;
+            } : null,
+          });
+          if (showProg) FN.closeModal();
           FN.showToast('Series marked as complete');
           onUpdate?.();
         },
@@ -1088,23 +1156,53 @@
     const linkUrl = FN.buildSeriesUrl(seriesName);
     const screenSpec = {
       id: `series-${seriesName}`,
+      urlQuery: `series=${encodeURIComponent(seriesName)}`,
       render(screenEl) {
+        let seriesFilter = 'all';
         const draw = () => {
           if (!screenEl.isConnected) return;
           const docs = FN.getSortedDocsInSeries(seriesName);
           const seriesRec = S.seriesList.find(sr => sr.title === seriesName) || null;
           const expectedTalks = seriesRec?.expectedTalks || docs.length;
+          const totalSlots = Math.max(expectedTalks, docs.length);
           const seriesMetaLine = !docs.length
             ? (expectedTalks > 0 ? `${expectedTalks} discourse${expectedTalks === 1 ? '' : 's'} · Not available yet` : 'Not available yet')
-            : (expectedTalks > docs.length ? `${docs.length} of ${expectedTalks} discourses available` : `${docs.length} discourse${docs.length === 1 ? '' : 's'}`);
-          let totalClips = 0, completedClips = 0;
-          const slugSet = new Set(docs.map(d => d.k));
+            : (totalSlots > docs.length ? `${docs.length} of ${totalSlots} discourses available` : `${docs.length} discourse${docs.length === 1 ? '' : 's'}`);
+
+          // Place available discourses into positional episode slots, reserving gaps for unavailable ones
+          const slots = new Array(totalSlots).fill(null);
+          const unplaced = [];
           for (const d of docs) {
-            totalClips += d.clipCount;
-            for (let i = 0; i < d.clipCount; i++) if (S.completedClipIds.has(FN.makeClipId(d.k, i, i))) completedClips++;
+            if (Number.isInteger(d.e) && d.e >= 1 && d.e <= totalSlots && !slots[d.e - 1]) slots[d.e - 1] = d;
+            else unplaced.push(d);
           }
-          const exactPct = totalClips ? (completedClips / totalClips) * 100 : 0;
-          const pct = Math.round(exactPct);
+          let cursor = 0;
+          for (const d of unplaced) {
+            while (cursor < totalSlots && slots[cursor]) cursor++;
+            if (cursor < totalSlots) slots[cursor++] = d;
+          }
+
+          let totalClips = 0, completedClips = 0, slotFractionSum = 0;
+          const slugSet = new Set(docs.map(d => d.k));
+          const docStats = new Map();
+          for (const d of docs) {
+            let done = 0, off = 0;
+            totalClips += d.clipCount;
+            for (let i = 0; i < d.clipCount; i++) {
+              const cid = FN.makeClipId(d.k, i, i);
+              if (S.completedClipIds.has(cid)) { done++; completedClips++; }
+              if (S.cachedAudioMeta.has(cid)) off++;
+            }
+            const frac = d.clipCount ? done / d.clipCount : 0;
+            docStats.set(d.k, { done, off, frac });
+            slotFractionSum += frac;
+          }
+          const pct = totalSlots ? Math.round((slotFractionSum / totalSlots) * 100) : 0;
+          const segSlotsHtml = slots.map(doc => {
+            if (!doc) return `<div class="seg-slot unavailable"></div>`;
+            const w = ((docStats.get(doc.k)?.frac || 0) * 100).toFixed(1);
+            return `<div class="seg-slot"><div class="seg-slot-fill" style="width:${w}%"></div></div>`;
+          }).join('');
 
           let resumeSlug = docs.find(d => d.a !== false)?.k || docs[0]?.k || null, foundHist = false;
           for (let i = S.historyEvents.length - 1; i >= 0; i--) {
@@ -1116,12 +1214,11 @@
           if (!foundHist) {
             for (const d of docs) {
               if (d.a === false) continue;
-              let done = 0;
-              for (let i = 0; i < d.clipCount; i++) if (S.completedClipIds.has(FN.makeClipId(d.k, i, i))) done++;
-              if (done < d.clipCount) { resumeSlug = d.k; break; }
+              if ((docStats.get(d.k)?.done || 0) < d.clipCount) { resumeSlug = d.k; break; }
             }
           }
 
+          const hasUnavailable = totalSlots > docs.length;
           const prevScroll = screenEl.querySelector('.scroll-area')?.scrollTop || 0;
           screenEl.innerHTML =
             `<header class="top-bar spotify-float" id="seriesFloatBar" style="--sticky-bar-bg:${theme.sticky}">` +
@@ -1136,20 +1233,27 @@
                   `<div class="collection-kicker">Discourse Series</div>` +
                   `<h1>${FN.esc(seriesName)}</h1>` +
                   `<p class="collection-meta-line">${FN.esc(seriesMetaLine)}</p>` +
-                  `<div class="collection-progress-row">` +
-                    `<div class="progress-track"><div class="progress-fill" style="width:${exactPct.toFixed(1)}%"></div></div>` +
-                    `<span class="collection-progress-pct ${pct === 0 ? 'dim' : ''}">${pct}%</span>` +
-                  `</div>` +
+                  (totalSlots > 0 ? (
+                    `<div class="collection-progress-row">` +
+                      `<div class="segmented-progress-track series-seg">${segSlotsHtml}</div>` +
+                      `<span class="collection-progress-pct ${pct === 0 ? 'dim' : ''}">${pct}%</span>` +
+                    `</div>`
+                  ) : '') +
                   `<div class="spotify-action-bar">` +
                     `<div class="spotify-action-left">` +
                       `<button class="circle-action-btn" id="seriesCopyLinkBtn" title="Copy link" aria-label="Copy link">${ICONS.link}</button>` +
-                      `<button class="circle-action-btn" id="seriesHeroMore" title="More options" aria-label="More options">${ICONS.more}</button>` +
                     `</div>` +
                     `<button class="spotify-play-fab" id="seriesPlayBtn" aria-label="Play series" ${resumeSlug ? '' : 'disabled'}>${ICONS.play}</button>` +
                   `</div>` +
                 `</div>` +
               `</div>` +
-              `<div class="section-head tight"><h2>Discourses (${docs.length})</h2></div>` +
+              `<div class="section-head tight"><h2>Discourses (${seriesFilter === 'available' ? docs.length : totalSlots})</h2></div>` +
+              (hasUnavailable ? (
+                `<div class="pill-row" id="seriesFilterRow">` +
+                  `<button class="pill ${seriesFilter === 'all' ? 'active' : ''}" data-sf="all">All (${totalSlots})</button>` +
+                  `<button class="pill ${seriesFilter === 'available' ? 'active' : ''}" data-sf="available">Available (${docs.length})</button>` +
+                `</div>`
+              ) : '') +
               `<div class="media-list" id="seriesList"></div>` +
             `</div>`;
 
@@ -1160,41 +1264,61 @@
 
           screenEl.querySelector('#seriesBack').onclick = () => FN.popTabScreen(tab);
           screenEl.querySelector('#seriesCopyLinkBtn').onclick = () => FN.copyLink(linkUrl);
-          const openSeriesMore = () => openSeriesOverflowSheet(seriesName, docs, { totalClips, completedClips, onUpdate: draw });
-          screenEl.querySelector('#seriesTopMore').onclick = openSeriesMore;
-          screenEl.querySelector('#seriesHeroMore').onclick = openSeriesMore;
+          screenEl.querySelector('#seriesTopMore').onclick = () => openSeriesOverflowSheet(seriesName, docs, { totalClips, completedClips, onUpdate: draw });
           screenEl.querySelector('#seriesPlayBtn').onclick = () => { if (resumeSlug) FN.openInExpandedPlayer(`discourse:${resumeSlug}`, { expand: true, autoPlay: true }); };
+          screenEl.querySelectorAll('[data-sf]').forEach(btn => {
+            btn.onclick = () => { seriesFilter = btn.dataset.sf; draw(); };
+          });
 
           const list = screenEl.querySelector('#seriesList');
-          if (!docs.length) {
+          if (!totalSlots || (seriesFilter === 'available' && !docs.length)) {
             list.innerHTML = `<div class="empty-state"><h3>Not available yet</h3><p>This Osho series is recognized in the catalog, but its synced audio and transcripts haven’t been added yet.</p></div>`;
-          }
-          for (let di = 0; di < docs.length; di++) {
-            const doc = docs[di];
-            let done = 0, off = 0;
-            for (let i = 0; i < doc.clipCount; i++) {
-              const cid = FN.makeClipId(doc.k, i, i);
-              if (S.completedClipIds.has(cid)) done++;
-              if (S.cachedAudioMeta.has(cid)) off++;
+          } else {
+            for (let si = 0; si < slots.length; si++) {
+              const doc = slots[si];
+              if (!doc) {
+                if (seriesFilter === 'available') continue;
+                const ep = si + 1;
+                const row = document.createElement('button');
+                row.className = 'media-row unavailable-row';
+                row.innerHTML =
+                  `<div class="artwork media-thumb unavailable-thumb"><span>#${ep}</span></div>` +
+                  `<div class="media-info">` +
+                    `<h4 class="media-title clamp-2">${FN.esc(`${seriesName} #${ep}`)}</h4>` +
+                    `<div class="media-sub"><span>Unavailable for now</span></div>` +
+                  `</div>`;
+                row.onclick = () => {
+                  modalSheet.innerHTML =
+                    `<div class="modal-handle"></div>` +
+                    `<h3>Unavailable for now</h3>` +
+                    `<p>Discourse #${ep} of “${FN.esc(seriesName)}” is not available in the catalog yet.</p>` +
+                    `<div class="modal-actions"><button class="btn primary" id="unavailOk">OK</button></div>`;
+                  modalSheet.querySelector('#unavailOk').onclick = FN.closeModal;
+                  FN.openModal();
+                };
+                list.appendChild(row);
+                continue;
+              }
+              const st = docStats.get(doc.k) || { done: 0, off: 0, frac: 0 };
+              const dPct = Math.round(st.frac * 100);
+              const isActive = S.activeCollection?.key === `discourse:${doc.k}`;
+              const lName = FN.langLabel(doc.l) || `Discourse ${si + 1}`;
+              const row = document.createElement('button');
+              row.className = 'media-row';
+              row.innerHTML =
+                `<div class="artwork media-thumb" style="${FN.coverStyleAttr(doc.t)}">${FN.coverInnerHtml(doc.t)}</div>` +
+                `<div class="media-info">` +
+                  `<h4 class="media-title clamp-2 ${isActive ? 'playing' : ''}">${FN.esc(doc.t)}</h4>` +
+                  `<div class="media-sub">` +
+                    `<span>${FN.esc(lName)}</span>` +
+                    (st.off > 0 && st.off >= doc.clipCount ? `<span class="badge">Offline</span>` : '') +
+                    (dPct > 0 ? `<span class="badge green">${dPct === 100 ? 'Done' : `${dPct}%`}</span>` : '') +
+                    (!doc.a ? `<span class="badge">Text</span>` : '') +
+                  `</div>` +
+                `</div>`;
+              row.onclick = () => FN.pushCollectionScreen(`discourse:${doc.k}`, tab);
+              list.appendChild(row);
             }
-            const dPct = doc.clipCount ? Math.round((done / doc.clipCount) * 100) : 0;
-            const isActive = S.activeCollection?.key === `discourse:${doc.k}`;
-            const lName = FN.langLabel(doc.l) || `Discourse ${di + 1}`;
-            const row = document.createElement('button');
-            row.className = 'media-row';
-            row.innerHTML =
-              `<div class="artwork media-thumb" style="${FN.coverStyleAttr(doc.t)}">${FN.coverInnerHtml(doc.t)}</div>` +
-              `<div class="media-info">` +
-                `<h4 class="media-title clamp-2 ${isActive ? 'playing' : ''}">${FN.esc(doc.t)}</h4>` +
-                `<div class="media-sub">` +
-                  `<span>${FN.esc(lName)}</span>` +
-                  (off > 0 && off >= doc.clipCount ? `<span class="badge">Offline</span>` : '') +
-                  (dPct > 0 ? `<span class="badge green">${dPct === 100 ? 'Done' : `${dPct}%`}</span>` : '') +
-                  (!doc.a ? `<span class="badge">Text</span>` : '') +
-                `</div>` +
-              `</div>`;
-            row.onclick = () => FN.pushCollectionScreen(`discourse:${doc.k}`, tab);
-            list.appendChild(row);
           }
           if (prevScroll > 0) { sc.scrollTop = prevScroll; syncHeader(); }
         };
@@ -1577,7 +1701,7 @@
               row.onclick = () => {
                 rememberSearch(thisQuery);
                 input.blur();
-                FN.pushCollectionScreen(`discourse:${clip.slug}`, 'explore', { focusClipId: clip.clipId });
+                openCollectionClipSheet(clip, { key: `discourse:${clip.slug}`, kind: 'search', title: clip.title }, 'explore');
               };
               frag.appendChild(row);
             }
@@ -1909,6 +2033,7 @@
     FN.pushTabScreen('you', {
       id: 'about-screen',
       render(screenEl) {
+        const buildId = window.__BUILD_ID__ || '';
         screenEl.innerHTML =
           `<header class="top-bar compact">` +
             `<button class="icon-btn" id="aboutBack" aria-label="Back">${ICONS.back}</button>` +
@@ -1917,9 +2042,9 @@
           `<div class="scroll-area">` +
             `<div class="about-intro">` +
               `<h2>Osho Audio Player</h2>` +
+              (buildId ? `<div class="about-build">Build ${FN.esc(buildId)}</div>` : '') +
               `<p>An offline-first audio player for Osho’s Hindi and English discourses with synchronized paragraph transcripts, instant bilingual search, and private local progress tracking—with zero accounts or tracking.</p>` +
             `</div>` +
-            `<div class="section-head"><h2>Content Preferences</h2></div><div class="flat-settings"><button class="setting-row" id="aboutContentLang"><div class="setting-row-left">${ICONS.settings}<div><strong>Content Language</strong><small>Choose your preferred language</small></div></div><span class="badge green" data-content-lang-badge>${FN.contentLangLabel()}</span></button></div>` +
             `<div class="section-head"><h2>Frequently Asked Questions</h2></div>` +
             `<div class="faq-list" id="aboutFaqList">` +
               ABOUT_FAQS.map((f, idx) =>
@@ -1931,7 +2056,6 @@
             `</div>` +
           `</div>`;
         screenEl.querySelector('#aboutBack').onclick = () => FN.popTabScreen('you');
-        screenEl.querySelector('#aboutContentLang').onclick = () => FN.openContentLangModal();
         screenEl.querySelectorAll('.faq-q').forEach(btn => {
           btn.onclick = () => btn.closest('.faq-item').classList.toggle('open');
         });
@@ -1946,58 +2070,23 @@
         screenEl.innerHTML =
           `<header class="top-bar compact"><button class="icon-btn" id="dbgBack" aria-label="Back">${ICONS.back}</button><div class="nav-bar-title"><strong>Debug Tools</strong><span>Local file mode</span></div></header>` +
           `<div class="scroll-area">` +
-            `<div class="section-head"><h2>Catalog Archive</h2></div>` +
+            `<div class="section-head"><h2>Developer</h2></div>` +
             `<div class="flat-settings">` +
-              `<button class="setting-row" id="dbgLoadCorpus"><div class="setting-row-left">${ICONS.upload}<div><strong>Replace Catalog Archive</strong><small>${FN.esc(S.prefs.catalogUrl || DEFAULT_CATALOG_URL)}</small></div></div>${ICONS.chevronRight}</button>` +
-            `</div>` +
-            `<div class="section-head"><h2>Local Database</h2></div>` +
-            `<div class="flat-settings">` +
-              `<button class="setting-row" data-wipe="audio"><div class="setting-row-left">${ICONS.trash}<div><strong>Wipe Audio Cache</strong><small>Remove downloaded MP3 audio only</small></div></div></button>` +
-              `<button class="setting-row" data-wipe="catalog"><div class="setting-row-left">${ICONS.trash}<div><strong>Wipe Catalog</strong><small>Remove installed discourses &amp; re-run setup</small></div></div></button>` +
-              `<button class="setting-row" data-wipe="user"><div class="setting-row-left">${ICONS.trash}<div><strong>Wipe User Data</strong><small>Remove history, collections &amp; prefs</small></div></div></button>` +
-              `<button class="setting-row" data-wipe="all"><div class="setting-row-left">${ICONS.reset}<div><strong>Wipe Everything</strong><small>Delete OshoAppDB and reload</small></div></div></button>` +
+              `<button class="setting-row" id="dbgLoadCorpus"><div class="setting-row-left">${ICONS.upload}<div><strong>Upload Catalog Archive</strong><small>${FN.esc(S.prefs.catalogUrl || DEFAULT_CATALOG_URL)}</small></div></div>${ICONS.chevronRight}</button>` +
+              `<button class="setting-row" id="dbgResetAll"><div class="setting-row-left">${ICONS.reset}<div><strong>Reset Everything</strong><small>Wipe local database and reload</small></div></div></button>` +
             `</div>` +
           `</div>`;
         screenEl.querySelector('#dbgBack').onclick = () => FN.popTabScreen('you');
         screenEl.querySelector('#dbgLoadCorpus').onclick = () => document.getElementById('corpusFileInput').click();
-        const ops = {
-          audio: { t: 'Wipe audio cache?', b: 'Removes all offline downloaded audio.', fn: () => FN.clearAllOfflineAudio() },
-          catalog: {
-            t: 'Wipe catalog?', b: 'Removes installed discourses and restarts catalog download.',
-            fn: async () => {
-              FN.stopPlayback();
-              await db.transaction('rw', db.catalog_meta, db.catalog_text, db.catalog_audio, db.query_cache, db.download_chunks, async () => {
-                await db.catalog_meta.clear(); await db.catalog_text.clear(); await db.catalog_audio.clear(); await db.query_cache.clear(); await db.download_chunks.clear();
-              });
-              await FN.setPref('downloadMeta', null);
-              await FN.setPref('seriesCatalog', []);
-              S.metaList = []; S.metaBySlug.clear(); S.seriesList = []; S.seriesById.clear(); S.textLru.clear(); S.audioMapLru.clear();
-              S.activeCollection = null; S.feedItems = [];
-              playerSheetEl.classList.remove('has-session'); appFrameEl.classList.remove('has-mini');
-              FN.setSheetRestState(0);
-              await FN.fetchAndInstallDefaultCatalog();
-            },
-          },
-          user: {
-            t: 'Wipe user data?', b: 'Removes collections, history, and preferences.',
-            fn: async () => {
-              const keepSeries = await db.prefs.get('seriesCatalog');
-              const keepUrl = await db.prefs.get('catalogUrl');
-              await db.transaction('rw', db.collections, db.history, db.prefs, async () => {
-                await db.collections.clear(); await db.history.clear(); await db.prefs.clear();
-                if (keepSeries) await db.prefs.put(keepSeries);
-                if (keepUrl) await db.prefs.put(keepUrl);
-              });
-              await FN.loadAllStateFromDb();
-              FN.renderTabRoot(S.nav.activeTab); if (S.tabRendered.home) FN.renderHomeRoot();
-              FN.showToast('User data wiped');
-            },
-          },
-          all: { t: 'Wipe entire database?', b: 'Deletes all tables in OshoAppDB and reloads.', fn: async () => { FN.stopPlayback(); await db.delete(); location.reload(); } },
+        screenEl.querySelector('#dbgResetAll').onclick = () => {
+          FN.openConfirmModal({
+            title: 'Reset everything?',
+            body: 'Deletes all local data in OshoAppDB and reloads the app.',
+            confirmLabel: 'Reset',
+            danger: true,
+            onConfirm: async () => { FN.stopPlayback(); await db.delete(); location.reload(); },
+          });
         };
-        screenEl.querySelectorAll('[data-wipe]').forEach(btn => {
-          btn.onclick = () => { const op = ops[btn.dataset.wipe]; FN.openConfirmModal({ title: op.t, body: op.b, confirmLabel: 'Confirm', danger: true, onConfirm: op.fn }); };
-        });
       },
     });
   }
@@ -2015,19 +2104,12 @@
     const body = root.querySelector('#youScroll');
     const prevScroll = body.scrollTop;
 
-    const discoursesTouched = new Set();
-    for (const cid of S.completedClipIds) {
-      const p = FN.parseClipId(cid);
-      if (p && S.metaBySlug.has(p.slug)) discoursesTouched.add(p.slug);
-    }
-
     const sleepLabel = FN.getSleepTimerLabel();
     const isStandalone = FN.isPwaInstalled();
     const recentCount = FN.getRecentClipIds(50).length;
     const offlineSummary = FN.offlineLibrarySummary();
-    const idSub = discoursesTouched.size > 0
-      ? `Local library · ${discoursesTouched.size.toLocaleString()} talk${discoursesTouched.size === 1 ? '' : 's'} explored`
-      : 'Local offline library';
+    const totalCatalogSec = S.metaList.reduce((acc, m) => acc + ((m.d || 0) / 10), 0);
+    const totalCatalogHours = Math.round(totalCatalogSec / 3600);
 
     const libraryRows = [
       { key: 'collection:liked', cls: 'liked', title: 'Liked', sub: 'Saved passages', count: S.likedSet.size, icon: ICONS.heart },
@@ -2041,21 +2123,20 @@
           `<div class="you-avatar">${ICONS.user}</div>` +
           `<div class="you-id-text">` +
             `<strong>Listener</strong>` +
-            `<span>${FN.esc(idSub)}</span>` +
           `</div>` +
         `</div>` +
         `<div class="you-stats-strip">` +
           `<div class="you-stat-col">` +
-            `<span class="you-stat-num accent" id="youWordsVal">${FN.fmtCompact(S.wordsListenedCount)}</span>` +
-            `<span class="you-stat-label">Words heard</span>` +
+            `<span class="you-stat-num accent" id="youHoursVal">${FN.formatHoursListened(S.secondsListenedCount)}</span>` +
+            `<span class="you-stat-label">Hours listened</span>` +
           `</div>` +
           `<div class="you-stat-col">` +
-            `<span class="you-stat-num">${FN.fmtCompact(discoursesTouched.size)}</span>` +
-            `<span class="you-stat-label">Talks heard</span>` +
-          `</div>` +
-          `<div class="you-stat-col">` +
-            `<span class="you-stat-num">${FN.fmtCompact(S.metaList.length)}</span>` +
+            `<span class="you-stat-num">${S.metaList.length.toLocaleString()}</span>` +
             `<span class="you-stat-label">Discourses</span>` +
+          `</div>` +
+          `<div class="you-stat-col">` +
+            `<span class="you-stat-num">${totalCatalogHours.toLocaleString()}</span>` +
+            `<span class="you-stat-label">Catalog hours</span>` +
           `</div>` +
         `</div>` +
       `</div>` +
@@ -2096,9 +2177,9 @@
 
     body.scrollTop = prevScroll;
 
-    FN.computeWordsListened().then(w => {
-      const el = root.querySelector('#youWordsVal');
-      if (el) el.textContent = FN.fmtCompact(w);
+    FN.computeSecondsListened().then(sec => {
+      const el = root.querySelector('#youHoursVal');
+      if (el) el.textContent = FN.formatHoursListened(sec);
     });
 
     body.querySelectorAll('[data-you-col]').forEach(btn => {
@@ -2298,17 +2379,160 @@
     handleIncomingDeepLink();
   };
 
+  FN.startOnboarding = function () {
+    const el = document.getElementById('onboardingScreen');
+    const viewport = document.getElementById('onbViewport');
+    const dotsEl = document.getElementById('onbDots');
+    const actionsEl = document.getElementById('onbActions');
+    let step = 0;
+    let finishing = false;
+    const TOTAL_INTRO_SLIDES = 3;
+
+    el.classList.remove('exiting', 'done');
+    el.classList.add('visible');
+
+    // Start downloading ~35 MB catalog in background immediately
+    if (S.metaList.length) {
+      Object.assign(S.catalogInstall, { phase: 'done', pct: 100, message: `${S.metaList.length.toLocaleString()} discourses installed` });
+    } else {
+      FN.setPref('onboardingDone', false).catch(() => {});
+      FN.fetchAndInstallDefaultCatalog({ background: true });
+    }
+
+    const completeOnboarding = async () => {
+      if (finishing) return;
+      finishing = true;
+      renderSlide();
+      await FN.setPref('onboardingDone', true);
+      await FN.onCatalogReady();
+      await new Promise(r => setTimeout(r, 650));
+      el.classList.add('exiting');
+      setTimeout(() => {
+        el.classList.remove('visible', 'exiting');
+        el.classList.add('done');
+        FN.onCatalogInstallUpdate = null;
+      }, 1050);
+    };
+
+    const renderGate = () => {
+      const st = S.catalogInstall;
+      const isDone = st.phase === 'done' || S.metaList.length > 0;
+      const isError = st.phase === 'error' && !isDone;
+      const title = isDone ? 'Ready' : isError ? 'Download paused' : st.phase === 'extracting' ? 'Finishing installation' : 'Finishing installation';
+      const metric = isDone
+        ? `${S.metaList.length.toLocaleString()} discourses ready`
+        : isError
+          ? (st.message || 'Connection interrupted')
+          : st.phase === 'extracting'
+            ? 'Unpacking catalog…'
+            : (st.message || 'Downloading catalog…');
+
+      viewport.innerHTML =
+        `<div class="onb-slide">` +
+          `<div class="setup-emblem ${isDone ? 'done' : isError ? '' : 'pulsing'}">` +
+            (isDone ? ICONS.checkLg : `<svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`) +
+          `</div>` +
+          `<h2>${FN.esc(title)}</h2>` +
+          (!isDone ? (
+            `<div class="onb-progress-wrap">` +
+              `<div class="setup-progress-track"><div class="setup-progress-fill${st.phase === 'extracting' || !st.total ? ' indeterminate' : ''}" style="width:${FN.clamp(st.pct || 0, 0, 100).toFixed(1)}%"></div></div>` +
+            `</div>`
+          ) : '') +
+          `<p class="onb-sub">${FN.esc(metric)}</p>` +
+        `</div>`;
+      dotsEl.innerHTML = '';
+      actionsEl.innerHTML = isError
+        ? `<button class="btn primary" id="onbRetryBtn">${ICONS.download}<span>Resume</span></button>` +
+          (IS_FILE_BUILD ? `<button class="btn ghost sm" id="onbPickLocalBtn">${ICONS.upload}<span>Use local .br file</span></button>` : '')
+        : '';
+      actionsEl.querySelector('#onbRetryBtn')?.addEventListener('click', () => FN.fetchAndInstallDefaultCatalog({ background: true }));
+      actionsEl.querySelector('#onbPickLocalBtn')?.addEventListener('click', () => document.getElementById('corpusFileInput').click());
+      if (isDone && !finishing) completeOnboarding();
+    };
+
+    const renderSlide = () => {
+      if (step >= TOTAL_INTRO_SLIDES) { renderGate(); return; }
+      const dotsHtml = Array.from({ length: TOTAL_INTRO_SLIDES }, (_, i) =>
+        `<span class="onb-dot${i === step ? ' active' : ''}"></span>`
+      ).join('');
+      dotsEl.innerHTML = dotsHtml;
+
+      if (step === 0) {
+        viewport.innerHTML =
+          `<div class="onb-slide">` +
+            `<div class="onb-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 5v14l11-7z"/></svg></div>` +
+            `<h2>Welcome to Rajneeshpuram</h2>` +
+            `<p class="onb-sub">An offline-first audio player for Osho’s Hindi and English discourses.</p>` +
+            `<ul class="onb-features">` +
+              `<li>Thousands of discourses with synchronized paragraph transcripts</li>` +
+              `<li>Instant local bilingual search across the entire archive</li>` +
+              `<li>Download collections for offline listening — zero accounts or tracking</li>` +
+            `</ul>` +
+          `</div>`;
+        actionsEl.innerHTML = `<button class="btn primary onb-next" id="onbNextBtn">Next</button>`;
+      } else if (step === 1) {
+        const curLang = FN.getContentLang();
+        viewport.innerHTML =
+          `<div class="onb-slide">` +
+            `<h2>Choose your language</h2>` +
+            `<p class="onb-sub">You can change this anytime in the You tab.</p>` +
+            `<div class="onb-lang-list">` +
+              [['both', 'Both', 'Hindi & English discourses'], ['en', 'English', 'English discourses only'], ['hi', 'Hindi', 'Hindi discourses only']].map(([val, lbl, desc]) =>
+                `<button class="onb-lang-card${curLang === val ? ' active' : ''}" data-onb-lang="${val}" type="button">` +
+                  `<div><strong>${lbl}</strong><span>${desc}</span></div>` +
+                  `${curLang === val ? ICONS.check : ''}` +
+                `</button>`
+              ).join('') +
+            `</div>` +
+          `</div>`;
+        viewport.querySelectorAll('[data-onb-lang]').forEach(btn => {
+          btn.onclick = async () => {
+            await FN.setPref('contentLang', btn.dataset.onbLang);
+            renderSlide();
+          };
+        });
+        actionsEl.innerHTML =
+          `<button class="btn secondary" id="onbPrevBtn">Back</button>` +
+          `<button class="btn primary onb-next" id="onbNextBtn">Next</button>`;
+      } else if (step === 2) {
+        const installed = FN.isPwaInstalled();
+        viewport.innerHTML =
+          `<div class="onb-slide">` +
+            `<div class="onb-icon-circle">${ICONS.install}</div>` +
+            `<h2>Built for offline</h2>` +
+            `<p class="onb-sub">Install Rajneeshpuram to your home screen for a full-screen app experience and offline access.</p>` +
+            `<button class="btn secondary onb-install-btn" id="onbInstallBtn" type="button">${ICONS.install}<span>${installed ? 'Already Installed' : 'Install App'}</span></button>` +
+          `</div>`;
+        viewport.querySelector('#onbInstallBtn').onclick = () => handlePwaInstallClick();
+        actionsEl.innerHTML =
+          `<button class="btn secondary" id="onbPrevBtn">Back</button>` +
+          `<button class="btn primary onb-next" id="onbNextBtn">Get Started</button>`;
+      }
+
+      actionsEl.querySelector('#onbPrevBtn')?.addEventListener('click', () => { step = Math.max(0, step - 1); renderSlide(); });
+      actionsEl.querySelector('#onbNextBtn')?.addEventListener('click', () => { step++; renderSlide(); });
+    };
+
+    FN.onCatalogInstallUpdate = () => {
+      if (step >= TOTAL_INTRO_SLIDES) renderGate();
+    };
+
+    renderSlide();
+    window.__dismissSplash?.();
+  };
+
   async function boot() {
     FN.setSheetRestState(0);
     registerServiceWorker();
     const loaded = await FN.loadAllStateFromDb();
-    if (loaded) {
+    if (loaded && S.prefs.onboardingDone) {
       FN.hideSetupScreen();
       await FN.onCatalogReady();
       window.__dismissSplash?.();
       return;
     }
-    await FN.fetchAndInstallDefaultCatalog();
+    FN.hideSetupScreen();
+    FN.startOnboarding();
   }
 
   boot();

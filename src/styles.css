@@ -2093,3 +2093,261 @@ body.dragging .drop-overlay { display: flex; }
   inset: -14px -20px;
   border-radius: 999px;
 }
+
+/* === PATCH_PRODUCT_SPEC_START === */
+/* Layering invariants so splash (500) ripple-reveals into onboarding (350) & modals/toasts sit above onboarding */
+.setup-screen { z-index: 340 !important; }
+.modal-backdrop { z-index: 420 !important; }
+.toast-host { z-index: 450 !important; }
+
+/* Never truncate clip transcript rows */
+.clip-list-copy p {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+/* Segmented progress bars (Collection positional runs & Series per-discourse slots, zero entry animation) */
+.segmented-progress-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.segmented-progress-track .seg-run {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: var(--accent, #1db954);
+  border-radius: 1px;
+}
+.segmented-progress-track.series-seg {
+  display: flex;
+  gap: 2px;
+  background: transparent;
+  overflow: visible;
+}
+.segmented-progress-track.series-seg .seg-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 1px;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.segmented-progress-track.series-seg .seg-slot.unavailable {
+  background: rgba(255, 255, 255, 0.07);
+}
+.segmented-progress-track.series-seg .seg-slot-fill {
+  height: 100%;
+  background: var(--accent, #1db954);
+}
+
+/* Series unavailable discourse rows */
+.media-row.unavailable-row {
+  opacity: 0.48;
+}
+.media-thumb.unavailable-thumb {
+  display: grid;
+  place-items: center;
+  background: var(--surface-3, #2a2a2a);
+  color: var(--ink-soft, #b3b3b3);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Collection top navigation & bottom scroll-to-top */
+.linked-nav-top .linked-footer {
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+.scroll-top-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 18px 16px 32px;
+}
+
+/* About build label */
+.about-build {
+  font-size: 0.78rem;
+  color: var(--muted-dim, #727272);
+  margin: 4px 0 10px;
+}
+
+/* First-run Onboarding + Ripple Reveal */
+@property --onb-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.onboarding-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  display: none;
+  overflow: hidden;
+}
+.onboarding-screen.visible { display: block; }
+.onboarding-screen.done { display: none; }
+.onb-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--safe-top, 0px) + 32px) 24px calc(var(--safe-bottom, 0px) + 28px);
+  background: radial-gradient(ellipse at top, rgba(29, 185, 84, 0.12), transparent 55%), var(--bg, #121212);
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--onb-radius), #000 calc(var(--onb-radius) + 1px));
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--onb-radius), #000 calc(var(--onb-radius) + 1px));
+}
+.onb-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.onb-slide {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.onb-slide h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.onb-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft, #b3b3b3);
+}
+.onb-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent, #1db954);
+  color: #000;
+}
+.onb-mark svg { width: 26px; height: 26px; }
+.onb-icon-circle {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(29, 185, 84, 0.16));
+  color: var(--accent-bright, #1ed760);
+}
+.onb-features {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.onb-features li {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2, #212121);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink, #ffffff);
+}
+.onb-lang-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.onb-lang-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface-2, #212121);
+  color: var(--ink, #ffffff);
+  text-align: left;
+  cursor: pointer;
+}
+.onb-lang-card.active {
+  border-color: var(--accent, #1db954);
+  background: var(--accent-soft, rgba(29, 185, 84, 0.16));
+}
+.onb-lang-card strong { display: block; font-size: 0.95rem; }
+.onb-lang-card span { display: block; font-size: 0.8rem; color: var(--ink-soft, #b3b3b3); margin-top: 2px; }
+.onb-install-btn { margin-top: 6px; }
+.onb-progress-wrap { width: 100%; max-width: 260px; }
+.onb-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.onb-dots {
+  display: flex;
+  gap: 8px;
+}
+.onb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.22s ease, background 0.22s ease;
+}
+.onb-dot.active {
+  width: 20px;
+  background: var(--accent, #1db954);
+}
+.onb-actions {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.onb-actions .onb-next { flex: 1; }
+.onb-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(30, 215, 96, 0.16);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.onboarding-screen.exiting { pointer-events: none; }
+.onboarding-screen.exiting .onb-cover {
+  animation: onbReveal 0.82s cubic-bezier(0.55, 0, 0.25, 1) 0.18s both;
+}
+.onboarding-screen.exiting .onb-ripple {
+  animation: splashRipple 0.82s cubic-bezier(0.55, 0, 0.25, 1) 0.18s both;
+}
+@keyframes onbReveal {
+  from { --onb-radius: 0px; }
+  to   { --onb-radius: 150vmax; }
+}
+@supports not (mask-image: radial-gradient(circle, #000, transparent)) {
+  .onboarding-screen.exiting .onb-cover { mask-image: none; animation: splashFade 0.45s ease-out both; }
+}
+/* === PATCH_PRODUCT_SPEC_END === */

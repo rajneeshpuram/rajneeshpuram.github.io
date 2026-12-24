@@ -2,7 +2,7 @@
  * BUILD_ID is stamped by build.sh from docs/index.html + manifest hash.
  * Rule: Cache same-origin app shell ONLY. Never intercept cross-origin audio or .br fetches.
  */
-const BUILD_ID = 'v-426003ce1b';
+const BUILD_ID = 'v-59543fb326';
 const CACHE_NAME = `osho-shell-${BUILD_ID}`;
 const CORE_SHELL = ['./', './index.html', './manifest.webmanifest'];
 const OPTIONAL_ASSETS = ['./icon-192.png', './icon-512.png'];

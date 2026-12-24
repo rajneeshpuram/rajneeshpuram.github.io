@@ -703,20 +703,6 @@
         FN.playClipAt(nextPlayable, { lockScroll: S.autoScrollLocked, seamless: true });
         return;
       }
-      if (S.activeCollection?.kind === 'discourse' && S.activeCollection.series) {
-        const siblings = FN.getSortedDocsInSeries(S.activeCollection.series);
-        const idx = siblings.findIndex(d => d.k === S.activeCollection.slug);
-        const nextSiblings = siblings.slice(idx + 1).filter(doc => doc.a !== false);
-        const nextSibling = nextSiblings.find(doc => FN.matchesContentLang(doc)) || nextSiblings[0];
-        if (nextSibling) {
-          FN.openInExpandedPlayer(`discourse:${nextSibling.k}`, {
-            expand: S.sheetState.progress > 0.5,
-            autoPlay: true,
-            seamless: true,
-          });
-          return;
-        }
-      }
       S.isTransitioningBlock = false;
       stopTransitionKeepAlive();
       FN.syncPlaybackUI();

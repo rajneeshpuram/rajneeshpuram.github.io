@@ -24,6 +24,9 @@ window.S = {
   completedClipIds: new Set(),
   wordsCacheSig: '',
   wordsListenedCount: 0,
+  durationCacheSig: '',
+  secondsListenedCount: 0,
+  catalogInstall: { phase: 'idle', received: 0, total: 0, pct: 0, message: '', promise: null },
 
   // Persistent preferences (synced to db.prefs)
   prefs: {
@@ -36,6 +39,7 @@ window.S = {
     searchEngineVersion: 0,
     contentLang: 'both',
     pwaBannerDismissed: false,
+    onboardingDone: false,
   },
 
   // Discovery, search & PWA install state
@@ -52,7 +56,7 @@ window.S = {
   previewAudio: null,
   previewBlobUrl: null,
   previewRequestToken: 0,
-  autoplayBottomSheetAudio: true,
+  autoplayBottomSheetAudio: false,
   activeCollection: null,
   loadedPageStart: 0,
   loadedPageEnd: 0,
@@ -561,6 +565,7 @@ window.FN = window.FN || {};
       else if (ev.event === 'unmarked') S.completedClipIds.delete(ev.clipId);
     }
     S.wordsCacheSig = '';
+    S.durationCacheSig = '';
   }
 
   // Check if clipId is marked listened
@@ -610,6 +615,68 @@ window.FN = window.FN || {};
     return totalWords;
   };
 
+  // Compute total audio seconds listened across completed clips (memoized)
+  FN.computeSecondsListened = async function () {
+    const sig = `${S.completedClipIds.size}:${S.historyEvents.length}`;
+    if (S.durationCacheSig === sig) return S.secondsListenedCount;
+    if (!S.completedClipIds.size) {
+      S.durationCacheSig = sig;
+      S.secondsListenedCount = 0;
+      return 0;
+    }
+    const bySlug = new Map();
+    for (const cid of S.completedClipIds) {
+      const p = FN.parseClipId(cid);
+      if (!p || !S.metaBySlug.has(p.slug)) continue;
+      if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
+      bySlug.get(p.slug).push(p);
+    }
+    const slugs = [...bySlug.keys()];
+    let totalSec = 0;
+    const BATCH = 60;
+    for (let i = 0; i < slugs.length; i += BATCH) {
+      const chunk = slugs.slice(i, i + BATCH);
+      const missing = chunk.filter(s => !S.audioMapLru.has(s) && S.metaBySlug.get(s)?.a);
+      const fetched = missing.length ? await db.catalog_audio.bulkGet(missing) : [];
+      const fetchedMap = new Map();
+      for (let j = 0; j < missing.length; j++) {
+        const meta = S.metaBySlug.get(missing[j]);
+        const decoded = fetched[j]?.p ? decodeAudioMap(fetched[j].p, meta?.d || 0, meta?.b || 0) : null;
+        fetchedMap.set(missing[j], decoded);
+      }
+      for (const s of chunk) {
+        const meta = S.metaBySlug.get(s);
+        const audioMap = S.audioMapLru.get(s) || fetchedMap.get(s) || null;
+        const clips = bySlug.get(s);
+        if (audioMap) {
+          for (const p of clips) {
+            const rowStart = audioMap[p.start];
+            const rowEnd = audioMap[p.end];
+            if (rowStart && rowEnd && rowEnd[1] >= rowStart[0]) {
+              totalSec += Math.max(0, rowEnd[1] - rowStart[0]);
+            }
+          }
+        } else if (meta?.d && meta?.clipCount) {
+          totalSec += (clips.length / meta.clipCount) * (meta.d / 10);
+        }
+      }
+    }
+    S.durationCacheSig = sig;
+    S.secondsListenedCount = totalSec;
+    return totalSec;
+  };
+
+  // Format listened duration in plain hours (0, 0.1-0.9 in first hour, then integer hours)
+  FN.formatHoursListened = function (totalSec, completedCount = S.completedClipIds.size) {
+    if (!completedCount || !Number.isFinite(totalSec) || totalSec <= 0) return '0';
+    const hrs = totalSec / 3600;
+    if (hrs < 1) {
+      const tenth = Math.min(0.9, Math.max(0.1, Math.floor(hrs * 10) / 10));
+      return tenth.toFixed(1);
+    }
+    return String(Math.floor(hrs));
+  };
+
   // Append a started/completed/unmarked history event and sync UI badges
   FN.appendHistoryEvent = async function (clipId, collectionKey, event) {
     const parsed = FN.parseClipId(clipId);
@@ -638,7 +705,7 @@ window.FN = window.FN || {};
   };
 
   // Bulk mark a list of clipIds as completed or unmarked
-  FN.markClipIdsStatus = async function (clipIds, status, collectionKeyOrFn) {
+  FN.markClipIdsStatus = async function (clipIds, status, collectionKeyOrFn, { onProgress = null } = {}) {
     const now = Date.now();
     const rowsToAdd = [];
     for (const cid of clipIds) {
@@ -671,8 +738,13 @@ window.FN = window.FN || {};
         if (status === 'completed') S.completedClipIds.add(row.clipId);
         else S.completedClipIds.delete(row.clipId);
       }
+      if (onProgress) {
+        onProgress(Math.min(rowsToAdd.length, i + slice.length), rowsToAdd.length);
+        await new Promise(r => setTimeout(r, 0));
+      }
     }
     S.wordsCacheSig = '';
+    S.durationCacheSig = '';
 
     for (const row of S.rowMap.values()) {
       if (row.dataset.id) FN.refreshClipStatusEverywhere?.(row.dataset.id);
@@ -725,19 +797,30 @@ window.FN = window.FN || {};
     return !exists;
   };
 
-  // Check if a collection key is pinned to Continue Listening
+  function canonicalPinKey(collectionKey) {
+    if (collectionKey && collectionKey.startsWith('discourse:')) {
+      const slug = collectionKey.slice('discourse:'.length);
+      const meta = S.metaBySlug.get(slug);
+      if (meta?.s) return `series:${meta.s}`;
+    }
+    return collectionKey;
+  }
+
+  // Check if a collection key (or its parent series) is pinned to Home
   FN.isCollectionPinned = function (collectionKey) {
-    return S.prefs.pinnedCollections.includes(collectionKey);
+    const canon = canonicalPinKey(collectionKey);
+    return S.prefs.pinnedCollections.some(k => k === canon || k === collectionKey || canonicalPinKey(k) === canon);
   };
 
-  // Toggle pin state for a collection key
+  // Toggle pin state for a collection key (series-scoped for discourses in a series)
   FN.togglePinCollection = async function (collectionKey, label = '') {
+    const canon = canonicalPinKey(collectionKey);
     const pinned = FN.isCollectionPinned(collectionKey);
-    const next = pinned
-      ? S.prefs.pinnedCollections.filter(k => k !== collectionKey)
-      : [collectionKey, ...S.prefs.pinnedCollections];
+    const cleaned = S.prefs.pinnedCollections.filter(k => k !== canon && k !== collectionKey && canonicalPinKey(k) !== canon);
+    const next = pinned ? cleaned : [canon, ...cleaned];
     await FN.setPref('pinnedCollections', next);
-    FN.showToast(pinned ? `Unpinned${label ? ` “${label}”` : ''}` : `Pinned${label ? ` “${label}”` : ''}`);
+    const display = canon.startsWith('series:') ? canon.slice('series:'.length) : label;
+    FN.showToast(pinned ? `Unpinned from Home${display ? ` · ${display}` : ''}` : `Pinned on Home${display ? ` · ${display}` : ''}`);
     if (S.tabRendered.home) FN.renderHomeRoot?.();
     return !pinned;
   };
@@ -775,9 +858,12 @@ window.FN = window.FN || {};
     S.metaList = metas;
     S.metaBySlug = new Map(metas.map(m => [m.k, m]));
 
+    let hasOnboardingPref = false;
     for (const p of prefRows) {
+      if (p.key === 'onboardingDone') hasOnboardingPref = true;
       if (p.key in S.prefs) S.prefs[p.key] = p.value;
     }
+    if (!hasOnboardingPref && metas.length > 0) S.prefs.onboardingDone = true;
     const seriesPref = prefRows.find(p => p.key === 'seriesCatalog');
     S.seriesList = Array.isArray(seriesPref?.value) ? seriesPref.value : [];
     S.seriesById = new Map(S.seriesList.map(sr => [sr.id, sr]));
@@ -920,12 +1006,17 @@ window.FN = window.FN || {};
   }
 
   // Decompress and ingest a .ndjson or .ndjson.br corpus Uint8Array into IndexedDB
-  FN.installCorpusBytes = async function (brBytes, sourceUrl = S.prefs.catalogUrl || DEFAULT_CATALOG_URL) {
-    FN.showSetupScreen({
-      title: 'Extracting',
-      metric: '',
-      indeterminate: true,
-    });
+  FN.installCorpusBytes = async function (brBytes, sourceUrl = S.prefs.catalogUrl || DEFAULT_CATALOG_URL, { background = false } = {}) {
+    const inOnboarding = background || (document.getElementById('onboardingScreen')?.classList.contains('visible') ?? false);
+    Object.assign(S.catalogInstall, { phase: 'extracting', pct: 100, message: '' });
+    FN.onCatalogInstallUpdate?.();
+    if (!inOnboarding) {
+      FN.showSetupScreen({
+        title: 'Extracting',
+        metric: '',
+        indeterminate: true,
+      });
+    }
 
     try {
       const rawBytes = await decompressBrotli(brBytes);
@@ -1015,152 +1106,182 @@ window.FN = window.FN || {};
       await FN.setPref('catalogUrl', sourceUrl);
       FN.requestPersistentStorage();
 
-      await FN.onCatalogReady?.();
-      FN.showSetupScreen({
-        title: 'Ready',
-        metric: `${S.metaList.length.toLocaleString()} discourses installed`,
+      Object.assign(S.catalogInstall, {
+        phase: 'done',
         pct: 100,
-        indeterminate: false,
-        pulsing: false,
-        showProgress: false,
-        done: true,
+        message: `${S.metaList.length.toLocaleString()} discourses installed`,
       });
-      await new Promise(r => setTimeout(r, 700));
-      await fadeOutSetupScreen();
+      FN.onCatalogInstallUpdate?.();
+      if (!inOnboarding) {
+        await FN.onCatalogReady?.();
+        FN.showSetupScreen({
+          title: 'Ready',
+          metric: `${S.metaList.length.toLocaleString()} discourses installed`,
+          pct: 100,
+          indeterminate: false,
+          pulsing: false,
+          showProgress: false,
+          done: true,
+        });
+        await new Promise(r => setTimeout(r, 700));
+        await fadeOutSetupScreen();
+      }
     } catch (err) {
-      showSetupError(`Installation failed (${err.message})`);
+      Object.assign(S.catalogInstall, { phase: 'error', message: `Installation failed (${err.message})` });
+      FN.onCatalogInstallUpdate?.();
+      if (!inOnboarding) showSetupError(`Installation failed (${err.message})`);
     }
   };
 
   // Resumably download and install the default remote catalog archive
-  FN.fetchAndInstallDefaultCatalog = async function () {
-    const canonicalUrl = S.prefs.catalogUrl || DEFAULT_CATALOG_URL;
-    const fetchUrl = normalizeFetchUrl(canonicalUrl);
+  FN.fetchAndInstallDefaultCatalog = async function ({ background = false } = {}) {
+    if (S.catalogInstall.promise) return S.catalogInstall.promise;
+    const run = (async () => {
+      const canonicalUrl = S.prefs.catalogUrl || DEFAULT_CATALOG_URL;
+      const fetchUrl = normalizeFetchUrl(canonicalUrl);
+      const inOnboarding = background || (document.getElementById('onboardingScreen')?.classList.contains('visible') ?? false);
 
-    let savedChunks = [];
-    let offset = 0;
-    let totalBytes = 0;
+      let savedChunks = [];
+      let offset = 0;
+      let totalBytes = 0;
 
-    if (S.prefs.downloadMeta && S.prefs.downloadMeta.url === canonicalUrl) {
-      const rows = await db.download_chunks.orderBy('idx').toArray();
-      for (const r of rows) {
-        if (r.chunk instanceof Uint8Array || r.chunk instanceof ArrayBuffer) {
-          const u8 = r.chunk instanceof Uint8Array ? r.chunk : new Uint8Array(r.chunk);
-          savedChunks.push(u8);
-          offset += u8.byteLength;
+      if (S.prefs.downloadMeta && S.prefs.downloadMeta.url === canonicalUrl) {
+        const rows = await db.download_chunks.orderBy('idx').toArray();
+        for (const r of rows) {
+          if (r.chunk instanceof Uint8Array || r.chunk instanceof ArrayBuffer) {
+            const u8 = r.chunk instanceof Uint8Array ? r.chunk : new Uint8Array(r.chunk);
+            savedChunks.push(u8);
+            offset += u8.byteLength;
+          }
         }
-      }
-      totalBytes = S.prefs.downloadMeta.totalBytes || 0;
-    } else {
-      await db.download_chunks.clear();
-    }
-
-    const updateDlUI = (received, total) => {
-      const knownTotal = total > 0;
-      const pct = knownTotal ? Math.min(100, (received / total) * 100) : null;
-      FN.showSetupScreen({
-        title: 'Installing',
-        metric: knownTotal ? `${FN.fmtBytes(received)} of ${FN.fmtBytes(total)}` : (received > 0 ? FN.fmtBytes(received) : ''),
-        pct: knownTotal ? pct : 0,
-        indeterminate: !knownTotal,
-      });
-    };
-
-    updateDlUI(offset, totalBytes);
-
-    try {
-      if (totalBytes > 0 && offset >= totalBytes) {
-        const merged = new Uint8Array(offset);
-        let p = 0;
-        for (const c of savedChunks) { merged.set(c, p); p += c.byteLength; }
-        await FN.installCorpusBytes(merged, canonicalUrl);
-        return;
-      }
-
-      const headers = offset > 0 ? { Range: `bytes=${offset}-` } : {};
-      const res = await fetch(fetchUrl, { headers });
-
-      if (res.status === 416 && offset > 0) {
-        const merged = new Uint8Array(offset);
-        let p = 0;
-        for (const c of savedChunks) { merged.set(c, p); p += c.byteLength; }
-        await FN.installCorpusBytes(merged, canonicalUrl);
-        return;
-      }
-
-      if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`);
-
-      if (res.status === 200 && offset > 0) {
+        totalBytes = S.prefs.downloadMeta.totalBytes || 0;
+      } else {
         await db.download_chunks.clear();
-        savedChunks = [];
-        offset = 0;
       }
 
-      const contentRange = res.headers.get('Content-Range');
-      const contentLength = Number(res.headers.get('Content-Length') || 0);
-      if (res.status === 206 && contentRange) {
-        const m = contentRange.match(/\/(\d+)$/);
-        if (m) totalBytes = Number(m[1]);
-      } else if (contentLength > 0) {
-        totalBytes = offset + contentLength;
-      }
-
-      await FN.setPref('downloadMeta', { url: canonicalUrl, totalBytes, receivedBytes: offset });
-
-      if (!res.body || !res.body.getReader) {
-        const arr = new Uint8Array(await res.arrayBuffer());
-        await FN.installCorpusBytes(arr, canonicalUrl);
-        return;
-      }
-
-      const reader = res.body.getReader();
-      const FLUSH_SIZE = 2 * 1024 * 1024;
-      let pendingParts = [];
-      let pendingBytes = 0;
-      let received = offset;
-      let lastUiTick = 0;
-
-      const flushPending = async () => {
-        if (!pendingBytes) return;
-        const merged = new Uint8Array(pendingBytes);
-        let p = 0;
-        for (const part of pendingParts) { merged.set(part, p); p += part.byteLength; }
-        pendingParts = [];
-        pendingBytes = 0;
-        await db.download_chunks.add({ chunk: merged });
-        savedChunks.push(merged);
-        await FN.setPref('downloadMeta', { url: canonicalUrl, totalBytes, receivedBytes: received });
+      const updateDlUI = (received, total) => {
+        const knownTotal = total > 0;
+        const pct = knownTotal ? Math.min(100, (received / total) * 100) : 0;
+        Object.assign(S.catalogInstall, {
+          phase: 'downloading',
+          received,
+          total,
+          pct,
+          message: knownTotal ? `${FN.fmtBytes(received)} of ${FN.fmtBytes(total)}` : (received > 0 ? FN.fmtBytes(received) : ''),
+        });
+        FN.onCatalogInstallUpdate?.();
+        if (!inOnboarding) {
+          FN.showSetupScreen({
+            title: 'Installing',
+            metric: S.catalogInstall.message,
+            pct,
+            indeterminate: !knownTotal,
+          });
+        }
       };
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value && value.byteLength) {
-          pendingParts.push(value);
-          pendingBytes += value.byteLength;
-          received += value.byteLength;
-          const now = performance.now();
-          if (now - lastUiTick > 100) {
-            lastUiTick = now;
-            updateDlUI(received, totalBytes);
-          }
-          if (pendingBytes >= FLUSH_SIZE) {
-            await flushPending();
+      updateDlUI(offset, totalBytes);
+
+      try {
+        if (totalBytes > 0 && offset >= totalBytes) {
+          const merged = new Uint8Array(offset);
+          let p = 0;
+          for (const c of savedChunks) { merged.set(c, p); p += c.byteLength; }
+          await FN.installCorpusBytes(merged, canonicalUrl, { background: inOnboarding });
+          return;
+        }
+
+        const headers = offset > 0 ? { Range: `bytes=${offset}-` } : {};
+        const res = await fetch(fetchUrl, { headers });
+
+        if (res.status === 416 && offset > 0) {
+          const merged = new Uint8Array(offset);
+          let p = 0;
+          for (const c of savedChunks) { merged.set(c, p); p += c.byteLength; }
+          await FN.installCorpusBytes(merged, canonicalUrl, { background: inOnboarding });
+          return;
+        }
+
+        if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`);
+
+        if (res.status === 200 && offset > 0) {
+          await db.download_chunks.clear();
+          savedChunks = [];
+          offset = 0;
+        }
+
+        const contentRange = res.headers.get('Content-Range');
+        const contentLength = Number(res.headers.get('Content-Length') || 0);
+        if (res.status === 206 && contentRange) {
+          const m = contentRange.match(/\/(\d+)$/);
+          if (m) totalBytes = Number(m[1]);
+        } else if (contentLength > 0) {
+          totalBytes = offset + contentLength;
+        }
+
+        await FN.setPref('downloadMeta', { url: canonicalUrl, totalBytes, receivedBytes: offset });
+
+        if (!res.body || !res.body.getReader) {
+          const arr = new Uint8Array(await res.arrayBuffer());
+          await FN.installCorpusBytes(arr, canonicalUrl, { background: inOnboarding });
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const FLUSH_SIZE = 2 * 1024 * 1024;
+        let pendingParts = [];
+        let pendingBytes = 0;
+        let received = offset;
+        let lastUiTick = 0;
+
+        const flushPending = async () => {
+          if (!pendingBytes) return;
+          const merged = new Uint8Array(pendingBytes);
+          let p = 0;
+          for (const part of pendingParts) { merged.set(part, p); p += part.byteLength; }
+          pendingParts = [];
+          pendingBytes = 0;
+          await db.download_chunks.add({ chunk: merged });
+          savedChunks.push(merged);
+          await FN.setPref('downloadMeta', { url: canonicalUrl, totalBytes, receivedBytes: received });
+        };
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value && value.byteLength) {
+            pendingParts.push(value);
+            pendingBytes += value.byteLength;
+            received += value.byteLength;
+            const now = performance.now();
+            if (now - lastUiTick > 100) {
+              lastUiTick = now;
+              updateDlUI(received, totalBytes);
+            }
+            if (pendingBytes >= FLUSH_SIZE) {
+              await flushPending();
+            }
           }
         }
+        await flushPending();
+        updateDlUI(received, totalBytes || received);
+
+        const fullBytes = new Uint8Array(received);
+        let pos = 0;
+        for (const c of savedChunks) { fullBytes.set(c, pos); pos += c.byteLength; }
+        savedChunks = [];
+
+        await FN.installCorpusBytes(fullBytes, canonicalUrl, { background: inOnboarding });
+      } catch {
+        Object.assign(S.catalogInstall, { phase: 'error', message: 'Connection interrupted' });
+        FN.onCatalogInstallUpdate?.();
+        if (!inOnboarding) showSetupError('Connection interrupted');
+      } finally {
+        S.catalogInstall.promise = null;
       }
-      await flushPending();
-      updateDlUI(received, totalBytes || received);
-
-      const fullBytes = new Uint8Array(received);
-      let pos = 0;
-      for (const c of savedChunks) { fullBytes.set(c, pos); pos += c.byteLength; }
-      savedChunks = [];
-
-      await FN.installCorpusBytes(fullBytes, canonicalUrl);
-    } catch {
-      showSetupError('Connection interrupted');
-    }
+    })();
+    S.catalogInstall.promise = run;
+    return run;
   };
 
   /* ===========================================================================
@@ -1501,11 +1622,37 @@ window.FN = window.FN || {};
     const out = [];
     const progressPercent = (completed, total) => total && completed ? Math.max(1, Math.round(completed / total * 100)) : 0;
 
-    for (const key of S.prefs.pinnedCollections) {
+    for (const rawKey of S.prefs.pinnedCollections) {
+      const key = canonicalPinKey(rawKey);
+      if (seen.has(key)) continue;
+      if (key.startsWith('series:')) {
+        const seriesName = key.slice('series:'.length);
+        const docs = FN.getSortedDocsInSeries(seriesName);
+        if (!docs.length) continue;
+        seen.add(key);
+        let total = 0, completed = 0, completedTalks = 0;
+        for (const d of docs) {
+          total += d.clipCount;
+          let talkCompleted = 0;
+          for (let li = 0; li < d.clipCount; li++) if (S.completedClipIds.has(FN.makeClipId(d.k, li, li))) { completed++; talkCompleted++; }
+          if (d.clipCount > 0 && talkCompleted === d.clipCount) completedTalks++;
+        }
+        out.push({
+          type: 'series',
+          seriesName,
+          title: seriesName,
+          subtitle: `Series · ${docs.length} talks`,
+          completedTalks,
+          totalTalks: docs.length,
+          kicker: 'Series',
+          pinned: true,
+          pct: progressPercent(completed, total),
+        });
+        continue;
+      }
       const desc = FN.describeCollectionQuick(key, languageCounts);
       if (!desc) continue;
       seen.add(key);
-      if (desc.kind === 'discourse' && desc.series) seen.add(`series:${desc.series}`);
       const pct = desc.total ? progressPercent(desc.completed, desc.total) : null;
       out.push({
         type: 'collection',
